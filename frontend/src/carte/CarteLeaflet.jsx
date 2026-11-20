@@ -85,7 +85,8 @@ export default function CarteLeaflet({
     recentrer: () => carte.current?.flyToBounds(TUNISIE, { ...marges(), duration: 0.8 }),
     voler: (pcode) => {
       const f = geo?.features.find((x) => x.properties.pcode === pcode)
-      if (f) carte.current?.flyToBounds(L.geoJSON(f).getBounds(), { ...marges(), maxZoom: 8, duration: 0.8 })
+      // Le gouvernorat remplit l'espace libre entre les panneaux (plafond 10 pour les tout petits, ex. Tunis).
+      if (f) carte.current?.flyToBounds(L.geoJSON(f).getBounds(), { ...marges(), maxZoom: 10, duration: 0.8 })
     },
     majDecoupe: () => setTimeout(majDecoupe, 400),
   }), [geo, marges, majDecoupe])
@@ -153,7 +154,7 @@ export default function CarteLeaflet({
             },
             click: () => {
               tip.classList.remove('on')
-              props.current.onSelection(p, false)
+              props.current.onSelection(p, true) // ouvre la fiche et zoome sur les limites du gouvernorat
             },
           })
         },
