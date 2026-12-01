@@ -165,7 +165,8 @@
 .cp.fiche-ouverte .tl { right: calc(var(--fw) + 28px); }
 .cp .play { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; flex: none; }
 .cp .play:hover { background: rgba(255, 255, 255, 0.07); }
-.cp .tl-cur { width: 128px; flex: none; }
+.cp .tl-cur { width: 150px; flex: none; }
+.cp .tl-cur .lbl { white-space: nowrap; }
 .cp .tl-cur .y { font-family: var(--ft); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; }
 .cp .tl-track { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; container-type: inline-size; }
 .cp .tl-bars { display: flex; align-items: flex-end; gap: 3px; height: 30px; }
@@ -342,3 +343,15 @@
   .cp .formulaire-compte .demi-largeur { grid-column: 1 / -1; }
   .cp .modale-compte { max-height: 100%; }
 }
+
+/* Visiteur : prévisions verrouillées (frise, fiche, panneau, fenêtre de compte) */
+.cp .tl-pred.verrou { opacity: 0.75; }
+.cp .tl-pred.verrou:hover { opacity: 1; border-color: var(--gold) !important; }
+.cp .tl-pred.verrou .a { display: inline-flex; align-items: center; gap: 5px; }
+.cp .verrou-fiche { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed rgba(217, 164, 65, 0.45) !important; background: rgba(217, 164, 65, 0.07); color: var(--mut); font-size: 12.5px; line-height: 1.45; transition: background 0.15s; }
+.cp .verrou-fiche:hover { background: rgba(217, 164, 65, 0.13); }
+.cp .verrou-fiche svg { color: var(--gold2); margin-top: 2px; }
+.cp .verrou-fiche b { display: block; color: var(--text); font-family: var(--ft); font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+.cp .lien-verrou { color: var(--gold2); font-size: 11.5px; text-align: left; }
+.cp .lien-verrou:hover { text-decoration: underline; }
+.cp .motif { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(217, 164, 65, 0.1); border: 1px solid rgba(217, 164, 65, 0.35); color: #f3d493; font-size: 13px; }

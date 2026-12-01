@@ -39,11 +39,11 @@ function Apercu({ cle, contours }) {
   )
 }
 
-export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, onAjouter, onFermer }) {
+export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, prevision, onAjouter, onFermer, onVerrou }) {
   const contours = useMiniContours(geo)
-  const [sel, setSel] = useState(selectionInitiale ?? 'pred:ble')
+  const [sel, setSel] = useState(selectionInitiale ?? (prevision ? 'pred:ble' : 'hist:rendement'))
   const [ouverts, setOuverts] = useState(() => {
-    const exp = { pred: true, predc: true, hist: false, clim: false, adm: false }
+    const exp = { pred: prevision, predc: prevision, hist: !prevision, clim: false, adm: false }
     if (selectionInitiale) {
       const g = CATALOGUE[selectionInitiale].grp
       exp[g] = true
@@ -54,6 +54,8 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, onAjo
   const [filtre, setFiltre] = useState('')
   const d = CATALOGUE[sel]
   const dejaSurCarte = cleesSurCarte.includes(sel)
+  // Visiteur : les prédictions sont visibles dans le catalogue mais verrouillées (ni aperçu, ni ajout).
+  const verrouille = !prevision && d.couche.kind === 'pred'
 
   const feuille = (k) =>
     normaliser(CATALOGUE[k].nom).includes(normaliser(filtre)) && (
@@ -61,7 +63,8 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, onAjo
         <Icone nom="jeu" taille={15} style={{ color: 'var(--dim)' }} />
         <span>{CATALOGUE[k].nom}</span>
         <span className="sp" />
-        {CATALOGUE[k].rel && (
+        {CATALOGUE[k].rel && !prevision && <Icone nom="cadenas" taille={14} style={{ color: 'var(--dim)' }} />}
+        {CATALOGUE[k].rel && prevision && (
           <span className={`barres l${CATALOGUE[k].rel}`} title={NIVEAUX[CATALOGUE[k].rel]}><i /><i /><i /></span>
         )}
       </button>
@@ -105,16 +108,30 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, onAjo
               </dl>
             </div>
             <div className="minimap">
-              {d.rel === 1 ? <div className="notice" style={{ fontSize: 12 }}>Pas de carte régionale</div> : <Apercu cle={sel} contours={contours} />}
-              <div className="lbl" style={{ marginTop: 8, fontSize: 10, textAlign: 'center' }}>Aperçu · {PREVISION.libelle}</div>
+              {verrouille ? (
+                <div className="notice" style={{ fontSize: 12, display: 'grid', placeItems: 'center', gap: 6, textAlign: 'center' }}>
+                  <Icone nom="cadenas" taille={22} />Réservé aux comptes
+                </div>
+              ) : d.rel === 1 ? (
+                <div className="notice" style={{ fontSize: 12 }}>Pas de carte régionale</div>
+              ) : (
+                <Apercu cle={sel} contours={contours} />
+              )}
+              <div className="lbl" style={{ marginTop: 8, fontSize: 10, textAlign: 'center' }}>
+                Aperçu · {d.grp === 'hist' ? '2019-2020' : PREVISION.libelle}
+              </div>
             </div>
             <div className="act">
-              {dejaSurCarte ? (
+              {verrouille ? (
+                <button type="button" className="btn-gold" onClick={onVerrou}><Icone nom="cadenas" />Se connecter pour voir les prévisions</button>
+              ) : dejaSurCarte ? (
                 <span style={{ color: 'var(--mut)', display: 'flex', gap: 6, alignItems: 'center' }}><Icone nom="coche" />Déjà sur la carte</span>
               ) : (
                 <button type="button" className="btn-gold" onClick={() => onAjouter(sel)}><Icone nom="plus" />Ajouter à la carte</button>
               )}
-              <span style={{ fontSize: 12, color: 'var(--dim)' }}>La couche s'ajoute en haut de l'espace de travail.</span>
+              <span style={{ fontSize: 12, color: 'var(--dim)' }}>
+                {verrouille ? `Les prévisions ${PREVISION.libelle} sont réservées aux comptes (gratuits).` : "La couche s'ajoute en haut de l'espace de travail."}
+              </span>
             </div>
           </div>
         </div>

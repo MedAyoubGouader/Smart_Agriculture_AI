@@ -2,17 +2,18 @@ import { ANNEES, PREVISION, campagne, fmt, previsionNationale, serieNationale } 
 import { Icone } from './elements.jsx'
 
 // Frise des campagnes : 2000-2001 → 2019-2020 (observé) + la campagne en prévision.
-export default function Frise({ culture, annee, enLecture, onAnnee, onLecture }) {
+// Visiteur (prevision = false) : la prévision est verrouillée et ouvre la fenêtre de connexion.
+export default function Frise({ culture, annee, prevision, enLecture, onAnnee, onLecture, onVerrou }) {
   const s = serieNationale(culture)
-  const max = Math.max(...ANNEES.map((y) => s[y]), previsionNationale(culture))
-  const prevision = annee === 'pred'
+  const max = Math.max(...ANNEES.map((y) => s[y]), prevision ? previsionNationale(culture) : 0)
+  const enPrevision = annee === 'pred'
   return (
     <div className="ui tl glass">
       <button type="button" className="play" title={enLecture ? 'Pause' : 'Lecture'} onClick={onLecture}>
         <Icone nom={enLecture ? 'pause' : 'lecture'} taille={16} />
       </button>
       <div className="tl-cur">
-        <div className="lbl">{prevision ? 'Prévision' : 'Campagne observée'}</div>
+        <div className="lbl">{enPrevision ? 'Prévision' : 'Campagne observée'}</div>
         <div className="y num">{campagne(annee)}</div>
       </div>
       <div className="tl-track">
@@ -35,10 +36,17 @@ export default function Frise({ culture, annee, enLecture, onAnnee, onLecture })
         </div>
       </div>
       <div className="tl-sep" />
-      <button type="button" className={`tl-pred ${prevision ? 'on' : ''}`} onClick={() => onAnnee('pred')}>
-        <span className="a">Prévision</span>
-        <span className="b num">{PREVISION.libelle}</span>
-      </button>
+      {prevision ? (
+        <button type="button" className={`tl-pred ${enPrevision ? 'on' : ''}`} onClick={() => onAnnee('pred')}>
+          <span className="a">Prévision</span>
+          <span className="b num">{PREVISION.libelle}</span>
+        </button>
+      ) : (
+        <button type="button" className="tl-pred verrou" onClick={onVerrou} title="Connectez-vous pour voir les prévisions">
+          <span className="a"><Icone nom="cadenas" taille={12} /> Prévision</span>
+          <span className="b num">{PREVISION.libelle}</span>
+        </button>
+      )}
     </div>
   )
 }

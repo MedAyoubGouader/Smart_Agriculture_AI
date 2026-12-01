@@ -156,7 +156,7 @@ function FormulaireInscription({ onCree, onConnexion }) {
 }
 
 // Fenêtre de connexion / inscription affichée par-dessus la carte (style de la carte publique).
-export default function ModaleCompte({ onglet, onOnglet, onFermer, onConnecte }) {
+export default function ModaleCompte({ onglet, motif, onOnglet, onFermer, onConnecte }) {
   const [message, setMessage] = useState('')
   const [identifiant, setIdentifiant] = useState('')
 
@@ -183,6 +183,7 @@ export default function ModaleCompte({ onglet, onOnglet, onFermer, onConnecte })
             onClick={() => onOnglet('inscription')}>Inscription</button>
         </div>
         <div className="mc-b">
+          {motif && <p className="motif"><Icone nom="cadenas" taille={15} />{motif}</p>}
           {onglet === 'connexion' ? (
             <FormulaireConnexion
               key={identifiant}

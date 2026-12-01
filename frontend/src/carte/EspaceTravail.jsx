@@ -135,7 +135,7 @@ function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
             <Icone nom="info" taille={16} />À propos de ces données
           </button>
           <span className="sp" />
-          {couche.kind === 'pred' && C.rel > 1 && (
+          {((couche.kind === 'pred' && C.rel > 1) || couche.kind === 'hist') && (
             <button type="button" className="lnk" title="Comparer deux cultures" onClick={actions.comparer}>
               <Icone nom="partage" taille={16} />Comparer
             </button>
@@ -149,7 +149,7 @@ function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
   )
 }
 
-export default function EspaceTravail({ couches, annee, menu, actions, onFermer, onExplorer }) {
+export default function EspaceTravail({ couches, annee, prevision, menu, actions, onFermer, onExplorer, onVerrou }) {
   const [glisse, setGlisse] = useState({ source: null, cible: null })
   const glisser = {
     ...glisse,
@@ -174,9 +174,18 @@ export default function EspaceTravail({ couches, annee, menu, actions, onFermer,
           <CarteCouche key={c.uid} couche={c} annee={annee} menuOuvert={menu === c.uid} actions={actions} glisser={glisser} />
         ))}
       </div>
-      <div className="ws-f">
-        Données de démonstration. Prévisions issues d'un modèle statistique entraîné sur les séries 1980-2020.
-      </div>
+      {prevision ? (
+        <div className="ws-f">
+          Données de démonstration. Prévisions issues d'un modèle statistique entraîné sur les séries 1980-2020.
+        </div>
+      ) : (
+        <div className="ws-f">
+          Données observées 1980-2020 (démonstration).{' '}
+          <button type="button" className="lien-verrou" onClick={onVerrou}>
+            <Icone nom="cadenas" taille={12} /> Connectez-vous pour voir les prévisions {PREVISION.libelle}.
+          </button>
+        </div>
+      )}
     </aside>
   )
 }

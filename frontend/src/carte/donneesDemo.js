@@ -33,6 +33,7 @@ const CLIMAT = { 1982: 1.1, 1983: 0.85, 1985: 1.15, 1987: 1.1, 1988: 0.42, 1989:
 
 // Campagnes observées sur la frise (2000-2001 → 2019-2020) et campagne en prévision (plan du projet).
 export const ANNEES = Array.from({ length: 20 }, (_v, i) => 2001 + i)
+export const DERNIERE_ANNEE = ANNEES[ANNEES.length - 1] // 2019-2020 : dernière campagne observée
 export const PREVISION = { annee: 2026, libelle: '2025-2026' }
 export const COULEURS = { good: '#3FA66B', mid: '#EE9433', low: '#D64B45' }
 export const CLASSES = { good: 'Favorable', mid: 'Intermédiaire', low: 'Faible', na: 'Pas de prédiction fiable' }
@@ -125,6 +126,9 @@ export const pluieActuelle = (p) => Math.round(PLUIE[IDX[p]] * (1 - (0.05 + alea
 const pluieAnnee = (p, y) => Math.round(PLUIE[IDX[p]] * (1 + ((CLIMAT[y] ?? 1) - 1) * 0.8) * (1 + (aleatoire('ry' + p + y)() - 0.5) * 0.15))
 export const tempNormale = (p) => TEMP[IDX[p]]
 export const tempAnomalie = (p) => 0.5 + aleatoire('t' + p)() * 0.8
+// Climat d'une campagne (observée, ou en cours si 'pred') : données climatiques, pas des prédictions.
+export const pluieCampagne = (p, y) => (y === 'pred' ? pluieActuelle(p) : pluieAnnee(p, y))
+export const tempCampagne = (p, y) => TEMP[IDX[p]] + (y === 'pred' ? tempAnomalie(p) : (aleatoire('ty' + p + y)() - 0.5) * 1.2)
 
 // ---- Valeur affichée pour une couche, un gouvernorat et une campagne ----------------------------
 export function infoPrediction(c, p, ind, annee) {
@@ -176,9 +180,8 @@ export function valeursSequentielles(l, annee) {
       }
     }
     if (l.kind === 'clim') {
-      v = l.metric === 'pluie'
-        ? annee === 'pred' ? pluieActuelle(p) : pluieAnnee(p, yy)
-        : TEMP[IDX[p]] + (annee === 'pred' ? tempAnomalie(p) : (aleatoire('ty' + p + yy)() - 0.5) * 1.2)
+      const y = annee === 'pred' ? 'pred' : yy
+      v = l.metric === 'pluie' ? pluieCampagne(p, y) : tempCampagne(p, y)
     }
     out[p] = v
   })
@@ -196,7 +199,10 @@ export function info(l, p, annee) {
   const v = q.out[p]
   if (v == null) return { na: true }
   const m = SEQUENTIELLES[l.metric]
-  return { v, color: rampe(m[2], (v - q.min) / (q.max - q.min || 1)), txt: fmt(v, m[1] === '°C' || v < 10 ? 1 : 0) + ' ' + m[1], lab: m[0] }
+  // Échelle commune possible (comparaison de deux cultures sur le même dégradé).
+  const min = l.echelle?.min ?? q.min
+  const max = l.echelle?.max ?? q.max
+  return { v, color: rampe(m[2], (v - min) / (max - min || 1)), txt: fmt(v, m[1] === '°C' || v < 10 ? 1 : 0) + ' ' + m[1], lab: m[0] }
 }
 
 export const aUneCarte = (l) => l.kind === 'admin' || !(l.kind === 'pred' && CULTURES[l.crop].rel === 1)
