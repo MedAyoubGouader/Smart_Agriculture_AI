@@ -1,0 +1,23 @@
+code,nom,categorie,niveau,ordre
+ble_dur,Blé dur,cereales,regional,1
+ble_tendre,Blé tendre,cereales,regional,2
+orge,Orge,cereales,regional,3
+olivier,Olivier à huile,olivier,regional_indicatif,10
+agrumes,Agrumes,agrumes,regional_indicatif,11
+tomate,Tomate de saison,maraichage,regional_indicatif,12
+pomme_de_terre_saison,Pomme de terre de saison,maraichage,regional_indicatif,13
+pomme_de_terre_arriere_saison,Pomme de terre d'arrière-saison,maraichage,regional_indicatif,14
+dattes,Dattes,palmier_dattier,regional_indicatif,15
+pois_chiche,Pois chiche,legumineuses,national,20
+feve,Fève et féverole,legumineuses,national,21
+amandier,Amandier,arboriculture_fruitiere,national,22
+piment,Piment,maraichage,national,23
+oignon,Oignon,maraichage,national,24
+pasteque,Pastèque,maraichage,national,25
+avoine,Avoine fourragère,fourrages,national,26
+pommier,Pommier,arboriculture_fruitiere,historique,30
+grenadier,Grenadier,arboriculture_fruitiere,historique,31
+poirier,Poirier,arboriculture_fruitiere,historique,32
+pecher,Pêcher,arboriculture_fruitiere,historique,33
+figuier,Figuier,arboriculture_fruitiere,historique,34
+cognassier,Cognassier,arboriculture_fruitiere,historique,35

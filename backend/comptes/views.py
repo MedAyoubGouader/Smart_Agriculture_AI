@@ -1,10 +1,15 @@
+from decimal import Decimal
+
 from django.contrib.auth.password_validation import get_default_password_validators
 from django.core.exceptions import ValidationError
+from django.db.models import Count, Q, Sum, Value
+from django.db.models.functions import Coalesce
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 
@@ -14,9 +19,16 @@ from .models import Utilisateur
 from .serializers import (
     ChangementMotDePasseSerializer,
     ConnexionSerializer,
+    GestionUtilisateurSerializer,
     InscriptionSerializer,
     UtilisateurSerializer,
 )
+
+
+def revoquer_sessions(utilisateur):
+    """Met en liste noire tous les jetons de rafraîchissement de l'utilisateur (toutes ses sessions)."""
+    for jeton in OutstandingToken.objects.filter(user=utilisateur):
+        BlacklistedToken.objects.get_or_create(token=jeton)
 
 
 class InscriptionView(generics.CreateAPIView):
@@ -75,7 +87,14 @@ class ChangementMotDePasseView(generics.UpdateAPIView):
 
     def update(self, request, *args, **kwargs):
         super().update(request, *args, **kwargs)
-        return Response({"detail": "Mot de passe modifié."})
+        # Les autres sessions (autres appareils) sont déconnectées ; la session courante reçoit de nouveaux jetons.
+        revoquer_sessions(request.user)
+        refresh = ConnexionSerializer.get_token(request.user)
+        return Response({
+            "detail": "Mot de passe modifié.",
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+        })
 
 
 class VerificationMotDePasseView(APIView):
@@ -105,9 +124,46 @@ class VerificationMotDePasseView(APIView):
         return reponse
 
 
-class UtilisateurListView(generics.ListAPIView):
-    """GET : liste des comptes (réservée aux administrateurs)."""
+class GestionUtilisateursMixin:
+    """Comptes vus par l'administrateur, avec leur nombre d'exploitations et leur surface (annotate)."""
 
-    queryset = Utilisateur.objects.order_by("-date_joined")
-    serializer_class = UtilisateurSerializer
+    serializer_class = GestionUtilisateurSerializer
     permission_classes = [IsAuthenticated, EstAdministrateur]
+
+    def get_queryset(self):
+        return Utilisateur.objects.annotate(
+            nombre_exploitations=Count("exploitations"),
+            surface_ha=Coalesce(Sum("exploitations__superficie_ha"), Value(Decimal("0"))),
+        ).order_by("-date_joined")
+
+
+class UtilisateurListView(GestionUtilisateursMixin, generics.ListAPIView):
+    """GET : liste des comptes (administrateurs). Filtres : ?recherche=, ?role=, ?actif=true|false."""
+
+    def get_queryset(self):
+        comptes = super().get_queryset()
+        recherche = self.request.query_params.get("recherche", "").strip()
+        if recherche:
+            comptes = comptes.filter(
+                Q(username__icontains=recherche) | Q(first_name__icontains=recherche)
+                | Q(last_name__icontains=recherche) | Q(email__icontains=recherche)
+            )
+        role = self.request.query_params.get("role")
+        if role in Utilisateur.Role.values:
+            comptes = comptes.filter(role=role)
+        actif = self.request.query_params.get("actif")
+        if actif in ("true", "false"):
+            comptes = comptes.filter(is_active=actif == "true")
+        return comptes
+
+
+class UtilisateurDetailView(GestionUtilisateursMixin, generics.RetrieveUpdateAPIView):
+    """GET : un compte ; PATCH : changer son rôle ou l'activer / le désactiver (administrateurs)."""
+
+    http_method_names = ["get", "patch"]
+
+    def perform_update(self, serializer):
+        utilisateur = serializer.save()
+        if not utilisateur.is_active:
+            # Compte désactivé : ses jetons de rafraîchissement sont révoqués (liste noire).
+            revoquer_sessions(utilisateur)

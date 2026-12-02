@@ -2,7 +2,14 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import RouteProtegee from './auth/RouteProtegee.jsx'
 import { useAuth } from './auth/useAuth.js'
 import CartePublique from './carte/CartePublique.jsx'
-import EspacePage from './pages/EspacePage.jsx'
+import Exploitations from './espace/Exploitations.jsx'
+import MiseEnPage from './espace/MiseEnPage.jsx'
+import PasEncore from './espace/PasEncore.jsx'
+import Profil from './espace/Profil.jsx'
+import { RoleRequis, SelonRole } from './espace/SelonRole.jsx'
+import TableauDeBord from './espace/TableauDeBord.jsx'
+import TableauDeBordAdmin from './espace/TableauDeBordAdmin.jsx'
+import Utilisateurs from './espace/Utilisateurs.jsx'
 
 // La carte est recréée quand on se connecte ou se déconnecte : elle démarre alors dans le bon mode
 // (visiteur = historique seulement ; connecté = prévisions). On attend la vérification du jeton enregistré.
@@ -20,15 +27,27 @@ export default function App() {
       <Route path="/" element={<Accueil />} />
       <Route path="/connexion" element={<Navigate to="/" replace state={{ auth: 'connexion' }} />} />
       <Route path="/inscription" element={<Navigate to="/" replace state={{ auth: 'inscription' }} />} />
-      {/* Espace connecté : pas encore traité. */}
+      {/* Espace connecté (maquette « App », thème clair) : barre latérale + rubriques selon le rôle. */}
       <Route
         path="/espace"
         element={
           <RouteProtegee>
-            <EspacePage />
+            <MiseEnPage />
           </RouteProtegee>
         }
-      />
+      >
+        <Route index element={<SelonRole agriculteur={<TableauDeBord />} admin={<TableauDeBordAdmin />} />} />
+        <Route path="profil" element={<Profil />} />
+        {/* Agriculteur */}
+        <Route path="exploitations" element={<RoleRequis role="agriculteur"><Exploitations /></RoleRequis>} />
+        <Route path="predictions" element={<RoleRequis role="agriculteur"><PasEncore titre="Prédictions" /></RoleRequis>} />
+        <Route path="comparer" element={<RoleRequis role="agriculteur"><PasEncore titre="Comparer des cultures" /></RoleRequis>} />
+        <Route path="planning" element={<RoleRequis role="agriculteur"><PasEncore titre="Planning" /></RoleRequis>} />
+        {/* Administrateur : gestion de la plateforme */}
+        <Route path="utilisateurs" element={<RoleRequis role="admin"><Utilisateurs /></RoleRequis>} />
+        <Route path="modeles" element={<RoleRequis role="admin"><PasEncore titre="Modèles et prédictions" /></RoleRequis>} />
+        <Route path="*" element={<Navigate to="/espace" replace />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

@@ -45,6 +45,9 @@ INSTALLED_APPS = [
     # Applications du projet (une app = une fonctionnalité, créée à son étape avec startapp)
     "core.apps.CoreConfig",
     "comptes.apps.ComptesConfig",  # C1
+    "referentiels.apps.ReferentielsConfig",  # C2 (gouvernorats, cultures, campagnes)
+    "exploitations.apps.ExploitationsConfig",  # C4 (mes exploitations, tableau de bord)
+    "administration.apps.AdministrationConfig",  # C10 (tableau de bord administrateur)
 ]
 
 MIDDLEWARE = [

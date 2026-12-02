@@ -216,6 +216,25 @@ class ProfilTests(APITestCase):
         self.utilisateur.refresh_from_db()
         self.assertTrue(self.utilisateur.check_password(nouveau))
 
+    def test_changement_mot_de_passe_deconnecte_les_autres_sessions(self):
+        self.client.force_authenticate(None)
+        autre_appareil = self.client.post(
+            reverse("comptes:connexion"), {"username": "fellah", "password": MOT_DE_PASSE}
+        ).data
+        self.client.force_authenticate(self.utilisateur)
+        nouveau = "Olivier#Sfax_2026"
+        response = self.client.put(reverse("comptes:mot_de_passe"), {
+            "ancien_mot_de_passe": MOT_DE_PASSE, "nouveau_mot_de_passe1": nouveau, "nouveau_mot_de_passe2": nouveau,
+        }, format="json")
+        self.assertIn("access", response.data)
+        self.client.force_authenticate(None)
+        rafraichir = reverse("comptes:rafraichir_jeton")
+        # L'ancienne session ne peut plus se renouveler ; la nouvelle paire de jetons fonctionne.
+        self.assertEqual(self.client.post(rafraichir, {"refresh": autre_appareil["refresh"]}).status_code, 401)
+        self.assertEqual(self.client.post(rafraichir, {"refresh": response.data["refresh"]}).status_code, 200)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
+        self.assertEqual(self.client.get(self.url).status_code, status.HTTP_200_OK)
+
 
 class RolesTests(APITestCase):
     def setUp(self):
@@ -233,6 +252,69 @@ class RolesTests(APITestCase):
     def test_superutilisateur_est_administrateur(self):
         superuser = Utilisateur.objects.create_superuser(username="super", password=MOT_DE_PASSE)
         self.assertEqual(superuser.role, Utilisateur.Role.ADMIN)
+
+
+class GestionUtilisateursTests(APITestCase):
+    """Gestion des comptes par l'administrateur : filtres, rôle, activation, garde-fous."""
+
+    def setUp(self):
+        self.admin = Utilisateur.objects.create_user("chef", "chef@example.com", role=Utilisateur.Role.ADMIN)
+        self.amine = Utilisateur.objects.create_user("amine", "amine@example.com", MOT_DE_PASSE, first_name="Amine")
+        self.salma = Utilisateur.objects.create_user("salma", "salma@example.com", is_active=False)
+        self.client.force_authenticate(self.admin)
+
+    def url(self, utilisateur):
+        return reverse("comptes:utilisateur", args=[utilisateur.pk])
+
+    def test_liste_et_filtres(self):
+        liste = reverse("comptes:utilisateurs")
+        data = self.client.get(liste).data
+        self.assertEqual({u["username"] for u in data}, {"chef", "amine", "salma"})
+        self.assertEqual(data[0]["nombre_exploitations"], 0)
+        self.assertEqual(data[0]["surface_ha"], 0)
+        self.assertEqual([u["username"] for u in self.client.get(liste, {"recherche": "AMI"}).data], ["amine"])
+        self.assertEqual([u["username"] for u in self.client.get(liste, {"role": "admin"}).data], ["chef"])
+        self.assertEqual([u["username"] for u in self.client.get(liste, {"actif": "false"}).data], ["salma"])
+
+    def test_reserve_aux_administrateurs(self):
+        self.client.force_authenticate(self.amine)
+        self.assertEqual(self.client.patch(self.url(self.salma), {"is_active": True}).status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_changer_role_et_activation(self):
+        response = self.client.patch(self.url(self.amine), {"role": "admin"}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["role_libelle"], "Administrateur")
+        response = self.client.patch(self.url(self.salma), {"is_active": True}, format="json")
+        self.assertTrue(response.data["is_active"])
+
+    def test_seuls_role_et_activation_modifiables(self):
+        self.client.patch(self.url(self.amine), {"email": "pirate@example.com", "username": "x", "is_staff": True}, format="json")
+        self.amine.refresh_from_db()
+        self.assertEqual((self.amine.email, self.amine.username, self.amine.is_staff), ("amine@example.com", "amine", False))
+        self.assertEqual(self.client.put(self.url(self.amine), {}).status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_garde_fous(self):
+        moi = self.url(self.admin)
+        self.assertIn("is_active", self.client.patch(moi, {"is_active": False}, format="json").data)
+        self.assertIn("role", self.client.patch(moi, {"role": "agriculteur"}, format="json").data)
+        superuser = Utilisateur.objects.create_superuser("super", password=MOT_DE_PASSE)
+        self.assertIn("role", self.client.patch(self.url(superuser), {"role": "agriculteur"}, format="json").data)
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.is_active)
+        self.assertEqual(self.admin.role, Utilisateur.Role.ADMIN)
+
+    def test_desactivation_coupe_la_session(self):
+        self.client.force_authenticate(None)
+        jetons = self.client.post(reverse("comptes:connexion"), {"username": "amine", "password": MOT_DE_PASSE}).data
+        self.client.force_authenticate(self.admin)
+        self.client.patch(self.url(self.amine), {"is_active": False}, format="json")
+        self.client.force_authenticate(None)
+        # Ni le jeton d'accès ni le jeton de rafraîchissement ne fonctionnent plus.
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {jetons['access']}")
+        self.assertEqual(self.client.get(reverse("comptes:profil")).status_code, status.HTTP_401_UNAUTHORIZED)
+        self.client.credentials()
+        response = self.client.post(reverse("comptes:rafraichir_jeton"), {"refresh": jetons["refresh"]})
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
 class CreerAdminTests(APITestCase):

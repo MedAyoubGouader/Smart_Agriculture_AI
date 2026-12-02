@@ -7,6 +7,7 @@ from .views import (
     DeconnexionView,
     InscriptionView,
     ProfilView,
+    UtilisateurDetailView,
     UtilisateurListView,
     VerificationMotDePasseView,
 )
@@ -23,4 +24,5 @@ urlpatterns = [
     path("profil/", ProfilView.as_view(), name="profil"),
     path("profil/mot-de-passe/", ChangementMotDePasseView.as_view(), name="mot_de_passe"),
     path("utilisateurs/", UtilisateurListView.as_view(), name="utilisateurs"),
+    path("utilisateurs/<int:pk>/", UtilisateurDetailView.as_view(), name="utilisateur"),
 ]

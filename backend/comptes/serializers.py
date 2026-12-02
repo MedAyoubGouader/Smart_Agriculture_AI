@@ -83,6 +83,39 @@ class UtilisateurSerializer(serializers.ModelSerializer):
         return valeur
 
 
+class GestionUtilisateurSerializer(serializers.ModelSerializer):
+    """Gestion des comptes par un administrateur : seuls le rôle et l'état actif sont modifiables."""
+
+    role_libelle = serializers.CharField(source="get_role_display", read_only=True)
+    # Calculés en base par la vue (annotate) : nombre d'exploitations et surface déclarée.
+    nombre_exploitations = serializers.IntegerField(read_only=True)
+    surface_ha = serializers.FloatField(read_only=True)
+
+    class Meta:
+        model = Utilisateur
+        fields = [
+            "id", "username", "first_name", "last_name", "email", "role", "role_libelle",
+            "is_active", "date_joined", "last_login", "nombre_exploitations", "surface_ha",
+        ]
+        read_only_fields = ["id", "username", "first_name", "last_name", "email", "date_joined", "last_login"]
+
+    def _est_moi(self):
+        return self.instance is not None and self.instance.pk == self.context["request"].user.pk
+
+    def validate_role(self, valeur):
+        if self.instance is not None and valeur != Utilisateur.Role.ADMIN:
+            if self._est_moi():
+                raise serializers.ValidationError("Vous ne pouvez pas retirer votre propre rôle d'administrateur.")
+            if self.instance.is_superuser:
+                raise serializers.ValidationError("Un superutilisateur reste toujours administrateur.")
+        return valeur
+
+    def validate_is_active(self, valeur):
+        if not valeur and self._est_moi():
+            raise serializers.ValidationError("Vous ne pouvez pas désactiver votre propre compte.")
+        return valeur
+
+
 class ChangementMotDePasseSerializer(serializers.Serializer):
     ancien_mot_de_passe = serializers.CharField(write_only=True, trim_whitespace=False)
     nouveau_mot_de_passe1 = serializers.CharField(write_only=True, trim_whitespace=False)
