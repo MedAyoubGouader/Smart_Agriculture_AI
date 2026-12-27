@@ -1,0 +1,7 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+ail,TN13,2025-2026,6.024,6.021,6.027,6.417,-6.1,0.0,intermediaire,regional_indicatif,ail_ayoub_v2
+ail,TN23,2025-2026,7.524,7.521,7.527,7.0,7.5,0.0,intermediaire,regional_indicatif,ail_ayoub_v2
+ail,TN32,2025-2026,10.0,9.997,10.003,17.906,-44.2,1.0,faible,regional_indicatif,ail_ayoub_v2
+ail,TN42,2025-2026,10.0,9.997,10.003,10.0,0.0,0.0,intermediaire,regional_indicatif,ail_ayoub_v2
+ail,TN43,2025-2026,10.0,9.997,10.003,10.0,0.0,0.0,intermediaire,regional_indicatif,ail_ayoub_v2
+ail,TN61,2025-2026,9.456,9.453,9.459,,,,non_fiable,regional_indicatif,ail_ayoub_v2

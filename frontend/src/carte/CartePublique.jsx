@@ -6,7 +6,7 @@ import Catalogue from './Catalogue.jsx'
 import {
   aHistorique, aPrevisionRegionale, anneeHistorique, anneesCulture, assurer, autreCulture, campagne, campagnePrevision,
   catalogue, chargerCatalogue, cleCatalogue, codesCultures, cultureParDefaut, derniereAnnee, erreurChargement, pret,
-  titreCouche, useDonnees, valeursSequentielles,
+  sansModele, titreCouche, useDonnees, valeursSequentielles,
 } from './donnees.js'
 import { Icone } from './elements.jsx'
 import EspaceTravail from './EspaceTravail.jsx'
@@ -389,6 +389,7 @@ function CarteChargee() {
         annees={annees}
         annee={annee}
         prevision={prevision && aPrevisionRegionale(cultureFiche)}
+        sansModele={sansModele(cultureFiche)}
         visiteur={!prevision}
         enLecture={enLecture}
         onAnnee={(y) => { setEnLecture(false); setAnnee(y) }}

@@ -1,0 +1,5 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+raisin,TN42,2025-2026,28.005,17.167,38.842,31.25,-10.4,0.361,faible,regional_indicatif,raisin_ayoub_v2
+raisin,TN43,2025-2026,14.735,3.898,25.572,20.434,-27.9,0.576,faible,regional_indicatif,raisin_ayoub_v2
+raisin,TN51,2025-2026,8.184,0.0,19.021,3.409,140.1,0.259,favorable,regional_indicatif,raisin_ayoub_v2
+raisin,TN63,2025-2026,11.757,0.92,22.595,2.889,307.0,0.132,favorable,regional_indicatif,raisin_ayoub_v2

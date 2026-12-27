@@ -1,0 +1,13 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+triticale,TN11,2025-2026,2.272,1.078,3.466,2.093,8.5,0.261,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN12,2025-2026,1.874,0.68,3.068,1.727,8.5,0.299,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN13,2025-2026,2.43,1.236,3.624,2.26,7.5,0.252,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN14,2025-2026,2.124,0.93,3.318,2.037,4.3,0.298,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN15,2025-2026,2.099,0.905,3.293,2.082,0.8,0.321,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN16,2025-2026,1.527,0.333,2.721,1.453,5.1,0.348,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN17,2025-2026,2.013,0.819,3.207,1.867,7.8,0.289,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN21,2025-2026,2.096,0.902,3.29,2.058,1.8,0.315,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN22,2025-2026,2.238,1.044,3.432,1.645,36.1,0.161,favorable,regional_indicatif,triticale_ayoub_v2
+triticale,TN23,2025-2026,1.626,0.432,2.82,1.424,14.2,0.301,favorable,regional_indicatif,triticale_ayoub_v2
+triticale,TN24,2025-2026,1.591,0.397,2.785,1.554,2.4,0.355,intermediaire,regional_indicatif,triticale_ayoub_v2
+triticale,TN61,2025-2026,1.873,0.679,3.067,1.25,49.8,0.174,favorable,regional_indicatif,triticale_ayoub_v2

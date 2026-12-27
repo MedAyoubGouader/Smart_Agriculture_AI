@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
-  INDICATEURS, aHistorique, aUneCarte, campagnePrevision, codesCultures, culture, estSequentielle, fmt,
-  historiqueCharge, metrique, previsionNationale, predictionsChargees, titreCouche,
+  INDICATEURS, MESSAGE_HISTORIQUE, aHistorique, aUneCarte, campagnePrevision, codesCultures, culture, estSequentielle,
+  fmt, historiqueCharge, metrique, previsionNationale, predictionsChargees, sansModele, titreCouche,
 } from './donnees.js'
 import { BadgeFiabilite, Chargement, Icone, LegendePrediction, LegendeSequentielle, MiniCourbe } from './elements.jsx'
 
@@ -74,6 +74,8 @@ function CarteCouche({ couche, annee, pcodes, menuOuvert, actions, glisser }) {
             {menuOuvert && <MenuCultures couche={couche} onChoisir={(k) => actions.choisirCulture(couche.uid, k)} />}
           </div>
         )}
+
+        {couche.kind === 'hist' && sansModele(couche.crop) && <div className="notice">{MESSAGE_HISTORIQUE}</div>}
 
         {couche.kind === 'pred' && C.rel === 1 && (
           <>

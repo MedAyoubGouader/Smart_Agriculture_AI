@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
-  CLASSES, COULEURS, aPrevisionRegionale, campagne, campagnePrevision, classeAffichee, culture as infosCulture,
-  derniereAnnee, estNationale, fmt, historiqueCharge, metrique, moyenne, prediction, predictionNationale,
-  predictionsChargees, seriePcode, seuils, signe,
+  CLASSES, COULEURS, MESSAGE_HISTORIQUE, aPrevisionRegionale, campagne, campagnePrevision, classeAffichee,
+  culture as infosCulture, derniereAnnee, estNationale, fmt, historiqueCharge, metrique, moyenne, prediction,
+  predictionNationale, predictionsChargees, sansModele, seriePcode, seuils, signe,
 } from './donnees.js'
 import { BadgeFiabilite, Chargement, Icone } from './elements.jsx'
 
@@ -128,6 +128,13 @@ function CorpsHistorique({ culture, pcode, annee, verrou, onVerrou }) {
   const v = serie?.[y]?.r
   return (
     <>
+      {/* Culture sans modèle : le message prend la place de la prévision (connecté ou non). */}
+      {sansModele(culture) && (
+        <div className="sans-modele">
+          <span className="clsb na">Pas de prévision</span>
+          <p className="notice">{MESSAGE_HISTORIQUE}</p>
+        </div>
+      )}
       {!serie ? <SansHistorique C={C} /> : (
         <>
           <div>
@@ -276,7 +283,9 @@ function CorpsPrevision({ culture, pcode }) {
 
 export default function FicheRegion({ pcode, region, culture, annee, prevision, cultureComparee, onFermer, onComparer, onVerrou }) {
   // Connecté + campagne à venir : la prévision ; sinon (visiteur, ou campagne passée) : l'historique officiel.
-  const montrePrevision = prevision && annee === 'pred'
+  // Une culture sans modèle n'a que son historique, même connecté (et rien à déverrouiller pour un visiteur).
+  const sans = sansModele(culture)
+  const montrePrevision = prevision && annee === 'pred' && !sans
   return (
     <aside className="ui fiche glass" aria-label={`Fiche région ${region?.nom ?? ''}`}>
       <div className="fi-h">
@@ -290,7 +299,7 @@ export default function FicheRegion({ pcode, region, culture, annee, prevision, 
       <div className="fi-b">
         {montrePrevision
           ? <CorpsPrevision culture={culture} pcode={pcode} />
-          : <CorpsHistorique culture={culture} pcode={pcode} annee={annee} verrou={!prevision} onVerrou={onVerrou} />}
+          : <CorpsHistorique culture={culture} pcode={pcode} annee={annee} verrou={!prevision && !sans} onVerrou={onVerrou} />}
       </div>
       <div className="fi-f">
         <button type="button" className="btn-gold" style={{ justifyContent: 'center' }} disabled={cultureComparee === culture} onClick={onComparer}>

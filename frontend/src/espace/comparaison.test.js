@@ -96,6 +96,19 @@ describe('resume', () => {
     expect(texte).toContain('Pas de prévision fiable pour agrumes')
   })
 
+  it('donne le message « historique » pour une culture sans modèle', () => {
+    const pomme = { nom: 'Pommier', prevision: null, historique: true }
+    const orge = { nom: 'Orge', prevision: prev({ classe: 'favorable', ecart_moyenne_pct: 12 }) }
+    expect(resume({ ...base, a: pomme, b: orge })).toBe(
+      "À Jendouba en 2025-2026, orge s'annonce au-dessus de sa moyenne (+12 %). "
+      + 'Pommier : données insuffisantes pour une prévision fiable — historique officiel seulement.',
+    )
+    expect(resume({ ...base, a: pomme, b: { nom: 'Pêcher', prevision: null, historique: true } }))
+      .toBe('Pommier : données insuffisantes pour une prévision fiable — historique officiel seulement. '
+        + 'Pêcher : données insuffisantes pour une prévision fiable — historique officiel seulement.')
+    expect(avantage(pomme.prevision, orge.prevision)).toBeNull()
+  })
+
   it('se rabat sur l\'historique quand aucune des deux n\'a de prévision', () => {
     expect(resume({ ...base, a: { nom: 'Agrumes', prevision: null }, b: { nom: 'Dattes', prevision: null } }))
       .toContain('seul leur historique est comparé')

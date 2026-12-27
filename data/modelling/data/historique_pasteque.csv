@@ -1,0 +1,219 @@
+﻿culture,famille,gouvernorat,pcode,delegation,niveau,annee,saison,regime,variete,superficie_ha,production_t,rendement_t_ha,nombre_arbres,densite_arbres_ha,source,alerte
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2005,saison,irrigue,standard,223.0,3815.0,17.1076,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2006,saison,irrigue,standard,238.0,5236.0,22.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2008,saison,irrigue,standard,128.0,2150.0,16.7969,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2010,saison,irrigue,standard,218.0,4375.0,20.0688,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2011,saison,irrigue,standard,215.0,3870.0,18.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2012,saison,irrigue,standard,207.5,4150.0,20.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2013,saison,irrigue,standard,84.0,1690.0,20.119,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2014,saison,irrigue,standard,98.0,2450.0,25.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2015,saison,irrigue,standard,119.0,2435.0,20.4622,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2016,saison,irrigue,standard,140.0,2850.0,20.3571,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2017,saison,irrigue,standard,97.5,1950.0,20.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2018,saison,irrigue,standard,107.25,2165.0,20.1865,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ariana,TN12,ENSEMBLE_GOUVERNORAT,gouvernorat,2019,saison,irrigue,standard,170.0,3400.0,20.0,,,CRDA_Ariana_mar,
+pasteque,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2018,ete,irrigue,standard,16.0,960.0,60.0,,,CRDA_BenArous_ete,
+pasteque,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2019,ete,irrigue,standard,10.0,700.0,70.0,,,CRDA_BenArous_ete,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2020,saison,protege,standard,10.0,400.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2020,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2021,saison,protege,standard,15.0,600.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2021,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2022,saison,protege,standard,20.0,800.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2022,ete,tous_regimes,standard,62.0,1860.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2023,saison,protege,standard,19.0,760.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2023,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2024,saison,protege,standard,65.0,2100.0,32.3077,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,السبيخة,delegation,2024,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2020,saison,protege,standard,10.0,400.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2020,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2021,saison,protege,standard,125.0,4800.0,38.4,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2021,ete,tous_regimes,standard,80.0,2400.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2022,saison,protege,standard,110.0,4350.0,39.5455,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2022,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2023,saison,protege,standard,90.0,3550.0,39.4444,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2023,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2024,saison,protege,standard,170.0,5950.0,35.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشبيكة,delegation,2024,ete,tous_regimes,standard,80.0,2400.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2020,saison,protege,standard,570.0,22800.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2020,ete,tous_regimes,standard,30.0,900.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2021,saison,protege,standard,550.0,22000.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2021,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2022,saison,protege,standard,350.0,14000.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2022,ete,tous_regimes,standard,30.0,900.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2023,saison,protege,standard,250.0,10000.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2023,ete,tous_regimes,standard,50.0,1500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2024,saison,protege,standard,350.0,3000.0,8.5714,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,الشراردة,delegation,2024,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,العلا,delegation,2021,ete,tous_regimes,standard,25.0,750.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,
+pasteque,maraichage,Kairouan,TN41,العلا,delegation,2024,saison,protege,standard,25.0,750.0,30.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,العلا,delegation,2024,ete,tous_regimes,standard,25.0,750.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2020,saison,protege,standard,20.0,800.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2020,ete,tous_regimes,standard,30.0,900.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2021,saison,protege,standard,30.0,1200.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2021,ete,tous_regimes,standard,70.0,2100.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2022,saison,protege,standard,30.5,1217.5,39.918,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2022,ete,tous_regimes,standard,90.0,2700.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2023,saison,protege,standard,6.0,240.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2023,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2024,saison,protege,standard,130.0,4400.0,33.8462,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,القيروان الجنوبية,delegation,2024,ete,tous_regimes,standard,80.0,2400.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2020,ete,tous_regimes,standard,10.0,300.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2021,ete,tous_regimes,standard,10.0,300.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2022,ete,tous_regimes,standard,5.0,150.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2023,ete,tous_regimes,standard,5.0,150.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2024,ete,tous_regimes,standard,5.0,150.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,القيروان الشمالية,delegation,2024,saison,protege,standard,5.0,150.0,30.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2020,ete,tous_regimes,standard,250.0,7500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2020,saison,protege,standard,10.0,350.0,35.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2021,ete,tous_regimes,standard,120.0,3600.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2022,ete,tous_regimes,standard,100.0,3000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2022,saison,protege,standard,5.0,175.0,35.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2023,ete,tous_regimes,standard,160.0,4800.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2023,saison,protege,standard,50.0,1950.0,39.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2024,ete,tous_regimes,standard,150.0,4500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,بوحجلة,delegation,2024,saison,protege,standard,160.0,4850.0,30.3125,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حاجب العيون,delegation,2021,ete,tous_regimes,standard,120.0,3600.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حاجب العيون,delegation,2022,ete,tous_regimes,standard,70.0,2100.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حاجب العيون,delegation,2023,ete,tous_regimes,standard,40.0,1200.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حاجب العيون,delegation,2024,saison,protege,standard,5.0,150.0,30.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حاجب العيون,delegation,2024,ete,tous_regimes,standard,5.0,150.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2020,ete,tous_regimes,standard,160.0,4800.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2020,saison,protege,standard,150.0,6000.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2021,ete,tous_regimes,standard,150.0,4500.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2021,saison,protege,standard,120.0,4800.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2022,ete,tous_regimes,standard,300.0,9000.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2022,saison,protege,standard,150.0,6000.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2023,ete,tous_regimes,standard,220.0,6600.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2023,saison,protege,standard,180.0,7200.0,40.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2024,ete,tous_regimes,standard,260.0,7800.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,حفوز,delegation,2024,saison,protege,standard,420.0,14200.0,33.8095,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,نصرالله,delegation,2020,ete,tous_regimes,standard,70.0,2100.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,نصرالله,delegation,2021,ete,tous_regimes,standard,25.0,750.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kairouan,TN41,نصرالله,delegation,2022,saison,protege,standard,4.5,157.5,35.0,,,dcd7e105-79f6-4d62-a209-088016217f74,
+pasteque,maraichage,Kairouan,TN41,نصرالله,delegation,2022,ete,tous_regimes,standard,23.0,690.0,30.0,,,c9ae7180-da26-47e4-bcab-4518d8a66b0b,rendement_toujours_identique
+pasteque,maraichage,Kasserine,TN42,العيون,delegation,2022,ete,plein_champ,standard,35.0,1050.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,العيون,delegation,2023,ete,plein_champ,standard,1050.0,35.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,القصرين ج,delegation,2022,ete,plein_champ,standard,10.0,300.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,القصرين ج,delegation,2023,ete,plein_champ,standard,300.0,10.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,القصرين ش,delegation,2022,ete,plein_champ,standard,3.0,90.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,القصرين ش,delegation,2023,ete,plein_champ,standard,90.0,3.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,الماجل,delegation,2022,ete,plein_champ,standard,5.0,150.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,الماجل,delegation,2023,ete,plein_champ,standard,150.0,5.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,تالة,delegation,2022,ete,plein_champ,standard,5.0,150.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,تالة,delegation,2023,ete,plein_champ,standard,150.0,5.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,جدليان,delegation,2022,ete,plein_champ,standard,2.0,60.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,جدليان,delegation,2023,ete,plein_champ,standard,60.0,2.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,حاسي الفريد,delegation,2022,ete,plein_champ,standard,5.0,150.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,حاسي الفريد,delegation,2023,ete,plein_champ,standard,150.0,5.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,حيدرة,delegation,2022,ete,plein_champ,standard,2.0,60.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,حيدرة,delegation,2023,ete,plein_champ,standard,60.0,2.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,سبيبة,delegation,2022,ete,plein_champ,standard,20.0,600.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,سبيبة,delegation,2023,ete,plein_champ,standard,600.0,20.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,سبيطلة,delegation,2022,ete,plein_champ,standard,250.0,7500.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,سبيطلة,delegation,2023,ete,plein_champ,standard,7500.0,250.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,فريانة,delegation,2022,ete,plein_champ,standard,3.0,90.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,فريانة,delegation,2023,ete,plein_champ,standard,90.0,3.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,فوسانة,delegation,2022,ete,plein_champ,standard,100.0,3000.0,30.0,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Kasserine,TN42,فوسانة,delegation,2023,ete,plein_champ,standard,3000.0,100.0,0.0333,,,CRDA_Kasserine_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2013,ete,tous_regimes,standard,63.0,1920.0,30.4762,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2014,ete,tous_regimes,standard,234.75,4675.0,19.9148,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2015,ete,tous_regimes,standard,176.65,5040.0,28.531,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2016,ete,tous_regimes,standard,52.95,1855.25,35.0378,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2017,ete,tous_regimes,standard,159.18,3070.16,19.2874,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2018,ete,tous_regimes,standard,107.1,3035.5,28.3427,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2019,ete,tous_regimes,standard,81.45,2830.75,34.7545,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2020,ete,tous_regimes,standard,199.35,6277.25,31.4886,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2021,ete,tous_regimes,standard,204.2,6292.3,30.8144,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2022,ete,tous_regimes,standard,194.0,6104.0,31.4639,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2023,ete,tous_regimes,standard,113.0,3398.0,30.0708,,,Monastir_ete,
+pasteque,maraichage,Monastir,TN32,,gouvernorat,2024,ete,tous_regimes,standard,65.0,1920.0,29.5385,,,Monastir_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2021,ete,tous_regimes,standard,50.0,2000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2021,primeur,tunnel,standard,100.0,2150.0,21.5,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2021,primeur,serre,standard,100.0,2150.0,21.5,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2022,ete,tous_regimes,standard,200.0,8000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2022,primeur,tunnel,standard,100.0,4500.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2023,ete,tous_regimes,standard,300.0,13500.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2023,primeur,tunnel,standard,200.0,9000.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2023,primeur,serre,standard,200.0,9000.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2024,ete,tous_regimes,standard,50.0,2250.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2024,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2024,arriere_saison,tous_regimes,standard,10.0,400.0,40.0,,,SB_346_arriere_saison,
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2021,primeur,serre,standard,500.0,22500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2021,primeur,tunnel,standard,500.0,22500.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2022,ete,tous_regimes,standard,50.0,2000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2022,primeur,tunnel,standard,280.0,12600.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2023,primeur,serre,standard,300.0,13500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2023,primeur,tunnel,standard,300.0,13500.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2024,primeur,tunnel,standard,150.0,6750.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2021,ete,tous_regimes,standard,37.0,1480.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2022,ete,tous_regimes,standard,30.0,1200.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2023,ete,tous_regimes,standard,5.0,225.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2024,ete,tous_regimes,standard,10.0,450.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2021,primeur,serre,standard,100.0,4500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2021,primeur,tunnel,standard,100.0,4500.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2022,ete,tous_regimes,standard,70.0,2800.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2022,primeur,tunnel,standard,144.0,6480.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2023,primeur,serre,standard,100.0,4500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2023,ete,tous_regimes,standard,100.0,4500.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2023,primeur,tunnel,standard,100.0,4500.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2024,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2021,ete,tous_regimes,standard,40.0,1600.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2021,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2021,primeur,serre,standard,20.0,900.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2022,ete,tous_regimes,standard,70.0,2800.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2022,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2023,ete,tous_regimes,standard,5.0,225.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2024,ete,tous_regimes,standard,10.0,450.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,المزونة,delegation,2022,primeur,tunnel,standard,40.0,1800.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المزونة,delegation,2022,ete,tous_regimes,standard,20.0,800.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,المزونة,delegation,2023,primeur,tunnel,standard,118.0,5310.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المزونة,delegation,2023,primeur,serre,standard,118.0,5310.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,المزونة,delegation,2024,primeur,tunnel,standard,111.0,4995.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2021,primeur,serre,standard,100.0,4500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2021,primeur,tunnel,standard,100.0,4500.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2022,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2022,ete,tous_regimes,standard,10.0,400.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2023,primeur,serre,standard,20.0,900.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2023,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,المكناسي,delegation,2024,primeur,tunnel,standard,4.0,180.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2021,primeur,tunnel,standard,32.0,1440.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2021,ete,tous_regimes,standard,200.0,8000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2021,primeur,serre,standard,32.0,1440.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2022,primeur,tunnel,standard,5.0,225.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2022,ete,tous_regimes,standard,50.0,2000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2023,ete,tous_regimes,standard,45.0,2025.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2024,ete,tous_regimes,standard,25.0,1125.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بن عون,delegation,2022,primeur,tunnel,standard,5.0,225.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بن عون,delegation,2023,ete,tous_regimes,standard,3.0,135.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بن عون,delegation,2023,primeur,serre,standard,2.0,90.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بن عون,delegation,2023,primeur,tunnel,standard,2.0,90.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2021,primeur,serre,standard,70.0,3150.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2021,primeur,tunnel,standard,70.0,3150.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2021,ete,tous_regimes,standard,70.0,2800.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2023,primeur,serre,standard,20.0,900.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2023,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2023,ete,tous_regimes,standard,20.0,900.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2021,ete,tous_regimes,standard,250.0,10000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2021,primeur,tunnel,standard,100.0,4500.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2021,primeur,serre,standard,100.0,4500.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2022,ete,tous_regimes,standard,250.0,10000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2023,ete,tous_regimes,standard,5.0,225.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2024,ete,tous_regimes,standard,5.0,225.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2024,arriere_saison,tous_regimes,standard,4.0,160.0,40.0,,,SB_346_arriere_saison,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2021,primeur,tunnel,standard,20.0,900.0,45.0,,,SB_351_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2021,ete,tous_regimes,standard,350.0,14000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2021,primeur,serre,standard,20.0,900.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2022,ete,tous_regimes,standard,150.0,6000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2023,ete,tous_regimes,standard,50.0,2250.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2024,ete,tous_regimes,standard,60.0,2700.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2021,primeur,tunnel,standard,50.0,2250.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2021,primeur,serre,standard,50.0,2250.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2021,ete,tous_regimes,standard,70.0,2800.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2022,primeur,tunnel,standard,30.0,1350.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2022,ete,tous_regimes,standard,100.0,4000.0,40.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2023,primeur,tunnel,standard,10.0,450.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2023,primeur,serre,standard,10.0,450.0,45.0,,,SB_347_primeur,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2023,ete,tous_regimes,standard,5.0,225.0,45.0,,,SB_7_ete,
+pasteque,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2024,primeur,tunnel,standard,10.0,450.0,45.0,,,SB_351_primeur,rendement_toujours_identique
+pasteque,maraichage,Tunis,TN11,,gouvernorat,2021,ete,irrigue,standard,1.0,20.0,20.0,,,TUNIS_MAR_ete,
+pasteque,maraichage,Tunis,TN11,,gouvernorat,2022,ete,irrigue,standard,1.0,20.0,20.0,,,TUNIS_MAR_ete,

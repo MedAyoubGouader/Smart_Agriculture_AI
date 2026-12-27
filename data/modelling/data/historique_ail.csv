@@ -1,0 +1,90 @@
+﻿culture,famille,gouvernorat,pcode,delegation,niveau,annee,saison,regime,variete,superficie_ha,production_t,rendement_t_ha,nombre_arbres,densite_arbres_ha,source,alerte
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2018,hiver,irrigue,standard,3.0,21.0,7.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2019,hiver,irrigue,standard,1.0,7.0,7.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2020,hiver,irrigue,standard,3.0,18.0,6.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2021,hiver,irrigue,standard,2.0,12.0,6.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2022,hiver,irrigue,standard,2.0,12.0,6.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Ben Arous,TN13,ENSEMBLE_GOUVERNORAT,gouvernorat,2023,hiver,irrigue,standard,1.0,7.0,7.0,,,CRDA_BenArous_hiver,
+ail,maraichage,Gafsa,TN61,ENSEMBLE_GOUVERNORAT,gouvernorat,2019,hiver,irrigue,standard,150.0,25550.0,170.3333,,,CRDA_Gafsa_mar,rendement_trop_eleve
+ail,maraichage,Kasserine,TN42,العيـــون,delegation,2022,hiver,plein_champ,standard,3.0,30.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,العيـــون,delegation,2023,hiver,plein_champ,standard,3.0,30.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,العيون,delegation,2024,hiver,plein_champ,standard,4.0,40.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,القصرين ج,delegation,2022,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,القصرين ج,delegation,2023,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,القصرين ج,delegation,2024,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,القصرين ش,delegation,2022,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,القصرين ش,delegation,2023,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,القصرين ش,delegation,2024,hiver,plein_champ,standard,2.0,20.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,الماجــل,delegation,2022,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,الماجــل,delegation,2023,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,الماجل,delegation,2024,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,تالة,delegation,2022,hiver,plein_champ,standard,15.0,150.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,تالة,delegation,2023,hiver,plein_champ,standard,15.0,150.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,تالة,delegation,2024,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,جدليان,delegation,2022,hiver,plein_champ,standard,3.0,30.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,جدليان,delegation,2023,hiver,plein_champ,standard,3.0,30.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,جدليان,delegation,2024,hiver,plein_champ,standard,2.0,20.0,10.0,,,CRDA_Kasserine_hiv,rendement_toujours_identique
+ail,maraichage,Kasserine,TN42,"ح, الفريد",delegation,2024,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,حاسي الفريد,delegation,2022,hiver,plein_champ,standard,4.0,40.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,حاسي الفريد,delegation,2023,hiver,plein_champ,standard,4.0,40.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيبة,delegation,2024,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيبــــة,delegation,2022,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيبــــة,delegation,2023,hiver,plein_champ,standard,10.0,100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيطلة,delegation,2024,hiver,plein_champ,standard,120.0,1200.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيطلــة,delegation,2022,hiver,plein_champ,standard,110.0,1100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,سبيطلــة,delegation,2023,hiver,plein_champ,standard,110.0,1100.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فريانة,delegation,2024,hiver,plein_champ,standard,2.0,20.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فريانــة,delegation,2022,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فريانــة,delegation,2023,hiver,plein_champ,standard,5.0,50.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فوسانة,delegation,2024,hiver,plein_champ,standard,30.0,300.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فوسانــــة,delegation,2022,hiver,plein_champ,standard,40.0,400.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Kasserine,TN42,فوسانــــة,delegation,2023,hiver,plein_champ,standard,40.0,400.0,10.0,,,CRDA_Kasserine_hiv,
+ail,maraichage,Le Kef,TN23,ENSEMBLE_GOUVERNORAT,gouvernorat,2022,hiver,tous_regimes,standard,35.0,245.0,7.0,,,CRDA_Kef_9dc9abff,
+ail,maraichage,Monastir,TN32,,gouvernorat,2013,hiver,tous_regimes,standard,1.0,10.0,10.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2014,hiver,tous_regimes,standard,0.5,11.0,22.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2015,hiver,tous_regimes,standard,1.0,20.0,20.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2016,hiver,tous_regimes,standard,1.0,15.0,15.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2017,hiver,tous_regimes,standard,2.15,43.0,20.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2018,hiver,tous_regimes,standard,1.5,30.0,20.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2019,hiver,tous_regimes,standard,3.5,70.0,20.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2020,hiver,tous_regimes,standard,2.0,40.0,20.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2021,hiver,tous_regimes,standard,3.0,51.0,17.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2022,hiver,tous_regimes,standard,0.5,15.0,30.0,,,Monastir_hiver,
+ail,maraichage,Monastir,TN32,,gouvernorat,2023,hiver,tous_regimes,standard,2.0,20.0,10.0,,,Monastir_hiver,
+ail,maraichage,Sidi Bouzid,TN43,أولاد حفوز,delegation,2023,hiver,tous_regimes,standard,20.0,200.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,الرقاب,delegation,2022,hiver,tous_regimes,standard,10.0,100.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2021,hiver,tous_regimes,standard,25.0,250.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2023,hiver,tous_regimes,standard,15.0,150.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2024,hiver,tous_regimes,standard,10.0,100.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السبالة,delegation,2025,hiver,tous_regimes,standard,20.0,200.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2023,hiver,tous_regimes,standard,5.0,50.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,السعيدة,delegation,2024,hiver,tous_regimes,standard,2.0,20.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2021,hiver,tous_regimes,standard,10.0,100.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2022,hiver,tous_regimes,standard,30.0,300.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2023,hiver,tous_regimes,standard,7.0,70.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2024,hiver,tous_regimes,standard,15.0,150.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,السوق الجديد,delegation,2025,hiver,tous_regimes,standard,25.0,250.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2021,hiver,tous_regimes,standard,10.0,100.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2022,hiver,tous_regimes,standard,50.0,500.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2023,hiver,tous_regimes,standard,18.0,180.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2024,hiver,tous_regimes,standard,15.0,150.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بئر الحفي,delegation,2025,hiver,tous_regimes,standard,30.0,300.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بن عون,delegation,2021,hiver,tous_regimes,standard,5.0,50.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2021,hiver,tous_regimes,standard,35.0,350.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2022,hiver,tous_regimes,standard,100.0,1000.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2023,hiver,tous_regimes,standard,5.0,50.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الشرقية,delegation,2024,hiver,tous_regimes,standard,40.0,400.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2021,hiver,tous_regimes,standard,510.0,5100.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2022,hiver,tous_regimes,standard,550.0,5500.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2023,hiver,tous_regimes,standard,550.0,5500.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الغربية,delegation,2024,hiver,tous_regimes,standard,400.0,4000.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,بوزيد الغربية + الهشرية,delegation,2025,hiver,tous_regimes,standard,650.0,6500.0,10.0,,,SB_7_hiver,
+ail,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2021,hiver,tous_regimes,standard,20.0,200.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2022,hiver,tous_regimes,standard,30.0,300.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2023,hiver,tous_regimes,standard,25.0,250.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2024,hiver,tous_regimes,standard,30.0,300.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,جلمة,delegation,2025,hiver,tous_regimes,standard,30.0,300.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2021,hiver,tous_regimes,standard,10.0,100.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2022,hiver,tous_regimes,standard,15.0,150.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2024,hiver,tous_regimes,standard,5.0,50.0,10.0,,,SB_7_hiver,rendement_toujours_identique
+ail,maraichage,Sidi Bouzid,TN43,منزل بوزيان,delegation,2025,hiver,tous_regimes,standard,5.0,50.0,10.0,,,SB_7_hiver,rendement_toujours_identique

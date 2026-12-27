@@ -22,12 +22,14 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from comptes.models import Utilisateur
+from donnees.models import RendementHistorique
 from exploitations.models import Exploitation
-from referentiels.models import Culture, Gouvernorat
+from referentiels.models import Culture, Gouvernorat, SaisonAgricole
 
 from . import calculs, service
 from .management.commands.importer_predictions import COLONNES_METRIQUES, COLONNES_PREDICTIONS
 from .models import ImportPredictions, MetriqueModele, Prediction
+from .selection import MESSAGE_HISTORIQUE
 from .service.climat_mensuel import CLIMAT
 
 
@@ -514,5 +516,94 @@ class CoherenceModelesTests(DossierModellingMixin, APITestCase):
                             continue  # part irriguée manquante : le fichier de Colab a utilisé une autre valeur
                         valeur = service.estimer(culture, g)["rendement_predit_t_ha"]
                     ecarts.append((abs(valeur - carte.rendement_predit_t_ha), code, pcode))
-        self.assertGreater(len(ecarts), 150)
+        # Céréales + 4 cultures du registre (les 11 sans modèle retenu sont archivées) : un peu plus de 100 cas.
+        self.assertGreater(len(ecarts), 90)
         self.assertLess(max(ecarts)[0], 0.01, max(ecarts))
+
+
+# --- Culture de niveau « historique » (pas de modèle retenu) ---------------------------------------------
+
+
+class CultureHistoriqueTests(DossierModelesMixin, APITestCase):
+    """
+    Une culture sans modèle retenu (ici le pommier) : son historique s'affiche, jamais une prévision, et aucune
+    route ne plante sans prévision ni métrique. Ses anciens fichiers rangés dans un sous-dossier sont ignorés.
+    """
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("charger_referentiels", stdout=StringIO())
+        cls.agriculteur = Utilisateur.objects.create_user("amine", "amine@example.com", "Champ!Violet_7294")
+        cls.admin = Utilisateur.objects.create_user(
+            "chef", "chef@example.com", "Champ!Violet_7294", role=Utilisateur.Role.ADMIN
+        )
+        cls.pomme = Culture.objects.get(code="pomme")
+        cls.kasserine = Gouvernorat.objects.get(pcode="TN42")
+        RendementHistorique.objects.create(
+            culture=cls.pomme, gouvernorat=cls.kasserine, annee=2020, rendement_t_ha=12.5,
+            campagne=SaisonAgricole.objects.get(libelle="2019-2020"),
+        )
+
+    def setUp(self):
+        dossier = self.dossier_modeles()
+        # Anciens fichiers du pommier archivés : ni l'import ni le service ne doivent les lire.
+        archives = dossier / "_archives_ayoub"
+        (archives / "modele").mkdir(parents=True)
+        ecrire_csv(archives / "predictions_pomme.csv", COLONNES_PREDICTIONS,
+                   [ligne_prediction("pomme", "TN42", 14.0, 12.0, "favorable", "regional_indicatif")])
+        ecrire_csv(archives / "metriques_pomme.csv", COLONNES_METRIQUES,
+                   [["pomme", 1.0, 1.2, 0.1, 0.9, 1.1, "pomme_ayoub_v2", "2022-2024"]])
+        joblib.dump(FauxModeleRegistre(), archives / "modele" / "modele_pomme_ayoub.joblib")
+        self.importer(dossier)
+        reglage = override_settings(MODELLING_DIR=dossier)
+        reglage.enable()
+        self.addCleanup(reglage.disable)
+
+    def test_archives_ignorees_et_niveau_historique(self):
+        self.pomme.refresh_from_db()
+        self.assertEqual(self.pomme.niveau, Culture.Niveau.HISTORIQUE)
+        self.assertFalse(Prediction.objects.filter(culture=self.pomme).exists())
+        self.assertFalse(MetriqueModele.objects.filter(culture=self.pomme).exists())
+
+    def test_catalogue(self):
+        pomme = next(c for c in self.client.get(reverse("prediction:catalogue")).data if c["code"] == "pomme")
+        self.assertEqual(pomme["niveau"], "historique")
+        self.assertIsNone(pomme["prevision"])
+        self.assertEqual(pomme["historique"]["derniere_campagne"], "2019-2020")
+
+    def test_carte_et_historique(self):
+        self.client.force_authenticate(self.agriculteur)
+        carte = self.client.get(reverse("prediction:carte") + "?culture=pomme")
+        self.assertEqual(carte.status_code, status.HTTP_200_OK)
+        self.assertEqual(carte.data["gouvernorats"], [])
+        self.assertIsNone(carte.data["nationale"])
+        self.assertIsNone(carte.data["metrique"])
+        fiche = self.client.get(reverse("prediction:gouvernorat", args=["TN42"]))
+        self.assertNotIn("pomme", [p["culture"]["code"] for p in fiche.data["predictions"]])
+        # L'historique officiel reste servi (carte et page Comparer).
+        serie = self.client.get(reverse("donnees:historique_gouvernorat", args=["TN42"]) + "?culture=pomme")
+        self.assertEqual([s["rendement_t_ha"] for s in serie.data["serie"]], [12.5])
+
+    def test_formulaire_et_estimation(self):
+        self.client.force_authenticate(self.agriculteur)
+        possibles = self.client.get(reverse("prediction:estimation")).data["cultures"]
+        self.assertNotIn("pomme", [c["culture"] for c in possibles])
+        formulaire = self.client.get(reverse("prediction:formulaire") + "?culture=pomme&gouvernorat=TN42")
+        self.assertFalse(formulaire.data["disponible"])
+        self.assertEqual(formulaire.data["motif"], MESSAGE_HISTORIQUE)
+        estimation = self.client.post(reverse("prediction:estimation"), {"culture": "pomme", "gouvernorat": "TN42"}, format="json")
+        self.assertEqual(estimation.status_code, status.HTTP_200_OK)
+        self.assertEqual((estimation.data["disponible"], estimation.data["motif"]), (False, MESSAGE_HISTORIQUE))
+
+    def test_exploitation_et_metriques(self):
+        Exploitation.objects.create(
+            proprietaire=self.agriculteur, nom="Verger", superficie_ha=3, gouvernorat=self.kasserine, culture=self.pomme,
+        )
+        self.client.force_authenticate(self.agriculteur)
+        verger = self.client.get(reverse("exploitations:liste")).data[0]["prediction"]
+        self.assertEqual((verger["disponible"], verger["motif"]), (False, MESSAGE_HISTORIQUE))
+        self.assertEqual(self.client.get(reverse("exploitations:tableau_de_bord")).status_code, status.HTTP_200_OK)
+        self.client.force_authenticate(self.admin)
+        metriques = self.client.get(reverse("prediction:metriques"))
+        self.assertEqual(metriques.status_code, status.HTTP_200_OK)
+        self.assertNotIn("pomme", [m["culture"] for m in metriques.data["metriques"]])

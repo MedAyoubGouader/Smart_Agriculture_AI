@@ -1,4 +1,4 @@
-import { campagne, campagnePrevision, fmt, previsionNationale, serieNationale } from './donnees.js'
+import { MESSAGE_HISTORIQUE, campagne, campagnePrevision, fmt, previsionNationale, serieNationale } from './donnees.js'
 import { Icone } from './elements.jsx'
 
 // Libellé court d'une campagne pour l'axe : 2019-20.
@@ -6,7 +6,9 @@ const court = (y) => `${y - 1}-${String(y).slice(2)}`
 
 // Frise des campagnes observées de la culture affichée (années variables selon la culture) + la campagne en prévision.
 // Visiteur : la prévision est verrouillée et ouvre la fenêtre de connexion.
-export default function Frise({ culture, annees, annee, prevision, visiteur, enLecture, onAnnee, onLecture, onVerrou }) {
+// Culture sans modèle (`sansModele`) : pas de case « Prévision », la dernière campagne observée est montrée.
+export default function Frise({ culture, annees, annee: anneeChoisie, prevision, sansModele, visiteur, enLecture, onAnnee, onLecture, onVerrou }) {
+  const annee = sansModele && anneeChoisie === 'pred' && annees.length ? annees.at(-1) : anneeChoisie
   const s = serieNationale(culture)
   const p = prevision ? previsionNationale(culture) : null
   const max = Math.max(...annees.map((y) => s[y] ?? 0), p ?? 0, 0.001)
@@ -44,7 +46,12 @@ export default function Frise({ culture, annees, annee, prevision, visiteur, enL
         </div>
       </div>
       <div className="tl-sep" />
-      {visiteur ? (
+      {sansModele ? (
+        <button type="button" className="tl-pred" disabled title={MESSAGE_HISTORIQUE} aria-label={MESSAGE_HISTORIQUE}>
+          <span className="a">Pas de prévision</span>
+          <span className="b">historique seul</span>
+        </button>
+      ) : visiteur ? (
         <button type="button" className="tl-pred verrou" onClick={onVerrou} title="Connectez-vous pour voir les prévisions">
           <span className="a"><Icone nom="cadenas" taille={12} /> Prévision</span>
           <span className="b num">{campagnePrevision()}</span>

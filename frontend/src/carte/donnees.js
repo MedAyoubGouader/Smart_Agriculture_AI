@@ -17,6 +17,7 @@ const CLASSE_API = { favorable: 'good', intermediaire: 'mid', faible: 'low', non
 // Niveau de prédiction → nombre de barres du badge de fiabilité.
 const REL = { regional: 3, regional_indicatif: 2, national: 1, historique: 0 }
 export const NIVEAUX = { 3: 'Prévision régionale', 2: 'Prévision régionale indicative', 1: 'Tendance nationale', 0: 'Historique seulement' }
+export { MESSAGE_HISTORIQUE } from '../messages.js'
 export const INDICATEURS = { yield: 'Rendement prédit', anom: 'Écart à la moyenne', risk: 'Risque de faible rendement', hist: 'Moyenne historique' }
 export const NB_ANNEES_FRISE = 25
 export const SEUILS_DEFAUT = { confiance: 0.8, classe_pct: 10, faible: 0.8 }
@@ -130,6 +131,8 @@ export const aHistorique = (code) => Boolean(culture(code).historique)
 export const aPrevisionRegionale = (code) => Boolean(culture(code).prevision && culture(code).rel >= 2)
 export const estNationale = (code) => Boolean(culture(code).prevision?.nationale && culture(code).rel === 1)
 export const estIndicative = (code) => culture(code).rel === 2
+/** Culture sans aucune prévision (niveau « historique ») : seulement les valeurs officielles passées. */
+export const sansModele = (code) => Boolean(code) && !culture(code).prevision
 export const cultureParDefaut = () => etat.codes.find(aPrevisionRegionale) ?? etat.codes[0] ?? null
 export const autreCulture = (code, filtre = aPrevisionRegionale) => etat.codes.find((c) => c !== code && filtre(c)) ?? code
 

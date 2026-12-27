@@ -6,7 +6,9 @@
  * Dans le graphique, chaque culture est tracée en % de sa propre moyenne (100 = année normale).
  */
 
-export const CLE_CLASSE = { favorable: 'good', intermediaire: 'mid', faible: 'low', non_fiable: 'na' }
+import { MESSAGE_HISTORIQUE } from '../messages.js'
+
+export const CLE_CLASSE ={ favorable: 'good', intermediaire: 'mid', faible: 'low', non_fiable: 'na' }
 // Écart (en points de %) en dessous duquel deux cultures sont jugées « au coude à coude ».
 export const ECART_NEGLIGEABLE = 5
 
@@ -72,8 +74,15 @@ function tendance(p) {
   return `dans la normale (${e})`
 }
 
+// Pourquoi une culture n'a pas de prévision : culture « historique » (pas de modèle) ou gouvernorat non couvert.
+function absence(c) {
+  if (c.historique) return `${c.nom} : ${MESSAGE_HISTORIQUE.charAt(0).toLowerCase()}${MESSAGE_HISTORIQUE.slice(1)}`
+  return `Pas de prévision fiable pour ${c.nom.toLowerCase()} dans ce gouvernorat : seul son historique est affiché.`
+}
+
 /**
- * Résumé en une ou deux phrases. a / b = { nom, prevision } (prevision = ligne de l'API ou null).
+ * Résumé en une ou deux phrases. a / b = { nom, prevision, historique } (prevision = ligne de l'API ou null ;
+ * historique = culture de niveau « historique », sans modèle).
  * Ex. : « À Jendouba en 2025-2026 : orge au-dessus de sa moyenne (+12 %), blé dur dans la normale (+3 %).
  *        Risque de faible rendement : 8 % contre 21 %. »
  */
@@ -82,12 +91,12 @@ export function resume({ gouvernorat, campagne, a, b }) {
   const okA = previsionUtilisable(a.prevision)
   const okB = previsionUtilisable(b.prevision)
   if (!okA && !okB) {
+    if (a.historique || b.historique) return `${absence(a)} ${absence(b)}`
     return `Pas de prévision fiable à ${gouvernorat} pour ${nom(a)} ni pour ${nom(b)} : seul leur historique est comparé.`
   }
   if (!okA || !okB) {
     const [avec, sans] = okA ? [a, b] : [b, a]
-    return `À ${gouvernorat} en ${campagne}, ${nom(avec)} s'annonce ${tendance(avec.prevision)}. `
-      + `Pas de prévision fiable pour ${nom(sans)} dans ce gouvernorat : seul son historique est affiché.`
+    return `À ${gouvernorat} en ${campagne}, ${nom(avec)} s'annonce ${tendance(avec.prevision)}. ${absence(sans)}`
   }
   let texte = `À ${gouvernorat} en ${campagne} : ${nom(a)} ${tendance(a.prevision)}, ${nom(b)} ${tendance(b.prevision)}.`
   const ra = a.prevision.proba_faible_rendement

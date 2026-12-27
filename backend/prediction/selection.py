@@ -10,6 +10,10 @@ Lecture des prévisions importées, commune aux vues (carte, fiche région, expl
 from . import calculs
 from .models import MetriqueModele, Prediction
 
+# Culture de niveau « historique » : pas de modèle retenu (moins de 8 gouvernorats avec 10 ans de données
+# officielles, moins de 3 années de test, ou modèle pas meilleur que la moyenne passée). Même texte que le frontend.
+MESSAGE_HISTORIQUE = "Données insuffisantes pour une prévision fiable — historique officiel seulement."
+
 
 def campagne_prevision():
     """Libellé de la campagne prévue (la plus récente des prévisions importées), ou None."""
@@ -73,7 +77,7 @@ def motif_absence(culture, p):
     if p is None:
         if culture.predictions.exists():
             return "Pas de prévision pour ce gouvernorat."
-        return "Pas de prévision pour cette culture : historique seulement."
+        return MESSAGE_HISTORIQUE
     if p.rendement_predit_t_ha is None or p.classe == Prediction.Classe.NON_FIABLE:
         return "Pas de prévision fiable pour ce gouvernorat."
     return None

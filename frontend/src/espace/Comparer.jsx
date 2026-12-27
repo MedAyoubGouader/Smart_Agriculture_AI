@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
-  aHistorique, assurer, chargerCatalogue, codesCultures, culture as infosCulture, erreurChargement, historiqueCharge,
-  moyenne as moyenneHistorique, pret, seriePcode, useDonnees,
+  MESSAGE_HISTORIQUE, aHistorique, assurer, chargerCatalogue, codesCultures, culture as infosCulture, erreurChargement,
+  historiqueCharge, moyenne as moyenneHistorique, pret, sansModele, seriePcode, useDonnees,
 } from '../carte/donnees.js'
 import {
   CLE_CLASSE, avantage, etendueAnnees, pourcentSigne, previsionRelative, previsionUtilisable, resume, serieRelative,
@@ -82,7 +82,7 @@ export default function Comparer() {
     const p = parCulture.get(code) ?? null
     return {
       cle, code, couleur: COULEURS[cle], nom: c.nom, categorie: c.categorie, niveau: p?.niveau ?? c.niveau,
-      batReference: c.prevision?.bat_reference, prevision: p,
+      batReference: c.prevision?.bat_reference, prevision: p, historique: sansModele(code),
       serie: serieRelative(seriePcode(code, region), moyenneHistorique(code, region)),
       historiqueCharge: !aHistorique(code) || historiqueCharge(code),
     }
@@ -147,7 +147,7 @@ export default function Comparer() {
       {previsions && A && B && (
         <>
           <p className="cmp-resume">
-            {resume({ gouvernorat: nomRegion, campagne, a: { nom: A.nom, prevision: A.prevision }, b: { nom: B.nom, prevision: B.prevision } })}
+            {resume({ gouvernorat: nomRegion, campagne, a: A, b: B })}
           </p>
 
           <div className="cmp-colonnes">
@@ -234,8 +234,11 @@ function Colonne({ c, nomRegion, surface }) {
         <div className="cmp-sans-prev">
           <Icone nom="info" taille={18} />
           <span>
-            <b>{p || c.niveau !== 'historique' ? 'Pas de prévision fiable pour ce gouvernorat' : 'Pas de prévision pour cette culture'}</b>
-            Seul l'historique officiel est affiché.
+            {c.historique ? (
+              <><b>Pas de prévision pour cette culture</b>{MESSAGE_HISTORIQUE}</>
+            ) : (
+              <><b>Pas de prévision fiable pour ce gouvernorat</b>Seul l'historique officiel est affiché.</>
+            )}
           </span>
         </div>
       )}

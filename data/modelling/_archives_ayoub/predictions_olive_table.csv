@@ -1,0 +1,5 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+olive_table,TN11,2025-2026,1.339,0.0,3.751,1.328,0.8,0.442,intermediaire,regional_indicatif,olive_table_ayoub_v2
+olive_table,TN42,2025-2026,3.668,1.255,6.081,3.25,12.9,0.285,favorable,regional_indicatif,olive_table_ayoub_v2
+olive_table,TN43,2025-2026,1.064,0.0,3.477,0.843,26.1,0.418,favorable,regional_indicatif,olive_table_ayoub_v2
+olive_table,TN61,2025-2026,0.787,0.0,3.199,0.795,-1.1,0.468,intermediaire,regional_indicatif,olive_table_ayoub_v2

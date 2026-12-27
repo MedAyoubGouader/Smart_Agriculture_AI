@@ -1,0 +1,2 @@
+culture,mae,rmse,r2,mae_reference,ecart_type_erreur,version_modele,annees_test
+triticale,0.649,0.932,-0.345,0.758,0.932,triticale_ayoub_v2,2022-2025

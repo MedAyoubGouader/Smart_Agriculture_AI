@@ -1,0 +1,107 @@
+DOSSIER MODELLING — Smart Agriculture AI
+========================================
+
+Ce dossier contient tout ce que l'application lit : les prévisions, les scores
+des modèles, l'historique officiel et les fichiers des modèles.
+
+  predictions_<culture>.csv   prévisions de la campagne 2025-2026, par gouvernorat
+  metriques_<culture>.csv     scores du modèle (MAE, RMSE, R², sigma...)
+  data/                       données historiques
+  modele/                     fichiers des modèles (.joblib)
+
+Tous les fichiers predictions_*.csv ont les MÊMES colonnes :
+  culture, pcode, campagne, rendement_predit_t_ha, borne_basse_t_ha,
+  borne_haute_t_ha, moyenne_historique_t_ha, ecart_moyenne_pct,
+  proba_faible_rendement, classe, niveau, version_modele
+
+Tous les fichiers metriques_*.csv ont les MÊMES colonnes :
+  culture, mae, rmse, r2, mae_reference, ecart_type_erreur, version_modele,
+  annees_test
+
+
+1) CÉRÉALES (Hajer) — blé dur, blé tendre, orge
+------------------------------------------------
+  predictions_cereale.csv, metriques_cereale.csv
+  data/cereales_propre.csv     historique officiel DGEDA 1982-2020
+  data/climat_mensuel.csv      climat mensuel (CHIRPS + NASA POWER) 1982-2026
+  modele/modele_cereales_v1.joblib
+  niveau = regional. Testé sur 8 ans (2013-2020).
+
+
+RÈGLE : QUELLES CULTURES ONT UNE PRÉVISION ?
+--------------------------------------------
+Une culture garde un modèle de prévision SEULEMENT si :
+  - elle a au moins 8 gouvernorats avec 10 ans de données officielles ;
+  - le modèle est testé sur au moins 3 années ;
+  - le modèle fait mieux que la référence (moyenne passée du gouvernorat).
+Sinon : niveau "historique" = historique officiel seulement, pas de prévision.
+L'application affiche alors : « Données insuffisantes pour une prévision
+fiable — historique officiel seulement. »
+
+  regional             blé dur, blé tendre, orge (modèle céréales, définitif)
+  regional_indicatif   triticale, olive_huile, pomme_de_terre, tomate
+                       (modèles d'Ayoub, à remplacer ; tomate et pomme de
+                       terre ne battent pas la référence : à surveiller)
+  historique           pasteque, piment, ail, melon, feve, abricot, peche,
+                       pomme, raisin, pistache, olive_table, et toutes les
+                       autres cultures sans fichier predictions_*.csv
+                       (agrumes, dattes...)
+
+
+2) AUTRES CULTURES (Ayoub, version data_v2) — 4 cultures gardées
+-----------------------------------------------------------------
+  Cultures : triticale, olive_huile, pomme_de_terre, tomate.
+  (Son blé tendre et son orge ne sont PAS repris : on garde ceux d'Hajer.)
+
+  predictions_<culture>.csv, metriques_<culture>.csv
+  data/historique_<culture>.csv   observations officielles (DGEDA + CRDA),
+                                  avec pcode et une colonne "alerte"
+                                  (gardé pour TOUTES les cultures, même
+                                  celles passées en "historique")
+  data/climat_annuel_ayoub.csv    le climat utilisé par SES modèles
+                                  (pluie et températures de l'année d'avant)
+  modele/modele_<culture>_ayoub.joblib
+  modele/registre_ayoub.json      description de chaque modèle (4 cultures) :
+                                  liste des variables, scores, champs du
+                                  formulaire agriculteur, et les "contextes"
+                                  (valeurs d'entrée pour prévoir 2026)
+  niveau = regional_indicatif ; version_modele = <culture>_ayoub_v2
+
+  Comment les prévisions ont été faites :
+    - avec ses modèles et les entrées "variables_2026" de son registre ;
+    - quand un gouvernorat a plusieurs cas (saison, irrigué/pluvial...), on
+      fait la moyenne des prévisions pondérée par la superficie ;
+    - moyenne_historique = rendement moyen officiel du gouvernorat
+      (production totale / superficie totale, sans les lignes en alerte) ;
+    - sigma (ecart_type_erreur) = RMSE de son test ;
+    - fourchette et probabilité calculées avec les mêmes formules que les
+      céréales.
+
+  À SAVOIR (limites, voir aussi l'analyse du travail d'Ayoub) :
+    - beaucoup d'entrées 2026 utilisent des rendements 2020-2025 que son
+      pipeline a COMPLÉTÉS (pas des chiffres officiels) ;
+    - les scores de test reposent sur 1 à 4 années seulement ;
+    - le modèle bat la référence pour olive_huile et triticale, pas pour
+      tomate et pomme_de_terre (comparer mae et mae_reference) ;
+    - 1 ligne a classe = "non_fiable" (tomate à Tunis : pas d'historique
+      officiel utilisable).
+  Ces fichiers sont prévus pour la validation ; ils seront remplacés ensuite
+  par les modèles du guide "Modélisation des autres cultures".
+
+
+3) _archives_ayoub/ — cultures retirées (NON lu par l'application)
+-------------------------------------------------------------------
+  predictions_*.csv, metriques_*.csv et modele/*.joblib des 11 cultures
+  passées en "historique", + registre_ayoub_complet.json (registre d'origine,
+  15 cultures). L'application ne lit que les fichiers à la racine de ce
+  dossier, de data/ et de modele/ : ce sous-dossier est ignoré. Pour remettre
+  une culture, replacer ses fichiers à la racine (et son entrée dans le
+  registre) puis relancer : python manage.py importer_predictions
+
+
+LA COLONNE "alerte" des fichiers historique_*.csv
+  rendement_nul, rendement_trop_eleve (> 100 t/ha),
+  rendement_toujours_identique (même valeur 3 ans ou plus),
+  huile_convertie_x5 (olive de Gafsa : huile x 5 = olives).
+  Vide = pas de problème repéré. Ne pas utiliser les lignes en alerte dans
+  les calculs.

@@ -1,0 +1,8 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+pasteque,TN11,2025-2026,24.745,15.767,33.722,20.0,23.7,0.106,favorable,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN12,2025-2026,20.545,11.568,29.522,19.82,3.7,0.252,intermediaire,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN13,2025-2026,34.003,25.026,42.98,63.846,-46.7,0.993,faible,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN32,2025-2026,29.749,20.772,38.726,28.122,5.8,0.15,intermediaire,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN41,2025-2026,34.291,25.314,43.269,35.629,-3.8,0.204,intermediaire,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN42,2025-2026,0.033,0.0,9.011,1.0,-96.7,0.544,faible,regional_indicatif,pasteque_ayoub_v2
+pasteque,TN43,2025-2026,44.791,35.813,53.768,42.179,6.2,0.057,intermediaire,regional_indicatif,pasteque_ayoub_v2

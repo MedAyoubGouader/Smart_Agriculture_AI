@@ -1,0 +1,5 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+pistache,TN23,2025-2026,0.126,0.0,0.332,0.081,55.1,0.353,favorable,regional_indicatif,pistache_ayoub_v2
+pistache,TN42,2025-2026,0.198,0.0,0.405,0.129,53.9,0.277,favorable,regional_indicatif,pistache_ayoub_v2
+pistache,TN43,2025-2026,0.053,0.0,0.26,0.161,-66.8,0.68,faible,regional_indicatif,pistache_ayoub_v2
+pistache,TN61,2025-2026,0.3,0.094,0.506,0.143,109.8,0.125,favorable,regional_indicatif,pistache_ayoub_v2

@@ -6,7 +6,7 @@
  */
 import { useEffect } from 'react'
 import {
-  assurer, campagnePrevision, chargerCatalogue, classeAffichee, culture as infosCulture, pret, prediction,
+  MESSAGE_HISTORIQUE, assurer, campagnePrevision, chargerCatalogue, classeAffichee, culture as infosCulture, pret, prediction,
   predictionNationale, predictionsChargees, useDonnees,
 } from '../carte/donnees.js'
 
@@ -78,7 +78,7 @@ export function useApercu(pcode, code) {
   }, [code, avecPrevision])
   if (!pcode || !code) return null
   if (!pret()) return null
-  if (!avecPrevision) return { na: true, motif: 'Pas de prévision pour cette culture : historique seulement.', classe: CLASSES.na }
+  if (!avecPrevision) return { na: true, motif: MESSAGE_HISTORIQUE, classe: CLASSES.na }
   if (!predictionsChargees(code)) return null
   const pr = prediction(code, pcode) ?? predictionNationale(code)
   if (!pr) return { na: true, motif: 'Pas de prévision pour ce gouvernorat.', classe: CLASSES.na }

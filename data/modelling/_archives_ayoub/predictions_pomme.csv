@@ -1,0 +1,5 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+pomme,TN11,2025-2026,7.061,4.25,9.871,5.773,22.3,0.133,favorable,regional_indicatif,pomme_ayoub_v2
+pomme,TN23,2025-2026,6.805,3.995,9.616,4.384,55.2,0.066,favorable,regional_indicatif,pomme_ayoub_v2
+pomme,TN42,2025-2026,7.005,4.194,9.815,5.686,23.2,0.131,favorable,regional_indicatif,pomme_ayoub_v2
+pomme,TN43,2025-2026,4.266,1.455,7.076,7.916,-46.1,0.827,faible,regional_indicatif,pomme_ayoub_v2

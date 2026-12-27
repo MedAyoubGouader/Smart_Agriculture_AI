@@ -1,0 +1,6 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+melon,TN11,2025-2026,24.793,20.359,29.227,21.294,16.4,0.012,favorable,regional_indicatif,melon_ayoub_v2
+melon,TN13,2025-2026,35.44,31.005,39.874,46.25,-23.4,0.674,faible,regional_indicatif,melon_ayoub_v2
+melon,TN32,2025-2026,24.48,20.046,28.915,23.97,2.1,0.063,intermediaire,regional_indicatif,melon_ayoub_v2
+melon,TN41,2025-2026,28.956,24.522,33.39,33.6,-13.8,0.274,faible,regional_indicatif,melon_ayoub_v2
+melon,TN43,2025-2026,37.661,33.227,42.095,39.003,-3.4,0.031,intermediaire,regional_indicatif,melon_ayoub_v2

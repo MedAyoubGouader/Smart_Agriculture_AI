@@ -14,7 +14,7 @@ from django.conf import settings
 
 from .. import calculs
 from ..models import MetriqueModele, Prediction
-from ..selection import arrondi, campagne_prevision
+from ..selection import MESSAGE_HISTORIQUE, arrondi, campagne_prevision
 from .base import LIBELLES, Indisponible, ReponseInvalide, manquant, modalite
 from .climat_mensuel import ModeleClimatMensuel
 from .registre import ModeleRegistre
@@ -53,7 +53,7 @@ def annee_de_recolte(campagne):
 def motif_sans_modele(culture):
     if culture.predictions.exists():
         return "Pas de modèle interrogeable pour cette culture : consultez la prévision de la carte."
-    return "Pas de prévision pour cette culture : historique seulement."
+    return MESSAGE_HISTORIQUE
 
 
 def interrogeables():

@@ -1,0 +1,9 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+piment,TN11,2025-2026,6.775,2.986,10.565,,,,non_fiable,regional_indicatif,piment_ayoub_v2
+piment,TN12,2025-2026,10.447,6.657,14.236,10.51,-0.6,0.245,intermediaire,regional_indicatif,piment_ayoub_v2
+piment,TN13,2025-2026,16.043,12.253,19.832,18.281,-12.2,0.316,faible,regional_indicatif,piment_ayoub_v2
+piment,TN23,2025-2026,22.259,18.469,26.049,30.0,-25.8,0.722,faible,regional_indicatif,piment_ayoub_v2
+piment,TN32,2025-2026,36.307,32.517,40.097,45.116,-19.5,0.471,faible,regional_indicatif,piment_ayoub_v2
+piment,TN41,2025-2026,12.728,8.938,16.518,14.825,-14.1,0.385,faible,regional_indicatif,piment_ayoub_v2
+piment,TN43,2025-2026,23.91,20.12,27.699,20.59,16.1,0.006,favorable,regional_indicatif,piment_ayoub_v2
+piment,TN61,2025-2026,19.062,15.273,22.852,25.0,-23.8,0.624,faible,regional_indicatif,piment_ayoub_v2

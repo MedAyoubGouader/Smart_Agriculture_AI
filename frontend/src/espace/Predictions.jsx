@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { erreursDeChamps } from '../api/client.js'
 import {
+  MESSAGE_HISTORIQUE, chargerCatalogue, codesCultures, culture as infosCulture, pret, sansModele, useDonnees,
+} from '../carte/donnees.js'
+import {
   chargerFormulaire, chargerHistorique, lancerEstimation, useEstimationsPossibles, useExploitations, useReferentiels,
 } from './donnees.js'
 import { fmt, fmtHa, fmtProduction } from './format.js'
@@ -43,6 +46,10 @@ export default function Predictions() {
   const [resultat, setResultat] = useState(null)
   const [envoi, setEnvoi] = useState(false)
   const [erreurs, setErreurs] = useState({})
+
+  useDonnees()
+  useEffect(() => { chargerCatalogue() }, [])
+  const historiques = pret() ? codesCultures().filter(sansModele) : []
 
   const modeEffectif = mode ?? (fermes?.length ? 'ferme' : 'region')
   const parCulture = useMemo(
@@ -146,17 +153,18 @@ export default function Predictions() {
                 {fermes?.length === 0 && <p className="sec-vide nu">Aucune exploitation enregistrée : choisissez « Une région et une culture ».</p>}
                 {fermes?.map((f) => {
                   const ok = possible(f.culture, f.gouvernorat)
+                  const historique = sansModele(f.culture)
                   return (
                     <button
                       key={f.id} type="button" role="radio" aria-checked={ferme === f.id} disabled={!ok}
                       className={'choix-ferme' + (ferme === f.id ? ' on' : '')} onClick={() => { setFerme(f.id); setErreurs({}) }}
-                      title={ok ? '' : 'Pas de modèle pour cette culture dans ce gouvernorat'}
+                      title={ok ? '' : historique ? MESSAGE_HISTORIQUE : 'Pas de modèle pour cette culture dans ce gouvernorat'}
                     >
                       <span className="vignette"><Icone d={traceCulture(f.culture, f.categorie)} taille={24} epaisseur={1.35} /></span>
                       <span className="flex coupe">
                         <b>{f.nom}</b>
                         <small>{f.culture_nom} · {f.gouvernorat_nom} · {fmtHa(f.superficie_ha)} ha</small>
-                        {!ok && <small className="hors">Pas de modèle ici</small>}
+                        {!ok && <small className="hors">{historique ? MESSAGE_HISTORIQUE : 'Pas de modèle ici'}</small>}
                       </span>
                       <span className="radio" />
                     </button>
@@ -203,9 +211,21 @@ export default function Predictions() {
                         </button>
                       )
                     })}
+                    {/* Cultures de niveau « historique » : grisées, jamais estimées. */}
+                    {historiques.map((code) => {
+                      const c = infosCulture(code)
+                      return (
+                        <button key={code} type="button" disabled className="tuile hors" title={MESSAGE_HISTORIQUE} aria-label={`${c.nom} : ${MESSAGE_HISTORIQUE}`}>
+                          <Icone d={traceCulture(code, c.categorie)} taille={24} epaisseur={1.4} />
+                          <span>{c.nom}</span>
+                          <small>Historique seulement</small>
+                        </button>
+                      )
+                    })}
                   </div>
                   <p className="aide-champ">
-                    Seules les cultures qui ont un modèle sont proposées. Les autres ont une prévision sur la carte ou leur historique.
+                    Seules les cultures qui ont un modèle peuvent être estimées.
+                    {historiques.length > 0 && <> Cultures grisées « Historique seulement » : {MESSAGE_HISTORIQUE.charAt(0).toLowerCase() + MESSAGE_HISTORIQUE.slice(1)}</>}
                   </p>
                 </div>
               </div>

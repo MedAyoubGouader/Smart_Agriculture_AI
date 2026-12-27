@@ -1,0 +1,7 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+feve,TN11,2025-2026,8.085,7.137,9.033,7.182,12.6,0.001,favorable,regional_indicatif,feve_ayoub_v2
+feve,TN13,2025-2026,14.192,13.244,15.14,13.884,2.2,0.0,intermediaire,regional_indicatif,feve_ayoub_v2
+feve,TN32,2025-2026,17.52,16.572,18.467,18.204,-3.8,0.0,intermediaire,regional_indicatif,feve_ayoub_v2
+feve,TN41,2025-2026,9.056,8.108,10.004,8.563,5.8,0.001,intermediaire,regional_indicatif,feve_ayoub_v2
+feve,TN43,2025-2026,10.381,9.433,11.328,9.467,9.7,0.0,intermediaire,regional_indicatif,feve_ayoub_v2
+feve,TN61,2025-2026,10.843,9.895,11.791,10.0,8.4,0.0,intermediaire,regional_indicatif,feve_ayoub_v2
