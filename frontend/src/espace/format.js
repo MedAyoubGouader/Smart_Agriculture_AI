@@ -1,8 +1,13 @@
-import { fmt } from '../carte/donneesDemo.js'
+import { fmt } from '../carte/donnees.js'
 
 export { fmt }
 export const fmtHa = (v) => fmt(v, v % 1 ? 1 : 0)
 export const fmtT = (v) => fmt(v, 0)
+// Production en tonnes : précision selon la taille (1,25 t · 50,8 t · 272 t), jamais arrondie à la tonne
+// pour une petite exploitation (sinon 0,25 t/ha × 5 ha afficherait « 1 t »).
+export const fmtProduction = (v) => fmt(v)
+// Même règle que le serveur : rendement à 2 décimales (celui affiché) × surface.
+export const production = (rendement, surface) => (Math.round(rendement * 100) / 100) * surface
 export const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`
 
 const relatif = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' })

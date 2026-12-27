@@ -2,22 +2,28 @@ code,nom,categorie,niveau,ordre
 ble_dur,Blé dur,cereales,regional,1
 ble_tendre,Blé tendre,cereales,regional,2
 orge,Orge,cereales,regional,3
-olivier,Olivier à huile,olivier,regional_indicatif,10
-agrumes,Agrumes,agrumes,regional_indicatif,11
-tomate,Tomate de saison,maraichage,regional_indicatif,12
-pomme_de_terre_saison,Pomme de terre de saison,maraichage,regional_indicatif,13
-pomme_de_terre_arriere_saison,Pomme de terre d'arrière-saison,maraichage,regional_indicatif,14
-dattes,Dattes,palmier_dattier,regional_indicatif,15
-pois_chiche,Pois chiche,legumineuses,national,20
-feve,Fève et féverole,legumineuses,national,21
-amandier,Amandier,arboriculture_fruitiere,national,22
-piment,Piment,maraichage,national,23
-oignon,Oignon,maraichage,national,24
-pasteque,Pastèque,maraichage,national,25
-avoine,Avoine fourragère,fourrages,national,26
-pommier,Pommier,arboriculture_fruitiere,historique,30
-grenadier,Grenadier,arboriculture_fruitiere,historique,31
-poirier,Poirier,arboriculture_fruitiere,historique,32
-pecher,Pêcher,arboriculture_fruitiere,historique,33
-figuier,Figuier,arboriculture_fruitiere,historique,34
-cognassier,Cognassier,arboriculture_fruitiere,historique,35
+triticale,Triticale,cereales,regional_indicatif,4
+olive_huile,Olivier à huile,olivier,regional_indicatif,10
+olive_table,Olivier de table,olivier,historique,11
+agrumes,Agrumes,agrumes,historique,12
+dattes,Dattes,palmier_dattier,historique,13
+tomate,Tomate,maraichage,regional_indicatif,20
+pomme_de_terre,Pomme de terre,maraichage,regional_indicatif,21
+piment,Piment,maraichage,historique,22
+pasteque,Pastèque,maraichage,historique,23
+melon,Melon,maraichage,historique,24
+ail,Ail,maraichage,historique,25
+oignon,Oignon,maraichage,historique,26
+feve,Fève et féverole,legumineuses,historique,30
+pois_chiche,Pois chiche,legumineuses,historique,31
+abricot,Abricotier,arboriculture_fruitiere,historique,40
+peche,Pêcher,arboriculture_fruitiere,historique,41
+pomme,Pommier,arboriculture_fruitiere,historique,42
+pistache,Pistachier,arboriculture_fruitiere,historique,43
+raisin,Vigne (raisin),arboriculture_fruitiere,historique,44
+amandier,Amandier,arboriculture_fruitiere,historique,45
+grenadier,Grenadier,arboriculture_fruitiere,historique,46
+poirier,Poirier,arboriculture_fruitiere,historique,47
+figuier,Figuier,arboriculture_fruitiere,historique,48
+cognassier,Cognassier,arboriculture_fruitiere,historique,49
+avoine,Avoine fourragère,fourrages,historique,60

@@ -1,212 +1,229 @@
 import { useState } from 'react'
 import {
-  CLASSES, COULEURS, CULTURES, DERNIERE_ANNEE, PREVISION, base, campagne, classe, fmt, moyenne, pluieCampagne,
-  pluieNormale, risque, serie, tempCampagne, tempNormale,
-} from './donneesDemo.js'
-import { BadgeFiabilite, Icone, Pastille } from './elements.jsx'
+  CLASSES, COULEURS, aPrevisionRegionale, campagne, campagnePrevision, classeAffichee, culture as infosCulture,
+  derniereAnnee, estNationale, fmt, historiqueCharge, metrique, moyenne, prediction, predictionNationale,
+  predictionsChargees, seriePcode, seuils, signe,
+} from './donnees.js'
+import { BadgeFiabilite, Chargement, Icone } from './elements.jsx'
 
 const W = 360
 const H = 160
-const G = 30
+const G = 34
 const D = 12
 const HAUT = 12
 const BAS = 22
-const AN_MIN = 1980
+const anneePrevue = () => Number(String(campagnePrevision()).slice(5)) || null
 
-// Historique 1980-2020, et (seulement si prevision) le point de prévision avec son intervalle.
-function Graphique({ culture, pcode, annee, prevision }) {
+// Historique observé du gouvernorat, et (seulement si `pr`) le point de prévision avec son intervalle.
+function Graphique({ serie, m, annee, pr }) {
   const [survol, setSurvol] = useState(null)
-  const s = serie(culture, pcode)
-  const C = CULTURES[culture]
-  const p = base(culture, pcode)
-  const anMax = prevision ? PREVISION.annee : 2020
-  const hi = p * 1.17
-  const lo = p * 0.83
-  const ys = []
-  for (let y = 1980; y <= 2020; y++) ys.push(y)
-  const mx = Math.max(...ys.map((y) => s[y]), prevision ? hi : 0) * 1.08
-  const X = (y) => G + ((y - AN_MIN) / (anMax - AN_MIN)) * (W - G - D)
+  const annees = Object.keys(serie).map(Number).sort((a, b) => a - b)
+  const anPrevu = pr ? anneePrevue() : null
+  const anMin = annees[0]
+  const anMax = anPrevu ?? annees.at(-1)
+  const cl = pr ? COULEURS[classeAffichee(pr)] ?? '#ECEFE6' : null
+  const mx = Math.max(...annees.map((y) => serie[y].r), pr?.borne_haute_t_ha ?? 0, m ?? 0) * 1.08 || 1
+  const X = (y) => G + ((y - anMin) / (anMax - anMin || 1)) * (W - G - D)
   const Y = (v) => HAUT + (1 - v / mx) * (H - HAUT - BAS)
-  const pts = ys.map((y) => `${X(y).toFixed(1)},${Y(s[y]).toFixed(1)}`).join(' ')
-  const m = moyenne(s)
-  const cl = COULEURS[classe(p, C.th)]
-  const pas = mx > 20 ? 20 : mx > 6 ? 2 : mx > 2.5 ? 1 : 0.5
+  const pts = annees.map((y) => `${X(y).toFixed(1)},${Y(serie[y].r).toFixed(1)}`).join(' ')
+  const pas = [0.25, 0.5, 1, 2, 5, 10, 20, 50].find((p) => mx / p <= 6) ?? 100
   const grille = []
   for (let v = 0; v < mx; v += pas) grille.push(v)
+  const reperes = [...new Set([0, 1, 2, 3].map((k) => Math.round(anMin + (k * (anMax - anMin)) / 3)))]
+  const anneeMarquee = annee !== 'pred' && serie[annee] ? annee : null
 
   function bouger(e) {
     const r = e.currentTarget.ownerSVGElement.getBoundingClientRect()
     const x = ((e.clientX - r.left) / r.width) * W
-    const y = Math.round(AN_MIN + ((x - G) / (W - G - D)) * (anMax - AN_MIN))
-    if (y < 1980) return setSurvol(null)
-    if (y > 2020) return setSurvol(prevision && y >= anMax - 2 ? anMax : null)
-    setSurvol(y)
+    const y = Math.round(anMin + ((x - G) / (W - G - D)) * (anMax - anMin))
+    if (anPrevu && y >= anPrevu - 1) return setSurvol(anPrevu)
+    setSurvol(serie[y] ? y : null)
   }
 
   return (
     <div className="chart">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ fontFamily: 'IBM Plex Sans' }} role="img"
-        aria-label={prevision ? 'Historique du rendement et prévision' : 'Historique du rendement observé'}>
+        aria-label={pr ? 'Historique du rendement et prévision' : 'Historique du rendement observé'}>
         {grille.map((v) => (
           <g key={v}>
             <line x1={G} x2={W - D} y1={Y(v)} y2={Y(v)} stroke="rgba(255,255,255,.06)" />
-            <text x={G - 6} y={Y(v) + 3.5} textAnchor="end" fill="#7E8977" fontSize="10">{fmt(v, pas < 1 ? 1 : 0)}</text>
+            <text x={G - 6} y={Y(v) + 3.5} textAnchor="end" fill="#7E8977" fontSize="10">{fmt(v, pas < 1 ? 2 : 0)}</text>
           </g>
         ))}
-        {prevision && C.th.map((v) => (
-          <line key={v} x1={G} x2={W - D} y1={Y(v)} y2={Y(v)} stroke="rgba(255,255,255,.12)" strokeDasharray="1 3" />
-        ))}
-        <polygon points={`${X(1980)},${H - BAS} ${pts} ${X(2020)},${H - BAS}`} fill="rgba(236,239,230,.05)" />
-        <line x1={G} x2={X(2020)} y1={Y(m)} y2={Y(m)} stroke="#A9B3A2" strokeDasharray="4 3" strokeWidth="1" />
-        <text x={G + 4} y={Y(m) - 4} fill="#A9B3A2" fontSize="9.5">moy. 2000-2020</text>
+        {m != null && (
+          <>
+            <line x1={G} x2={W - D} y1={Y(m)} y2={Y(m)} stroke="#A9B3A2" strokeDasharray="4 3" strokeWidth="1" />
+            <text x={G + 4} y={Y(m) - 4} fill="#A9B3A2" fontSize="9.5">moyenne officielle</text>
+          </>
+        )}
         <polyline points={pts} fill="none" stroke="#E6E9DF" strokeWidth="1.5" strokeLinejoin="round" />
-        {prevision && (
+        {annees.length < 12 && annees.map((y) => <circle key={y} cx={X(y)} cy={Y(serie[y].r)} r="2" fill="#E6E9DF" />)}
+        {pr && (
           <>
-            <line x1={X(2020)} y1={Y(s[2020])} x2={X(anMax)} y2={Y(p)} stroke={cl} strokeDasharray="3 2" strokeWidth="1.5" />
-            <line x1={X(anMax)} x2={X(anMax)} y1={Y(hi)} y2={Y(lo)} stroke={cl} strokeWidth="2" />
-            <line x1={X(anMax) - 4} x2={X(anMax) + 4} y1={Y(hi)} y2={Y(hi)} stroke={cl} strokeWidth="2" />
-            <line x1={X(anMax) - 4} x2={X(anMax) + 4} y1={Y(lo)} y2={Y(lo)} stroke={cl} strokeWidth="2" />
-            <circle cx={X(anMax)} cy={Y(p)} r="5" fill={cl} stroke="#0E1611" strokeWidth="2" />
+            <line x1={X(annees.at(-1))} y1={Y(serie[annees.at(-1)].r)} x2={X(anPrevu)} y2={Y(pr.rendement_predit_t_ha)} stroke={cl} strokeDasharray="3 2" strokeWidth="1.5" />
+            <line x1={X(anPrevu)} x2={X(anPrevu)} y1={Y(pr.borne_haute_t_ha)} y2={Y(pr.borne_basse_t_ha)} stroke={cl} strokeWidth="2" />
+            <line x1={X(anPrevu) - 4} x2={X(anPrevu) + 4} y1={Y(pr.borne_haute_t_ha)} y2={Y(pr.borne_haute_t_ha)} stroke={cl} strokeWidth="2" />
+            <line x1={X(anPrevu) - 4} x2={X(anPrevu) + 4} y1={Y(pr.borne_basse_t_ha)} y2={Y(pr.borne_basse_t_ha)} stroke={cl} strokeWidth="2" />
+            <circle cx={X(anPrevu)} cy={Y(pr.rendement_predit_t_ha)} r="5" fill={cl} stroke="#0E1611" strokeWidth="2" />
           </>
         )}
-        {annee !== 'pred' && (
+        {anneeMarquee && (
           <>
-            <line x1={X(annee)} x2={X(annee)} y1={HAUT} y2={H - BAS} stroke="rgba(244,235,214,.5)" />
-            <circle cx={X(annee)} cy={Y(s[annee])} r="3.5" fill="#F4EBD6" />
+            <line x1={X(anneeMarquee)} x2={X(anneeMarquee)} y1={HAUT} y2={H - BAS} stroke="rgba(244,235,214,.5)" />
+            <circle cx={X(anneeMarquee)} cy={Y(serie[anneeMarquee].r)} r="3.5" fill="#F4EBD6" />
           </>
         )}
-        {[1980, 1990, 2000, 2010, 2020].map((y) => (
+        {reperes.map((y) => (
           <text key={y} x={X(y)} y={H - 6} textAnchor="middle" fill="#7E8977" fontSize="10">{y}</text>
         ))}
         {survol != null && <line x1={X(survol)} x2={X(survol)} y1={HAUT} y2={H - BAS} stroke="rgba(244,235,214,.35)" />}
         <rect x={G} y={HAUT} width={W - G - D} height={H - HAUT - BAS} fill="transparent" onMouseMove={bouger} onMouseLeave={() => setSurvol(null)} />
       </svg>
       <div className="hv num">
-        {survol != null && (survol === anMax && prevision ? `Prévision ${PREVISION.libelle}` : campagne(survol)) + ' · ' +
-          fmt(survol === anMax && prevision ? p : s[survol]) + ' t/ha'}
+        {survol != null && (survol === anPrevu
+          ? `Prévision ${campagnePrevision()} · ${fmt(pr.rendement_predit_t_ha)} t/ha`
+          : `${campagne(survol)} · ${fmt(serie[survol].r)} t/ha`)}
       </div>
     </div>
   )
 }
 
-function Climat({ pcode, annee }) {
-  const pluie = pluieCampagne(pcode, annee)
-  const normale = pluieNormale(pcode)
-  const ecartPluie = Math.round(((pluie - normale) / normale) * 100)
-  const tN = tempNormale(pcode)
-  const t = tempCampagne(pcode, annee)
-  const ecartT = t - tN
+function DernieresCampagnes({ serie, m }) {
+  const annees = Object.keys(serie).map(Number).sort((a, b) => a - b).slice(-3)
   return (
     <div className="sec">
-      <h4>Climat de la campagne {campagne(annee)}</h4>
-      <div className="clim">
-        <div className="cc">
-          <div className="k"><Icone nom="goutte" taille={15} />Pluie cumulée</div>
-          <div className="val num">{pluie} mm</div>
-          <div className="sub num">Normale {normale} mm · <span style={{ color: 'var(--text)' }}>{ecartPluie > 0 ? '+' : '−'}{Math.abs(ecartPluie)} %</span></div>
-          <div className="cbar"><i style={{ width: `${Math.min(100, (pluie / (normale * 1.2)) * 100)}%` }} /><b style={{ left: `${100 / 1.2}%` }} /></div>
-        </div>
-        <div className="cc">
-          <div className="k"><Icone nom="thermo" taille={15} />Température moy.</div>
-          <div className="val num">{fmt(t)} °C</div>
-          <div className="sub num">Normale {fmt(tN)} °C · <span style={{ color: 'var(--text)' }}>{ecartT >= 0 ? '+' : '−'}{fmt(Math.abs(ecartT))} °C</span></div>
-          <div className="cbar"><i style={{ width: `${Math.max(0, Math.min(100, ((t - 10) / 14) * 100))}%`, background: '#CDB3DD' }} /><b style={{ left: `${((tN - 10) / 14) * 100}%` }} /></div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function DernieresCampagnes({ s, m, C, couleurs }) {
-  return (
-    <div className="sec">
-      <h4>3 dernières campagnes</h4>
+      <h4>{annees.length} dernières campagnes observées</h4>
       <table className="mt num">
         <thead><tr><th>Campagne</th><th>Rendement</th><th>vs moyenne</th></tr></thead>
         <tbody>
-          {[2018, 2019, 2020].map((y) => {
-            const v = s[y]
-            const a = ((v - m) / m) * 100
-            return (
-              <tr key={y}>
-                <td>{campagne(y)}</td>
-                <td>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                    {couleurs && <Pastille cls={classe(v, C.th)} />}{fmt(v)} t/ha
-                  </span>
-                </td>
-                <td style={{ color: 'var(--mut)' }}>{a >= 0 ? '+' : '−'}{fmt(Math.abs(a), 0)} %</td>
-              </tr>
-            )
-          })}
+          {annees.map((y) => (
+            <tr key={y}>
+              <td>{campagne(y)}</td>
+              <td>{fmt(serie[y].r)} t/ha</td>
+              <td style={{ color: 'var(--mut)' }}>{m ? signe(((serie[y].r - m) / m) * 100) : '—'}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   )
 }
 
-// Fiche « historique » du visiteur : uniquement des valeurs observées, la prévision est verrouillée.
-function CorpsHistorique({ culture, pcode, annee, onVerrou }) {
-  const C = CULTURES[culture]
-  const s = serie(culture, pcode)
-  if (!s) {
-    return (
-      <p className="notice">
-        Pas de données observées pour le {C.nom.toLowerCase()} dans ce gouvernorat : les surfaces cultivées sont trop
-        faibles ou les séries trop lacunaires.
-      </p>
-    )
-  }
-  const y = annee === 'pred' ? DERNIERE_ANNEE : annee
-  const v = s[y]
-  const m = moyenne(s)
-  const ecart = ((v - m) / m) * 100
+function SansHistorique({ C }) {
+  return (
+    <p className="notice">
+      Pas de rendement officiel exploitable pour {C.nom.toLowerCase()} dans ce gouvernorat (culture absente, séries
+      trop lacunaires, ou valeurs signalées comme douteuses dans les sources).
+    </p>
+  )
+}
+
+// Fiche « historique » : uniquement des valeurs observées (visiteur, ou campagne passée choisie sur la frise).
+function CorpsHistorique({ culture, pcode, annee, verrou, onVerrou }) {
+  const C = infosCulture(culture)
+  if (!historiqueCharge(culture) && C.historique) return <Chargement />
+  const serie = seriePcode(culture, pcode)
+  const m = moyenne(culture, pcode)
+  const y = annee === 'pred' ? derniereAnnee(culture) : annee
+  const v = serie?.[y]?.r
   return (
     <>
-      <div>
-        <div className="lbl">Rendement observé · {C.nom} · {campagne(y)}</div>
-        <div className="big num" style={{ marginTop: 8 }}>{fmt(v)}<small>t/ha</small></div>
-        <div className="ci num">
-          {ecart >= 0 ? '+' : '−'}{fmt(Math.abs(ecart), 0)} % par rapport à la moyenne 2000-2020 ({fmt(m)} t/ha)
-        </div>
-      </div>
-      <div className="sec">
-        <h4>Historique 1980-2020</h4>
-        <Graphique culture={culture} pcode={pcode} annee={y} prevision={false} />
-      </div>
-      <Climat pcode={pcode} annee={y} />
-      <DernieresCampagnes s={s} m={m} C={C} couleurs={false} />
-      <button type="button" className="verrou-fiche" onClick={onVerrou}>
-        <Icone nom="cadenas" taille={18} />
-        <span>
-          <b>Prévision {PREVISION.libelle}</b>
-          Connectez-vous pour voir le rendement prédit, son intervalle et le risque de faible rendement.
-        </span>
-      </button>
+      {!serie ? <SansHistorique C={C} /> : (
+        <>
+          <div>
+            <div className="lbl">Rendement observé · {C.nom} · {campagne(y)}</div>
+            {v != null ? (
+              <>
+                <div className="big num" style={{ marginTop: 8 }}>{fmt(v)}<small>t/ha</small></div>
+                <div className="ci num">
+                  {m ? `${signe(((v - m) / m) * 100)} par rapport à la moyenne officielle du gouvernorat (${fmt(m)} t/ha)` : ''}
+                </div>
+              </>
+            ) : (
+              <p className="notice" style={{ marginTop: 8 }}>Pas de valeur officielle pour cette campagne.</p>
+            )}
+          </div>
+          <div className="sec">
+            <h4>Historique officiel</h4>
+            <Graphique serie={serie} m={m} annee={y} />
+          </div>
+          <DernieresCampagnes serie={serie} m={m} />
+        </>
+      )}
+      {verrou && (
+        <button type="button" className="verrou-fiche" onClick={onVerrou}>
+          <Icone nom="cadenas" taille={18} />
+          <span>
+            <b>Prévision {campagnePrevision()}</b>
+            Connectez-vous pour voir le rendement prédit, son intervalle et le risque de faible rendement.
+          </span>
+        </button>
+      )}
     </>
   )
 }
 
-function CorpsPrevision({ culture, pcode, annee }) {
-  const C = CULTURES[culture]
-  const b = base(culture, pcode)
-  if (b == null) {
+function Modele({ culture }) {
+  const mq = metrique(culture)
+  if (!mq) return null
+  return (
+    <div className="sec">
+      <h4>Modèle</h4>
+      <p className="ci num" style={{ marginTop: 0 }}>
+        {mq.version_modele} · erreur moyenne {fmt(mq.mae)} t/ha (testé sur {mq.annees_test})
+        {mq.bat_reference === false && ' · ne fait pas mieux que la moyenne historique sur le test'}
+      </p>
+    </div>
+  )
+}
+
+function CorpsPrevision({ culture, pcode }) {
+  const C = infosCulture(culture)
+  if (!predictionsChargees(culture) || (C.historique && !historiqueCharge(culture))) return <Chargement />
+  const serie = seriePcode(culture, pcode)
+  const m = moyenne(culture, pcode)
+
+  if (estNationale(culture)) {
+    const n = predictionNationale(culture)
     return (
-      <div>
-        <span className="clsb na">Pas de prédiction fiable</span>
-        <p className="notice" style={{ marginTop: 12 }}>
-          Les surfaces cultivées en {C.nom.toLowerCase()} sont trop faibles ou les séries trop lacunaires dans ce gouvernorat
-          pour produire une estimation fiable.
-        </p>
-      </div>
+      <>
+        <div>
+          <BadgeFiabilite rel={1} />
+          <div className="lbl" style={{ marginTop: 16 }}>Prévision nationale · {C.nom} · {campagnePrevision()}</div>
+          <div className="big num" style={{ marginTop: 8 }}>{fmt(n?.rendement_predit_t_ha)}<small>t/ha</small></div>
+          {n?.borne_basse_t_ha != null && <div className="ci num">Intervalle à 80 % : [{fmt(n.borne_basse_t_ha)} – {fmt(n.borne_haute_t_ha)}] t/ha</div>}
+          <p className="notice" style={{ marginTop: 12 }}>Une seule valeur pour toute la Tunisie : pas de prévision propre à ce gouvernorat.</p>
+        </div>
+        <Modele culture={culture} />
+      </>
     )
   }
-  const k = classe(b, C.th)
-  const lo = b * (C.rel === 3 ? 0.84 : 0.76)
-  const hi = b * (C.rel === 3 ? 1.16 : 1.24)
-  const r = risque(culture, pcode)
-  const s = serie(culture, pcode)
-  const m = moyenne(s)
+
+  const pr = prediction(culture, pcode)
+  const k = classeAffichee(pr)
+  if (!aPrevisionRegionale(culture) || k === 'na') {
+    return (
+      <>
+        <div>
+          <span className="clsb na">Pas de prédiction fiable</span>
+          <p className="notice" style={{ marginTop: 12 }}>
+            {!pr
+              ? `Pas de prévision de ${C.nom.toLowerCase()} pour ce gouvernorat : la culture y est absente ou les données sont insuffisantes.`
+              : "Le modèle ne donne pas de prévision fiable ici (pas de moyenne historique officielle utilisable pour comparer)."}
+          </p>
+        </div>
+        {serie && (
+          <div className="sec">
+            <h4>Historique officiel</h4>
+            <Graphique serie={serie} m={m} annee="pred" />
+          </div>
+        )}
+      </>
+    )
+  }
+
+  const r = pr.proba_faible_rendement == null ? null : pr.proba_faible_rendement * 100
+  const seuil = seuils(culture)
   return (
     <>
       <div>
@@ -217,37 +234,49 @@ function CorpsPrevision({ culture, pcode, annee }) {
           </span>
           <BadgeFiabilite rel={C.rel} />
         </div>
-        <div className="lbl" style={{ marginTop: 16 }}>Rendement prédit · {C.nom} · {PREVISION.libelle}</div>
-        <div className="big num" style={{ marginTop: 8 }}>{fmt(b)}<small>t/ha</small></div>
+        {C.rel === 2 && <p className="notice" style={{ marginTop: 12 }}>Estimation indicative : séries courtes et modèle provisoire.</p>}
+        <div className="lbl" style={{ marginTop: 16 }}>Rendement prédit · {C.nom} · {campagnePrevision()}</div>
+        <div className="big num" style={{ marginTop: 8 }}>{fmt(pr.rendement_predit_t_ha)}<small>t/ha</small></div>
         <div className="ci num">
-          Intervalle à 80 % : [{fmt(lo)} – {fmt(hi)}] t/ha · {b >= m ? '+' : '−'}{fmt(Math.abs(((b - m) / m) * 100), 0)} % vs moyenne
+          Intervalle à {fmt(seuil.confiance * 100, 0)} % : [{fmt(pr.borne_basse_t_ha)} – {fmt(pr.borne_haute_t_ha)}] t/ha
+          {pr.ecart_moyenne_pct != null && ` · ${signe(pr.ecart_moyenne_pct)} vs moyenne du gouvernorat`}
         </div>
       </div>
-      <div className="sec">
-        <h4>Risque de faible rendement<span style={{ marginLeft: 'auto', color: 'var(--text)', fontFamily: 'var(--fb)' }} className="num">{r} %</span></h4>
-        <div className="gauge">
-          <span style={{ width: '25%', background: 'var(--good)', borderRadius: '4px 0 0 4px' }} />
-          <span style={{ width: '25%', background: 'var(--mid)' }} />
-          <span style={{ width: '50%', background: 'var(--low)', borderRadius: '0 4px 4px 0' }} />
-          <i className="mk" style={{ left: `calc(${r}% - 1.5px)` }} />
+      {r != null && (
+        <div className="sec">
+          <h4>Risque de faible rendement<span style={{ marginLeft: 'auto', color: 'var(--text)', fontFamily: 'var(--fb)' }} className="num">{fmt(r, 0)} %</span></h4>
+          <div className="gauge">
+            <span style={{ width: '25%', background: 'var(--good)', borderRadius: '4px 0 0 4px' }} />
+            <span style={{ width: '25%', background: 'var(--mid)' }} />
+            <span style={{ width: '50%', background: 'var(--low)', borderRadius: '0 4px 4px 0' }} />
+            <i className="mk" style={{ left: `calc(${r}% - 1.5px)` }} />
+          </div>
+          <div className="gax num">
+            <span>0</span><span style={{ marginLeft: '18%' }}>25</span><span style={{ marginLeft: '18%' }}>50</span><span style={{ marginLeft: 'auto' }}>100 %</span>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--dim)', marginTop: 6 }}>
+            Probabilité d'un rendement inférieur à {fmt(seuil.faible * 100, 0)} % de la moyenne
+            {pr.moyenne_historique_t_ha != null && ` (${fmt(seuil.faible * pr.moyenne_historique_t_ha)} t/ha)`}
+          </div>
         </div>
-        <div className="gax num">
-          <span>0</span><span style={{ marginLeft: '18%' }}>25</span><span style={{ marginLeft: '18%' }}>50</span><span style={{ marginLeft: 'auto' }}>100 %</span>
-        </div>
-        <div style={{ fontSize: 12, color: 'var(--dim)', marginTop: 6 }}>Probabilité d'un rendement inférieur à {fmt(C.th[0])} t/ha</div>
-      </div>
-      <div className="sec">
-        <h4>Historique 1980-2020 et prévision</h4>
-        <Graphique culture={culture} pcode={pcode} annee={annee} prevision />
-      </div>
-      <Climat pcode={pcode} annee={annee} />
-      <DernieresCampagnes s={s} m={m} C={C} couleurs />
+      )}
+      {serie && (
+        <>
+          <div className="sec">
+            <h4>Historique officiel et prévision</h4>
+            <Graphique serie={serie} m={m} annee="pred" pr={pr} />
+          </div>
+          <DernieresCampagnes serie={serie} m={m} />
+        </>
+      )}
+      <Modele culture={culture} />
     </>
   )
 }
 
 export default function FicheRegion({ pcode, region, culture, annee, prevision, cultureComparee, onFermer, onComparer, onVerrou }) {
-  const C = CULTURES[culture]
+  // Connecté + campagne à venir : la prévision ; sinon (visiteur, ou campagne passée) : l'historique officiel.
+  const montrePrevision = prevision && annee === 'pred'
   return (
     <aside className="ui fiche glass" aria-label={`Fiche région ${region?.nom ?? ''}`}>
       <div className="fi-h">
@@ -259,19 +288,19 @@ export default function FicheRegion({ pcode, region, culture, annee, prevision, 
         <button type="button" className="ibtn" title="Fermer" onClick={onFermer}><Icone nom="croix" /></button>
       </div>
       <div className="fi-b">
-        {prevision
-          ? <CorpsPrevision culture={culture} pcode={pcode} annee={annee} />
-          : <CorpsHistorique culture={culture} pcode={pcode} annee={annee} onVerrou={onVerrou} />}
+        {montrePrevision
+          ? <CorpsPrevision culture={culture} pcode={pcode} />
+          : <CorpsHistorique culture={culture} pcode={pcode} annee={annee} verrou={!prevision} onVerrou={onVerrou} />}
       </div>
       <div className="fi-f">
-        <button type="button" className="btn-gold" style={{ justifyContent: 'center' }} disabled={C.rel === 1} onClick={onComparer}>
-          <Icone nom="partage" />Comparer avec {CULTURES[cultureComparee].nom.toLowerCase()}
+        <button type="button" className="btn-gold" style={{ justifyContent: 'center' }} disabled={cultureComparee === culture} onClick={onComparer}>
+          <Icone nom="partage" />Comparer avec {infosCulture(cultureComparee).nom.toLowerCase()}
         </button>
         <div className="disc">
           <Icone nom="info" taille={15} style={{ flex: 'none', marginTop: 1 }} />
-          {prevision
-            ? "Estimation issue d'un modèle statistique, non une garantie."
-            : 'Valeurs observées : statistiques agricoles régionales (données de démonstration).'}
+          {montrePrevision
+            ? "Estimation issue d'un modèle statistique, non une garantie. Historique : DGEDA, CRDA."
+            : 'Valeurs observées : statistiques agricoles officielles (DGEDA, CRDA).'}
         </div>
       </div>
     </aside>

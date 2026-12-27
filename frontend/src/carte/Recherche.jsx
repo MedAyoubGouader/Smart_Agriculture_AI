@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CULTURES, base, classe, normaliser } from './donneesDemo.js'
+import { classeAffichee, normaliser, prediction } from './donnees.js'
 import { Icone, Pastille } from './elements.jsx'
 
 // Recherche d'un gouvernorat par son nom français ou arabe.
@@ -42,12 +42,11 @@ export default function Recherche({ regions, culture, prevision, onChoisir }) {
         <div className="sres on glass">
           {resultats.length ? (
             resultats.map((r, k) => {
-              const b = base(culture, r.pcode)
               return (
                 <button key={r.pcode} type="button" className={k === 0 ? 'act' : ''} onClick={() => choisir(r)}>
                   {/* Couleur de classe = prédiction : réservée aux comptes ; pastille neutre pour le visiteur. */}
                   {prevision
-                    ? <Pastille cls={b == null ? 'na' : classe(b, CULTURES[culture].th)} />
+                    ? <Pastille cls={classeAffichee(prediction(culture, r.pcode))} />
                     : <Pastille couleur="rgba(236,239,230,.35)" />}
                   <span>{r.nom}</span>
                   <span className="ar">{r.nom_ar}</span>

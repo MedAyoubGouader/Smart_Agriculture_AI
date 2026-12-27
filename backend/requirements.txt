@@ -1,4 +1,5 @@
-# Versions validées sur Python 3.12 à 3.14 ; installer dans le venv de backend/ (pip install -r requirements.txt).
+# Python 3.13 (ou 3.12) obligatoire : scikit-learn 1.6.1 n'a pas de version pour Python 3.14.
+# Installer dans le venv de backend/ : py -3.13 -m venv venv, puis pip install -r requirements.txt.
 # Ajouter une dépendance dans le même commit que le code qui l'utilise.
 
 # Web / API
@@ -20,7 +21,8 @@ narwhals==2.27.1
 numpy==2.5.4
 pandas==3.0.6
 python-dateutil==2.9.0.post0
-scikit-learn==1.9.1
+# Même version que Google Colab : avec une autre, le modèle céréales ne se charge pas.
+scikit-learn==1.6.1
 scipy==1.18.1
 six==1.17.0
 threadpoolctl==3.7.0

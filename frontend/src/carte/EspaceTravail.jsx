@@ -1,33 +1,42 @@
 import { useState } from 'react'
-import { CULTURES, INDICATEURS, PREVISION, aUneCarte, fmt, previsionNationale, titreCouche } from './donneesDemo.js'
-import { BadgeFiabilite, Icone, LegendePrediction, LegendeSequentielle, MiniCourbe } from './elements.jsx'
+import {
+  INDICATEURS, aHistorique, aUneCarte, campagnePrevision, codesCultures, culture, estSequentielle, fmt,
+  historiqueCharge, metrique, previsionNationale, predictionsChargees, titreCouche,
+} from './donnees.js'
+import { BadgeFiabilite, Chargement, Icone, LegendePrediction, LegendeSequentielle, MiniCourbe } from './elements.jsx'
 
-const LIBELLES_INDICATEURS = { yield: 'Rendement prédit', risk: 'Risque faible rdt', anom: 'Écart à la moyenne', hist: 'Historique' }
+const LIBELLES_INDICATEURS = { yield: 'Rendement prédit', risk: 'Risque faible rdt', anom: 'Écart à la moyenne', hist: 'Moyenne historique' }
 
+// Cultures proposées : celles qui ont une prévision (rangées par niveau) ou, pour l'historique, un historique officiel.
 function MenuCultures({ couche, onChoisir }) {
+  const groupes = couche.kind === 'hist'
+    ? [['Historique officiel', codesCultures().filter(aHistorique)]]
+    : [3, 2, 1].map((r) => [r, codesCultures().filter((k) => culture(k).prevision && culture(k).rel === r)])
   return (
     <div className="menu" role="listbox">
-      {[3, 2, 1].map((r) => (
-        <div key={r}>
-          <div className="gh"><BadgeFiabilite rel={r} /></div>
-          {Object.entries(CULTURES)
-            .filter(([k, c]) => c.rel === r && (couche.kind !== 'hist' || ['ble', 'bt', 'orge'].includes(k)))
-            .map(([k, c]) => (
-              <button key={k} type="button" className={couche.crop === k ? 'sel' : ''} onClick={() => onChoisir(k)}>
-                {c.nom}
-                {couche.crop === k && <span style={{ marginLeft: 'auto' }}><Icone nom="coche" /></span>}
-              </button>
-            ))}
+      {groupes.filter(([, codes]) => codes.length).map(([titre, codes]) => (
+        <div key={titre}>
+          <div className="gh">{typeof titre === 'number' ? <BadgeFiabilite rel={titre} /> : <span className="badge">{titre}</span>}</div>
+          {codes.map((k) => (
+            <button key={k} type="button" className={couche.crop === k ? 'sel' : ''} onClick={() => onChoisir(k)}>
+              {culture(k).nom}
+              {couche.crop === k && <span style={{ marginLeft: 'auto' }}><Icone nom="coche" /></span>}
+            </button>
+          ))}
         </div>
       ))}
     </div>
   )
 }
 
-function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
+function CarteCouche({ couche, annee, pcodes, menuOuvert, actions, glisser }) {
   const [t1, t2] = titreCouche(couche, annee)
-  const C = couche.crop ? CULTURES[couche.crop] : null
+  const C = couche.crop ? culture(couche.crop) : null
   const maj = (modif) => actions.modifier(couche.uid, modif)
+  const m = couche.kind === 'pred' ? metrique(couche.crop) : null
+  const charge = couche.kind !== 'pred' || estSequentielle(couche, annee)
+    ? !couche.crop || historiqueCharge(couche.crop)
+    : predictionsChargees(couche.crop)
 
   return (
     <div
@@ -69,18 +78,21 @@ function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
         {couche.kind === 'pred' && C.rel === 1 && (
           <>
             <div className="notice">
-              Pas de carte régionale pour cette culture : les données par gouvernorat sont insuffisantes. Seule la tendance
-              nationale est estimée.
+              Pas de carte régionale pour cette culture : une seule valeur est estimée pour toute la Tunisie
+              (gouvernorats en gris).
             </div>
             <div className="spark">
               <MiniCourbe culture={couche.crop} w={150} h={40} />
-              <div className="t"><b className="num">{fmt(C.nat, 2)} t/ha</b>Prévision nationale {PREVISION.libelle}</div>
+              <div className="t"><b className="num">{fmt(previsionNationale(couche.crop))} t/ha</b>Prévision nationale {campagnePrevision()}</div>
             </div>
           </>
         )}
 
         {couche.kind === 'pred' && C.rel > 1 && (
           <>
+            {C.rel === 2 && (
+              <div className="notice">Estimation indicative : séries courtes et modèle provisoire, à lire avec prudence.</div>
+            )}
             <div className="field">
               <span className="lbl">Indicateur</span>
               <div className="chips">
@@ -93,19 +105,27 @@ function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
             </div>
             <div className="field">
               <span className="lbl">Légende</span>
-              <LegendePrediction couche={couche} annee={annee} />
+              {!charge ? <Chargement /> : estSequentielle(couche, annee)
+                ? <LegendeSequentielle couche={couche} annee={annee} pcodes={pcodes} />
+                : <LegendePrediction couche={couche} annee={annee} pcodes={pcodes} />}
+              {!estSequentielle(couche, annee) && couche.ind !== 'risk' && (
+                <div className="aide-legende">Couleur : prévision comparée à la moyenne historique du même gouvernorat.</div>
+              )}
             </div>
             <div className="spark">
               <MiniCourbe culture={couche.crop} />
-              <div className="t"><b className="num">{fmt(previsionNationale(couche.crop))} t/ha</b>Moyenne nationale prévue</div>
+              <div className="t">
+                <b className="num">{fmt(previsionNationale(couche.crop))} t/ha</b>Moyenne des gouvernorats prévue
+                {m && <span className="num"> · erreur moy. {fmt(m.mae)} t/ha</span>}
+              </div>
             </div>
           </>
         )}
 
-        {(couche.kind === 'hist' || couche.kind === 'clim') && (
+        {couche.kind === 'hist' && (
           <div className="field">
             <span className="lbl">Légende</span>
-            <LegendeSequentielle couche={couche} annee={annee} />
+            {charge ? <LegendeSequentielle couche={couche} annee={annee} pcodes={pcodes} /> : <Chargement />}
           </div>
         )}
 
@@ -149,7 +169,7 @@ function CarteCouche({ couche, annee, menuOuvert, actions, glisser }) {
   )
 }
 
-export default function EspaceTravail({ couches, annee, prevision, menu, actions, onFermer, onExplorer, onVerrou }) {
+export default function EspaceTravail({ couches, annee, pcodes, prevision, menu, actions, onFermer, onExplorer, onVerrou }) {
   const [glisse, setGlisse] = useState({ source: null, cible: null })
   const glisser = {
     ...glisse,
@@ -171,18 +191,19 @@ export default function EspaceTravail({ couches, annee, prevision, menu, actions
       <div className="lbl" style={{ padding: '0 16px 8px' }}>Couches actives</div>
       <div className="ws-list">
         {couches.map((c) => (
-          <CarteCouche key={c.uid} couche={c} annee={annee} menuOuvert={menu === c.uid} actions={actions} glisser={glisser} />
+          <CarteCouche key={c.uid} couche={c} annee={annee} pcodes={pcodes} menuOuvert={menu === c.uid} actions={actions} glisser={glisser} />
         ))}
       </div>
       {prevision ? (
         <div className="ws-f">
-          Données de démonstration. Prévisions issues d'un modèle statistique entraîné sur les séries 1980-2020.
+          Historique : statistiques agricoles officielles (DGEDA, CRDA). Prévisions : estimations de modèles
+          statistiques, non des garanties.
         </div>
       ) : (
         <div className="ws-f">
-          Données observées 1980-2020 (démonstration).{' '}
+          Valeurs observées : statistiques agricoles officielles (DGEDA, CRDA).{' '}
           <button type="button" className="lien-verrou" onClick={onVerrou}>
-            <Icone nom="cadenas" taille={12} /> Connectez-vous pour voir les prévisions {PREVISION.libelle}.
+            <Icone nom="cadenas" taille={12} /> Connectez-vous pour voir les prévisions {campagnePrevision()}.
           </button>
         </div>
       )}

@@ -2,9 +2,12 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import RouteProtegee from './auth/RouteProtegee.jsx'
 import { useAuth } from './auth/useAuth.js'
 import CartePublique from './carte/CartePublique.jsx'
+import Comparer from './espace/Comparer.jsx'
 import Exploitations from './espace/Exploitations.jsx'
 import MiseEnPage from './espace/MiseEnPage.jsx'
-import PasEncore from './espace/PasEncore.jsx'
+import Modeles from './espace/Modeles.jsx'
+import Planning from './espace/Planning.jsx'
+import Predictions from './espace/Predictions.jsx'
 import Profil from './espace/Profil.jsx'
 import { RoleRequis, SelonRole } from './espace/SelonRole.jsx'
 import TableauDeBord from './espace/TableauDeBord.jsx'
@@ -40,12 +43,12 @@ export default function App() {
         <Route path="profil" element={<Profil />} />
         {/* Agriculteur */}
         <Route path="exploitations" element={<RoleRequis role="agriculteur"><Exploitations /></RoleRequis>} />
-        <Route path="predictions" element={<RoleRequis role="agriculteur"><PasEncore titre="Prédictions" /></RoleRequis>} />
-        <Route path="comparer" element={<RoleRequis role="agriculteur"><PasEncore titre="Comparer des cultures" /></RoleRequis>} />
-        <Route path="planning" element={<RoleRequis role="agriculteur"><PasEncore titre="Planning" /></RoleRequis>} />
+        <Route path="predictions" element={<RoleRequis role="agriculteur"><Predictions /></RoleRequis>} />
+        <Route path="comparer" element={<RoleRequis role="agriculteur"><Comparer /></RoleRequis>} />
+        <Route path="planning" element={<RoleRequis role="agriculteur"><Planning /></RoleRequis>} />
         {/* Administrateur : gestion de la plateforme */}
         <Route path="utilisateurs" element={<RoleRequis role="admin"><Utilisateurs /></RoleRequis>} />
-        <Route path="modeles" element={<RoleRequis role="admin"><PasEncore titre="Modèles et prédictions" /></RoleRequis>} />
+        <Route path="modeles" element={<RoleRequis role="admin"><Modeles /></RoleRequis>} />
         <Route path="*" element={<Navigate to="/espace" replace />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

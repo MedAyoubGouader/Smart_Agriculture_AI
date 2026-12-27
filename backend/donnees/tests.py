@@ -1,0 +1,140 @@
+"""Tests de l'app donnees : import de l'historique officiel (règles d'agrégation, alertes) et API publique."""
+
+import csv
+import shutil
+import tempfile
+from io import StringIO
+from pathlib import Path
+
+from django.core.management import call_command
+from django.urls import reverse
+from rest_framework import status
+from rest_framework.test import APITestCase
+
+from .models import RendementHistorique
+
+COLONNES = ["culture", "famille", "gouvernorat", "pcode", "delegation", "niveau", "annee", "saison", "regime",
+            "variete", "superficie_ha", "production_t", "rendement_t_ha", "nombre_arbres", "densite_arbres_ha",
+            "source", "alerte"]
+
+
+def ligne(culture, pcode, annee, superficie, production, niveau="gouvernorat", saison="saison",
+          regime="tous_regimes", delegation="", alerte="", famille="maraichage"):
+    return [culture, famille, "", pcode, delegation, niveau, annee, saison, regime, "standard", superficie, production,
+            production / superficie, "", "", "test", alerte]
+
+
+class ImportHistoriqueTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("charger_referentiels", stdout=StringIO())
+
+    def setUp(self):
+        self.dossier = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dossier, ignore_errors=True)
+        (self.dossier / "data").mkdir()
+
+    def ecrire(self, nom, colonnes, lignes):
+        with (self.dossier / "data" / nom).open("w", encoding="utf-8", newline="") as f:
+            ecrivain = csv.writer(f)
+            ecrivain.writerow(colonnes)
+            ecrivain.writerows(lignes)
+
+    def importer(self):
+        sortie = StringIO()
+        call_command("importer_historique", dossier=self.dossier, stdout=sortie)
+        return sortie.getvalue()
+
+    def valeur(self, culture, pcode, annee):
+        return RendementHistorique.objects.get(culture__code=culture, gouvernorat__pcode=pcode, annee=annee)
+
+    def test_regles_d_agregation(self):
+        self.ecrire("historique_tomate.csv", COLONNES, [
+            # 2010 : « tous_regimes » prioritaire sur le détail irrigué, + une autre saison additionnée.
+            ligne("tomate", "TN31", 2010, 100, 5000),
+            ligne("tomate", "TN31", 2010, 60, 3600, regime="irrigue"),
+            ligne("tomate", "TN31", 2010, 50, 1500, saison="arriere_saison"),
+            # 2011 : pas de « tous_regimes » → somme des régimes.
+            ligne("tomate", "TN31", 2011, 30, 900, regime="irrigue"),
+            ligne("tomate", "TN31", 2011, 70, 1400, regime="pluvial"),
+            # 2012 : niveau gouvernorat prioritaire sur les délégations.
+            ligne("tomate", "TN31", 2012, 100, 4000),
+            ligne("tomate", "TN31", 2012, 10, 900, niveau="delegation", delegation="Sousse Ville"),
+            # 2013 : seulement des délégations → somme.
+            ligne("tomate", "TN31", 2013, 10, 300, niveau="delegation", delegation="A"),
+            ligne("tomate", "TN31", 2013, 30, 1500, niveau="delegation", delegation="B"),
+            # 2014 : ligne en alerte → ignorée.
+            ligne("tomate", "TN31", 2014, 10, 9000, alerte="rendement_trop_eleve"),
+        ])
+        self.importer()
+        self.assertAlmostEqual(self.valeur("tomate", "TN31", 2010).rendement_t_ha, 6500 / 150, places=3)
+        self.assertAlmostEqual(self.valeur("tomate", "TN31", 2011).rendement_t_ha, 23.0)
+        self.assertEqual(self.valeur("tomate", "TN31", 2012).superficie_ha, 100)
+        self.assertEqual(self.valeur("tomate", "TN31", 2013).production_t, 1800)
+        self.assertFalse(RendementHistorique.objects.filter(annee=2014).exists())
+        self.assertEqual(self.valeur("tomate", "TN31", 2010).campagne.libelle, "2009-2010")
+
+    def test_decouverte_des_fichiers_et_culture_nouvelle(self):
+        self.ecrire("cereales_propre.csv", ["culture", "pcode", "gouvernorat", "annee", "production_t",
+                                            "superficie_ha", "rendement_t_ha"], [["orge", "TN41", "Kairouan", 2020, 300, 200, 1.5]])
+        self.ecrire("climat_mensuel.csv", ["pcode", "annee", "pluie_mm_01"], [["TN41", 2020, 12]])  # ignoré
+        self.ecrire("historique_figue_de_barbarie.csv", COLONNES, [
+            ligne("figue_de_barbarie", "TN41", 2020, 10, 50, famille="arboriculture")])
+        sortie = self.importer()
+        self.assertEqual(RendementHistorique.objects.count(), 2)
+        self.assertIn("figue_de_barbarie", sortie)
+        self.assertEqual(self.valeur("figue_de_barbarie", "TN41", 2020).culture.categorie.code, "arboriculture_fruitiere")
+
+    def test_vide_puis_recharge(self):
+        self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN31", 2010, 100, 5000)])
+        self.importer()
+        self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN12", 2011, 100, 5000)])
+        self.importer()
+        self.assertEqual(list(RendementHistorique.objects.values_list("gouvernorat__pcode", flat=True)), ["TN12"])
+
+
+class ApiHistoriqueTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("charger_referentiels", stdout=StringIO())
+        dossier = Path(tempfile.mkdtemp())
+        (dossier / "data").mkdir()
+        with (dossier / "data" / "historique_tomate.csv").open("w", encoding="utf-8", newline="") as f:
+            ecrivain = csv.writer(f)
+            ecrivain.writerow(COLONNES)
+            ecrivain.writerows([
+                ligne("tomate", "TN31", 2018, 100, 4000),
+                ligne("tomate", "TN31", 2019, 100, 6000),
+                ligne("tomate", "TN12", 2019, 50, 2500),
+            ])
+        call_command("importer_historique", dossier=dossier, stdout=StringIO())
+        shutil.rmtree(dossier, ignore_errors=True)
+
+    def test_carte_historique_publique(self):
+        reponse = self.client.get(reverse("donnees:historique") + "?culture=tomate")
+        self.assertEqual(reponse.status_code, status.HTTP_200_OK)
+        self.assertEqual(reponse.data["campagne"], "2018-2019")  # par défaut : la dernière
+        self.assertEqual(reponse.data["campagnes"], ["2017-2018", "2018-2019"])
+        tn31 = next(g for g in reponse.data["gouvernorats"] if g["pcode"] == "TN31")
+        self.assertEqual(tn31["moyenne_t_ha"], 50.0)
+        self.assertEqual(tn31["ecart_moyenne_pct"], 20.0)
+        autre = self.client.get(reverse("donnees:historique") + "?culture=tomate&campagne=2017-2018")
+        self.assertEqual([g["pcode"] for g in autre.data["gouvernorats"]], ["TN31"])
+
+    def test_serie_gouvernorat(self):
+        reponse = self.client.get(reverse("donnees:historique_gouvernorat", args=["TN31"]) + "?culture=tomate")
+        self.assertEqual([p["annee"] for p in reponse.data["serie"]], [2018, 2019])
+        self.assertEqual(reponse.data["moyenne_t_ha"], 50.0)
+
+    def test_series_completes(self):
+        reponse = self.client.get(reverse("donnees:series") + "?culture=tomate")
+        self.assertEqual(reponse.status_code, status.HTTP_200_OK)
+        self.assertEqual(reponse.data["moyennes"], {"TN12": 50.0, "TN31": 50.0})
+        self.assertEqual(reponse.data["valeurs"][0], ["TN31", 2018, 40.0, 100.0, 4000.0])
+        self.assertEqual(len(reponse.data["valeurs"]), 3)
+
+    def test_parametres_invalides(self):
+        url = reverse("donnees:historique")
+        self.assertEqual(self.client.get(url).status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(self.client.get(url + "?culture=inconnue").status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(self.client.get(url + "?culture=tomate&campagne=1900").status_code, status.HTTP_400_BAD_REQUEST)

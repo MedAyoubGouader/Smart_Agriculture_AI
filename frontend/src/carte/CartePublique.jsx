@@ -4,8 +4,10 @@ import { useAuth } from '../auth/useAuth.js'
 import CarteLeaflet from './CarteLeaflet.jsx'
 import Catalogue from './Catalogue.jsx'
 import {
-  ANNEES, CATALOGUE, CULTURES, DERNIERE_ANNEE, PREVISION, campagne, cleCatalogue, titreCouche, valeursSequentielles,
-} from './donneesDemo.js'
+  aHistorique, aPrevisionRegionale, anneeHistorique, anneesCulture, assurer, autreCulture, campagne, campagnePrevision,
+  catalogue, chargerCatalogue, cleCatalogue, codesCultures, cultureParDefaut, derniereAnnee, erreurChargement, pret,
+  titreCouche, useDonnees, valeursSequentielles,
+} from './donnees.js'
 import { Icone } from './elements.jsx'
 import EspaceTravail from './EspaceTravail.jsx'
 import FicheRegion from './FicheRegion.jsx'
@@ -19,20 +21,35 @@ const FONDS = [
   ['terre', 'Terre désaturée', 'linear-gradient(135deg,#5b5440,#3a3a2c)'],
   ['aucun', 'Sans fond', '#0B110E'],
 ]
-const CEREALES = ['ble', 'bt', 'orge']
-const autreCulture = (k) => (k === 'orge' ? 'ble' : 'orge')
-const MOTIF_PREVISION = `Les prévisions ${PREVISION.libelle} sont réservées aux comptes (gratuits).`
+// « Dernière campagne observée » de la culture affichée (le visiteur démarre là, les années varient selon la culture).
+const DERNIERE = 'derniere'
 let compteurCouches = 0
 const nouvelleCouche = (o) => ({ uid: ++compteurCouches, visible: true, opacity: 0.78, open: true, ...o })
 
 /*
- * Carte publique.
- * - Visiteur (sans compte) : uniquement l'historique observé (1980-2020) et le climat ; les prévisions sont
- *   affichées verrouillées et ouvrent la fenêtre de connexion.
- * - Connecté : prévisions 2025-2026 en plus (rendement prédit, intervalle, risque).
+ * Carte publique, alimentée par l'API.
+ * - Visiteur (sans compte) : uniquement l'historique officiel ; les prévisions sont affichées verrouillées et
+ *   ouvrent la fenêtre de connexion (la route API des prévisions exige un compte).
+ * - Connecté : prévisions de la campagne à venir en plus (rendement prédit, intervalle, risque).
  * Le composant est recréé à la connexion / déconnexion (voir App.jsx) : il démarre toujours dans le bon mode.
  */
 export default function CartePublique() {
+  useDonnees()
+  useEffect(() => { chargerCatalogue() }, [])
+  if (!pret()) {
+    return (
+      <div className="cp" data-fond="sombre">
+        <div className="chargement-carte" role="status">
+          {erreurChargement() ? 'Serveur injoignable : impossible de charger les données de la carte.' : 'Chargement des données…'}
+        </div>
+      </div>
+    )
+  }
+  return <CarteChargee />
+}
+
+function CarteChargee() {
+  const version = useDonnees()
   const { utilisateur, deconnexion } = useAuth()
   const prevision = Boolean(utilisateur)
   const navigate = useNavigate()
@@ -44,22 +61,25 @@ export default function CartePublique() {
   const suivant = location.state?.suivant
 
   const [geo, setGeo] = useState(null)
-  const [couches, setCouches] = useState(() => [
-    prevision
-      ? nouvelleCouche({ kind: 'pred', crop: 'ble', ind: 'yield' })
-      : nouvelleCouche({ kind: 'hist', metric: 'rendement', crop: 'ble' }),
-    nouvelleCouche({ kind: 'admin', opacity: 0.6, open: false }),
-  ])
-  const [annee, setAnneeBrute] = useState(prevision ? 'pred' : DERNIERE_ANNEE)
+  const [couches, setCouches] = useState(() => {
+    const defaut = cultureParDefaut()
+    return [
+      prevision && aPrevisionRegionale(defaut)
+        ? nouvelleCouche({ kind: 'pred', crop: defaut, ind: 'yield' })
+        : nouvelleCouche({ kind: 'hist', metric: 'rendement', crop: defaut }),
+      nouvelleCouche({ kind: 'admin', opacity: 0.6, open: false }),
+    ]
+  })
+  const [anneeChoisie, setAnneeBrute] = useState(prevision ? 'pred' : DERNIERE)
   const [selection, setSelection] = useState(null)
   const [comparaison, setComparaison] = useState(false)
-  const [cultureB, setCultureB] = useState('orge')
+  const [cultureB, setCultureB] = useState(null)
   const [fond, setFond] = useState('sombre')
   const [menuFond, setMenuFond] = useState(false)
   const [menuCouche, setMenuCouche] = useState(null)
   const [enLecture, setEnLecture] = useState(false)
   const [panneauOuvert, setPanneauOuvert] = useState(() => window.innerWidth > 760)
-  const [catalogue, setCatalogue] = useState(null) // null = fermé, sinon { sel }
+  const [catalogueOuvert, setCatalogue] = useState(null) // null = fermé, sinon { sel }
   const [message, setMessage] = useState(null)
 
   // Contours des 24 gouvernorats (pcode, nom, nom_ar).
@@ -71,14 +91,25 @@ export default function CartePublique() {
     geo?.features.forEach((f) => { r[f.properties.pcode] = f.properties })
     return r
   }, [geo])
+  const pcodes = useMemo(() => Object.keys(regions).sort(), [regions])
   const listeRegions = useMemo(() => Object.values(regions).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')), [regions])
 
   // Couche de référence (fiche, frise, comparaison) : la prédiction régionale visible la plus haute si connecté,
   // sinon la couche historique visible la plus haute.
   const couchePrincipale = couches.find((l) =>
-    l.visible && ((prevision && l.kind === 'pred' && CULTURES[l.crop].rel > 1) || l.kind === 'hist'))
-  const cultureFiche = couchePrincipale?.crop ?? 'ble'
-  const cultureComparee = cultureB === cultureFiche ? autreCulture(cultureFiche) : cultureB
+    l.visible && ((prevision && l.kind === 'pred' && aPrevisionRegionale(l.crop)) || (l.kind === 'hist' && l.crop)))
+  const cultureFiche = couchePrincipale?.crop ?? couches.find((l) => l.crop)?.crop ?? cultureParDefaut()
+  const filtreComparaison = couchePrincipale?.kind === 'hist' ? aHistorique : aPrevisionRegionale
+  const cultureComparee = cultureB && cultureB !== cultureFiche && filtreComparaison(cultureB)
+    ? cultureB
+    : autreCulture(cultureFiche, filtreComparaison)
+  const annees = anneesCulture(cultureFiche)
+  const annee = anneeChoisie === DERNIERE ? (derniereAnnee(cultureFiche) ?? 'pred') : anneeChoisie
+
+  // Données nécessaires aux couches affichées (chargées une fois, puis gardées).
+  useEffect(() => {
+    assurer([...couches.map((l) => l.crop), cultureFiche, comparaison ? cultureComparee : null], prevision)
+  }, [couches, cultureFiche, cultureComparee, comparaison, prevision, version])
 
   // Petit message temporaire en bas de l'écran.
   const minuteurMessage = useRef(null)
@@ -91,14 +122,14 @@ export default function CartePublique() {
   useEffect(() => {
     if (!location.state?.bienvenue) return
     // Pas d'annulation au nettoyage : effacer l'état de navigation relance cet effet, le message doit survivre.
-    setTimeout(() => afficherMessage(`Connecté : les prévisions ${PREVISION.libelle} sont affichées`, 3500), 0)
+    setTimeout(() => afficherMessage(`Connecté : les prévisions ${campagnePrevision()} sont affichées`, 3500), 0)
     navigate(location.pathname, { replace: true, state: null })
   }, [location.state, location.pathname, navigate, afficherMessage])
 
   const verrouPrevision = useCallback(() => {
     setEnLecture(false)
     setCatalogue(null)
-    setMotif(MOTIF_PREVISION)
+    setMotif(`Les prévisions ${campagnePrevision()} sont réservées aux comptes (gratuits).`)
     setCompte('connexion')
   }, [])
 
@@ -116,37 +147,41 @@ export default function CartePublique() {
     if (!enLecture) return
     const t = setInterval(() => {
       setAnneeBrute((y) => {
-        const i = y === 'pred' ? 0 : ANNEES.indexOf(y) + 1
-        if (i >= ANNEES.length) {
+        const i = y === 'pred' || y === DERNIERE ? 0 : annees.indexOf(y) + 1
+        if (i >= annees.length) {
           setEnLecture(false)
-          return prevision ? 'pred' : DERNIERE_ANNEE
+          return prevision ? 'pred' : DERNIERE
         }
-        return ANNEES[i]
+        return annees[i]
       })
     }, 700)
     return () => clearInterval(t)
-  }, [enLecture, prevision])
+  }, [enLecture, prevision, annees])
 
   const entrerComparaison = useCallback(() => {
     if (!couchePrincipale) {
       afficherMessage(prevision ? 'Ajoutez une couche de prédiction pour comparer' : 'Ajoutez une couche « Rendement observé » pour comparer')
       return
     }
-    if (cultureB === couchePrincipale.crop) setCultureB(autreCulture(couchePrincipale.crop))
+    if (cultureComparee === couchePrincipale.crop) {
+      afficherMessage('Aucune autre culture comparable')
+      return
+    }
     setComparaison(true)
     if (window.innerWidth <= 760) setSelection(null)
-  }, [couchePrincipale, cultureB, prevision, afficherMessage])
+  }, [couchePrincipale, cultureComparee, prevision, afficherMessage])
 
   // La comparaison n'a de sens que s'il reste une couche de référence visible.
   const comparaisonActive = comparaison && Boolean(couchePrincipale)
 
   // Comparaison de valeurs observées : les deux côtés partagent le même dégradé pour être comparables.
   const echelle = useMemo(() => {
-    if (!comparaisonActive || couchePrincipale.kind !== 'hist') return null
-    const a = valeursSequentielles(couchePrincipale, annee)
-    const b = valeursSequentielles({ ...couchePrincipale, crop: cultureComparee }, annee)
+    if (!comparaisonActive || couchePrincipale.kind !== 'hist' || !pcodes.length) return null
+    const a = valeursSequentielles(couchePrincipale, annee, pcodes)
+    const b = valeursSequentielles({ ...couchePrincipale, crop: cultureComparee }, annee, pcodes)
     return { min: Math.min(a.min, b.min), max: Math.max(a.max, b.max) }
-  }, [comparaisonActive, couchePrincipale, annee, cultureComparee])
+    // version : les valeurs changent quand les données arrivent.
+  }, [comparaisonActive, couchePrincipale, annee, cultureComparee, pcodes, version]) // eslint-disable-line react-hooks/exhaustive-deps
   const couchesAffichees = useMemo(
     () => (echelle ? couches.map((l) => (l.uid === couchePrincipale.uid ? { ...l, echelle } : l)) : couches),
     [couches, echelle, couchePrincipale],
@@ -172,7 +207,7 @@ export default function CartePublique() {
     const touche = (e) => {
       if (e.key !== 'Escape') return
       if (compte) setCompte(null)
-      else if (catalogue) setCatalogue(null)
+      else if (catalogueOuvert) setCatalogue(null)
       else if (comparaisonActive) setComparaison(false)
       else if (selection) setSelection(null)
     }
@@ -182,7 +217,7 @@ export default function CartePublique() {
       document.removeEventListener('click', clic)
       document.removeEventListener('keydown', touche)
     }
-  }, [compte, catalogue, comparaisonActive, selection])
+  }, [compte, catalogueOuvert, comparaisonActive, selection])
 
   const actions = {
     modifier: (uid, modif) => setCouches((cs) => cs.map((l) => (l.uid === uid ? { ...l, ...modif } : l))),
@@ -190,7 +225,9 @@ export default function CartePublique() {
     choisirCulture: (uid, k) => {
       setCouches((cs) => cs.map((l) => (l.uid === uid ? { ...l, crop: k } : l)))
       setMenuCouche(null)
-      if (comparaison && cultureB === k) setCultureB(autreCulture(k))
+      if (comparaison && cultureB === k) setCultureB(null)
+      // Une campagne observée absente de la nouvelle culture : on revient à sa dernière campagne.
+      if (typeof anneeChoisie === 'number') setAnneeBrute(prevision ? 'pred' : DERNIERE)
     },
     choisirIndicateur: (uid, k) => {
       setCouches((cs) => cs.map((l) => (l.uid === uid ? { ...l, ind: k } : l)))
@@ -216,7 +253,7 @@ export default function CartePublique() {
   }
 
   function ajouterCouche(cle) {
-    const d = CATALOGUE[cle]
+    const d = catalogue()[cle]
     if (!prevision && d.couche.kind === 'pred') return verrouPrevision()
     setCouches((cs) => [nouvelleCouche({ ...d.couche }), ...cs])
     setCatalogue(null)
@@ -234,8 +271,9 @@ export default function CartePublique() {
   }
 
   const classes = ['cp', panneauOuvert ? '' : 'ws-ferme', selection ? 'fiche-ouverte' : '', comparaisonActive ? 'comparaison' : '']
-  const optionsB = Object.entries(CULTURES).filter(([k, c]) =>
-    k !== couchePrincipale?.crop && (couchePrincipale?.kind === 'hist' ? CEREALES.includes(k) : c.rel > 1))
+  // Cultures proposées dans l'écran partagé : même type de couche que la couche de référence.
+  const optionsB = codesCultures().filter((c) => c !== cultureFiche && filtreComparaison(c))
+  const anneeBarre = couchePrincipale?.kind === 'hist' ? anneeHistorique(couchePrincipale.crop, annee) : annee
 
   return (
     <div className={classes.filter(Boolean).join(' ')} data-fond={fond}>
@@ -258,8 +296,10 @@ export default function CartePublique() {
         ref={carte}
         geo={geo}
         regions={regions}
+        pcodes={pcodes}
         couches={couchesAffichees}
         annee={annee}
+        version={version}
         selection={selection}
         comparaison={comparaisonActive}
         couchePrincipale={coucheReference}
@@ -297,6 +337,7 @@ export default function CartePublique() {
         <EspaceTravail
           couches={couches}
           annee={annee}
+          pcodes={pcodes}
           prevision={prevision}
           menu={menuCouche}
           actions={actions}
@@ -336,7 +377,7 @@ export default function CartePublique() {
       {comparaisonActive && (
         <div className="ui cmpbar glass">
           <Icone nom="partage" />
-          <span>{titreCouche(couchePrincipale, annee)[0]} · {couchePrincipale.ind === 'hist' ? '2000-2020' : campagne(annee === 'pred' && couchePrincipale.kind === 'hist' ? DERNIERE_ANNEE : annee)}</span>
+          <span>{titreCouche(couchePrincipale, annee)[0]} · {couchePrincipale.ind === 'hist' ? 'toutes campagnes' : campagne(anneeBarre)}</span>
           <button type="button" className="btn-ghost" style={{ height: 30 }} onClick={() => setComparaison(false)}>
             Quitter <Icone nom="croix" />
           </button>
@@ -345,14 +386,17 @@ export default function CartePublique() {
 
       <Frise
         culture={cultureFiche}
+        annees={annees}
         annee={annee}
-        prevision={prevision}
+        prevision={prevision && aPrevisionRegionale(cultureFiche)}
+        visiteur={!prevision}
         enLecture={enLecture}
         onAnnee={(y) => { setEnLecture(false); setAnnee(y) }}
         onVerrou={verrouPrevision}
         onLecture={() => {
           if (enLecture) return setEnLecture(false)
-          if (annee === 'pred' || annee === DERNIERE_ANNEE) setAnnee(ANNEES[0])
+          if (!annees.length) return
+          if (annee === 'pred' || annee === annees.at(-1)) setAnnee(annees[0])
           setEnLecture(true)
         }}
       />
@@ -371,10 +415,11 @@ export default function CartePublique() {
         />
       )}
 
-      {catalogue && (
+      {catalogueOuvert && (
         <Catalogue
           geo={geo}
-          selectionInitiale={catalogue.sel}
+          pcodes={pcodes}
+          selectionInitiale={catalogueOuvert.sel}
           cleesSurCarte={couches.map(cleCatalogue)}
           prevision={prevision}
           onAjouter={ajouterCouche}

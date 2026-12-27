@@ -1,5 +1,8 @@
-import { useMemo, useState } from 'react'
-import { ARBRE, CATALOGUE, NIVEAUX, PCODES, PREVISION, aUneCarte, info, normaliser } from './donneesDemo.js'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  NIVEAUX, aUneCarte, anneeHistorique, arbre, assurer, campagne, campagnePrevision, catalogue, historiqueCharge, info, normaliser,
+  predictionsChargees,
+} from './donnees.js'
 import { BadgeFiabilite, Icone } from './elements.jsx'
 
 // Contours simplifiés (SVG) pour l'aperçu de la couche.
@@ -20,16 +23,16 @@ function useMiniContours(geo) {
   }, [geo])
 }
 
-function Apercu({ cle, contours }) {
-  const d = CATALOGUE[cle]
+function Apercu({ cle, contours, pcodes }) {
+  const d = catalogue()[cle]
   const couche = { ...d.couche, opacity: 1 }
   return (
     <svg viewBox="-4 -4 140 280" aria-hidden="true">
-      {PCODES.map((p) => {
+      {pcodes.map((p) => {
         let fill = 'none'
         let stroke = 'rgba(236,239,230,.55)'
         if (couche.kind !== 'admin') {
-          const i = aUneCarte(couche) ? info(couche, p, 'pred') : { na: true }
+          const i = aUneCarte(couche) ? info(couche, p, 'pred', pcodes) : { na: true }
           fill = i.na ? 'url(#hachures)' : i.color
           stroke = 'rgba(8,14,10,.7)'
         }
@@ -39,33 +42,37 @@ function Apercu({ cle, contours }) {
   )
 }
 
-export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, prevision, onAjouter, onFermer, onVerrou }) {
+export default function Catalogue({ geo, pcodes, selectionInitiale, cleesSurCarte, prevision, onAjouter, onFermer, onVerrou }) {
   const contours = useMiniContours(geo)
-  const [sel, setSel] = useState(selectionInitiale ?? (prevision ? 'pred:ble' : 'hist:rendement'))
+  const [sel, setSel] = useState(selectionInitiale ?? (prevision ? Object.keys(catalogue()).find((k) => k.startsWith('pred:')) ?? 'hist:rendement' : 'hist:rendement'))
   const [ouverts, setOuverts] = useState(() => {
-    const exp = { pred: prevision, predc: prevision, hist: !prevision, clim: false, adm: false }
+    const exp = { pred: prevision, pred3: prevision, pred2: false, pred1: false, hist: !prevision, adm: false }
     if (selectionInitiale) {
-      const g = CATALOGUE[selectionInitiale].grp
+      const g = catalogue()[selectionInitiale].grp
       exp[g] = true
-      if (g === 'predc') exp.pred = true
+      if (g.startsWith('pred')) exp.pred = true
     }
     return exp
   })
   const [filtre, setFiltre] = useState('')
-  const d = CATALOGUE[sel]
+  const d = catalogue()[sel]
   const dejaSurCarte = cleesSurCarte.includes(sel)
   // Visiteur : les prédictions sont visibles dans le catalogue mais verrouillées (ni aperçu, ni ajout).
   const verrouille = !prevision && d.couche.kind === 'pred'
+  const crop = d.couche.crop
+  // Données de l'aperçu (historique ou prévisions de la culture), chargées à la sélection.
+  useEffect(() => { assurer([crop], prevision) }, [crop, prevision])
+  const apercuPret = !crop || (d.couche.kind === 'pred' ? predictionsChargees(crop) : historiqueCharge(crop))
 
   const feuille = (k) =>
-    normaliser(CATALOGUE[k].nom).includes(normaliser(filtre)) && (
+    normaliser(catalogue()[k].nom).includes(normaliser(filtre)) && (
       <button key={k} type="button" className={`tn ${sel === k ? 'sel' : ''}`} onClick={() => setSel(k)}>
         <Icone nom="jeu" taille={15} style={{ color: 'var(--dim)' }} />
-        <span>{CATALOGUE[k].nom}</span>
+        <span>{catalogue()[k].nom}</span>
         <span className="sp" />
-        {CATALOGUE[k].rel && !prevision && <Icone nom="cadenas" taille={14} style={{ color: 'var(--dim)' }} />}
-        {CATALOGUE[k].rel && prevision && (
-          <span className={`barres l${CATALOGUE[k].rel}`} title={NIVEAUX[CATALOGUE[k].rel]}><i /><i /><i /></span>
+        {catalogue()[k].rel != null && !prevision && <Icone nom="cadenas" taille={14} style={{ color: 'var(--dim)' }} />}
+        {catalogue()[k].rel != null && prevision && (
+          <span className={`barres l${catalogue()[k].rel}`} title={NIVEAUX[catalogue()[k].rel]}><i /><i /><i /></span>
         )}
       </button>
     )
@@ -92,7 +99,7 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, previ
           <button type="button" className="ibtn" title="Fermer" onClick={onFermer}><Icone nom="croix" /></button>
         </div>
         <div className="mo-b">
-          <div className="tree">{ARBRE.map(noeud)}</div>
+          <div className="tree">{arbre().map(noeud)}</div>
           <div className="prev">
             <h3>{d.titre}</h3>
             <div>
@@ -114,11 +121,13 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, previ
                 </div>
               ) : d.rel === 1 ? (
                 <div className="notice" style={{ fontSize: 12 }}>Pas de carte régionale</div>
+              ) : apercuPret ? (
+                <Apercu cle={sel} contours={contours} pcodes={pcodes} />
               ) : (
-                <Apercu cle={sel} contours={contours} />
+                <div className="notice" style={{ fontSize: 12 }}>Chargement…</div>
               )}
               <div className="lbl" style={{ marginTop: 8, fontSize: 10, textAlign: 'center' }}>
-                Aperçu · {d.grp === 'hist' ? '2019-2020' : PREVISION.libelle}
+                Aperçu · {d.grp === 'hist' ? campagne(anneeHistorique(d.couche.crop, 'pred')) : campagnePrevision()}
               </div>
             </div>
             <div className="act">
@@ -130,7 +139,7 @@ export default function Catalogue({ geo, selectionInitiale, cleesSurCarte, previ
                 <button type="button" className="btn-gold" onClick={() => onAjouter(sel)}><Icone nom="plus" />Ajouter à la carte</button>
               )}
               <span style={{ fontSize: 12, color: 'var(--dim)' }}>
-                {verrouille ? `Les prévisions ${PREVISION.libelle} sont réservées aux comptes (gratuits).` : "La couche s'ajoute en haut de l'espace de travail."}
+                {verrouille ? `Les prévisions ${campagnePrevision()} sont réservées aux comptes (gratuits).` : "La couche s'ajoute en haut de l'espace de travail."}
               </span>
             </div>
           </div>

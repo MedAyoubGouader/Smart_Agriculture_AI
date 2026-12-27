@@ -25,6 +25,7 @@ export function useReferentiels() {
 function useLecture(url, version) {
   const [etat, setEtat] = useState({ donnees: null, erreur: false })
   useEffect(() => {
+    if (!url) return undefined
     let actif = true
     api
       .get(url)
@@ -54,6 +55,19 @@ export function useUtilisateurs(filtres, version) {
   return useLecture('/comptes/utilisateurs/' + (params ? '?' + params : ''), version)
 }
 export const modifierUtilisateur = (id, changements) => api.patch(`/comptes/utilisateurs/${id}/`, changements)
+// Scores des modèles importés (MAE, RMSE, R², sigma) et journal du dernier import.
+export const useMetriques = () => useLecture('/prediction/metriques/', 0)
+
+// --- Prédiction à la demande (formulaire agriculteur : le serveur interroge le modèle) -------------
+// Cultures et gouvernorats où un modèle peut être lancé.
+export const useEstimationsPossibles = () => useLecture('/prediction/estimation/', 0)
+export const chargerFormulaire = (culture, gouvernorat) =>
+  api.get('/prediction/estimation/formulaire/', { params: { culture, gouvernorat } })
+// Le premier appel charge le modèle en mémoire côté serveur : délai plus long que le reste de l'API.
+export const lancerEstimation = (corps) => api.post('/prediction/estimation/', corps, { timeout: 60000 })
+export const chargerHistorique = (pcode, culture) => api.get(`/donnees/historique/${pcode}/`, { params: { culture } })
+// Toutes les prévisions de la campagne à venir pour un gouvernorat (fiche région, page Comparer).
+export const usePrevisionsGouvernorat = (pcode) => useLecture(pcode ? `/prediction/gouvernorats/${pcode}/` : null, 0)
 
 // Contours des gouvernorats projetés en SVG (même projection que la maquette : viewBox 0 0 106 226).
 export function useContours() {

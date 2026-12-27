@@ -18,7 +18,7 @@ class ChargementTests(APITestCase):
     def test_chargement_complet(self):
         charger()
         self.assertEqual(Gouvernorat.objects.count(), 24)
-        self.assertEqual(Categorie.objects.count(), 9)
+        self.assertEqual(Categorie.objects.count(), 10)
         self.assertTrue(Culture.objects.filter(code="ble_dur", niveau=Culture.Niveau.REGIONAL).exists())
         self.assertEqual(SaisonAgricole.objects.first().libelle, "2025-2026")
         beja = Gouvernorat.objects.get(pcode="TN21")
@@ -59,7 +59,7 @@ class RoutesPubliquesTests(APITestCase):
         self.assertEqual(ble["niveau_libelle"], "Prévision régionale")
 
     def test_categories_et_campagnes(self):
-        self.assertEqual(len(self.client.get(reverse("referentiels:categories")).data), 9)
+        self.assertEqual(len(self.client.get(reverse("referentiels:categories")).data), 10)
         campagnes = self.client.get(reverse("referentiels:campagnes")).data
         self.assertEqual(campagnes[0]["libelle"], "2025-2026")
         self.assertEqual(campagnes[0]["date_debut"], "2025-09-01")

@@ -3,7 +3,8 @@ Seeder des tables de référence : python manage.py charger_referentiels
 
 Sources (dans le dépôt, aucune donnée brute) :
 - data/geo/gouvernorats_reference.csv : les 24 gouvernorats (pcode, noms FR/AR, région, alias) ;
-- data/referentiels/categories.csv et cultures.csv : catégories et cultures avec leur niveau de prédiction ;
+- data/referentiels/categories.csv et cultures.csv : catégories, noms des cultures et niveau de départ
+  (les codes de culture sont ceux des fichiers de data/modelling/) ;
 - campagnes agricoles générées de 1980-1981 à la campagne en prévision (septembre → août).
 
 La commande peut être relancée sans risque : chaque ligne est créée ou mise à jour (pas de doublon).
@@ -61,13 +62,20 @@ class Command(BaseCommand):
                 raise CommandError(f"Culture {ligne['code']} : catégorie inconnue « {code_categorie} ».")
             if niveau not in niveaux:
                 raise CommandError(f"Culture {ligne['code']} : niveau inconnu « {niveau} ».")
+            # Le niveau du CSV n'est qu'une valeur de départ : le vrai niveau vient des fichiers du modèle
+            # (commande importer_predictions), il n'est donc pas écrasé si la culture existe déjà.
             Culture.objects.update_or_create(
                 code=ligne["code"].strip(),
                 defaults={
                     "nom": ligne["nom"].strip(),
                     "categorie": categories[code_categorie],
-                    "niveau": niveau,
                     "ordre": int(ligne["ordre"] or 0),
+                },
+                create_defaults={
+                    "nom": ligne["nom"].strip(),
+                    "categorie": categories[code_categorie],
+                    "ordre": int(ligne["ordre"] or 0),
+                    "niveau": niveau,
                 },
             )
 

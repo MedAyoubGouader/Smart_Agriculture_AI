@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
-import { useTableauDeBordAdmin } from './donnees.js'
+import { useMetriques, useTableauDeBordAdmin } from './donnees.js'
 import { depuis, fmt, fmtHa, pluriel } from './format.js'
 import { Icone } from './icones.jsx'
 import MiniCarte from './MiniCarte.jsx'
-import { CAMPAGNE } from './predictions.js'
 import { Indicateur } from './TableauDeBord.jsx'
 import { traceCulture } from './traces.js'
 
@@ -179,15 +178,26 @@ export default function TableauDeBordAdmin() {
         </section>
       </div>
 
-      <section className="carte-ap sec-vide avec-icone grand modeles">
-        <span className="vignette ambre"><Icone nom="courbe" taille={22} epaisseur={1.4} /></span>
-        <p className="flex">
-          <b>Modèles et prédictions · aucun modèle importé</b>
-          La carte et les espaces agriculteurs affichent des <strong>prédictions de démonstration</strong> pour la campagne {CAMPAGNE}.
-          L'import de <code>predictions.csv</code> et de <code>metriques.csv</code> (MAE, RMSE, R²) sera ajouté quand le modèle sera prêt.
-        </p>
-        <Link to="/espace/modeles" className="btn-sec">Voir la rubrique</Link>
-      </section>
+      <EncartModeles />
     </div>
+  )
+}
+
+// Encart « Modèles et prédictions » : état réel des prévisions importées.
+function EncartModeles() {
+  const { donnees: m } = useMetriques()
+  const imp = m?.dernier_import
+  const battent = m?.metriques.filter((x) => x.bat_reference).length ?? 0
+  return (
+    <section className="carte-ap sec-vide avec-icone grand modeles">
+      <span className="vignette"><Icone nom="courbe" taille={22} epaisseur={1.4} /></span>
+      <p className="flex">
+        <b>Modèles et prédictions · campagne {m?.campagne ?? '…'}</b>
+        {imp
+          ? `${pluriel(m.metriques.length, 'culture')} prévue${m.metriques.length > 1 ? 's' : ''} · ${imp.nombre_predictions} prévisions importées le ${new Date(imp.date).toLocaleDateString('fr-FR')} · ${battent} modèle${battent > 1 ? 's' : ''} sur ${m.metriques.length} font mieux que la moyenne historique.`
+          : 'Aucune prévision importée : lancez la commande importer_predictions.'}
+      </p>
+      <Link to="/espace/modeles" className="btn-sec">Voir les scores</Link>
+    </section>
   )
 }

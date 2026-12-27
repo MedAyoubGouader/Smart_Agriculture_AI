@@ -29,7 +29,9 @@ ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS")
 
 # Données
 RAW_DATA_DIR = Path(env("RAW_DATA_DIR", default=str(PROJECT_DIR / "raw")))  # lecture seule
-DATA_DIR = PROJECT_DIR / "data"  # data/geo, data/processed
+DATA_DIR = PROJECT_DIR / "data"  # data/geo, data/referentiels, data/modelling
+# Sorties de Colab (prévisions, scores, historique, modèles) : lues seulement, jamais modifiées.
+MODELLING_DIR = Path(env("MODELLING_DIR", default=str(DATA_DIR / "modelling")))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -46,7 +48,9 @@ INSTALLED_APPS = [
     "core.apps.CoreConfig",
     "comptes.apps.ComptesConfig",  # C1
     "referentiels.apps.ReferentielsConfig",  # C2 (gouvernorats, cultures, campagnes)
+    "donnees.apps.DonneesConfig",  # C2 (rendements officiels passés)
     "exploitations.apps.ExploitationsConfig",  # C4 (mes exploitations, tableau de bord)
+    "prediction.apps.PredictionConfig",  # C5 (prévisions importées, calculs, service de prédiction)
     "administration.apps.AdministrationConfig",  # C10 (tableau de bord administrateur)
 ]
 

@@ -1,7 +1,7 @@
 import {
-  ANNEES, CLASSES, COULEURS, CULTURES, NIVEAUX, PCODES, SEQUENTIELLES,
-  classe, fmt, infoPrediction, previsionNationale, rampe, serieNationale, valeursSequentielles,
-} from './donneesDemo.js'
+  CLASSES, NIVEAUX, SEQUENTIELLES, anneesCulture, aPrevisionRegionale, fmt, info, previsionNationale, rampe,
+  seuils, serieNationale, valeursSequentielles,
+} from './donnees.js'
 
 const TRACES = {
   oeil: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /></>,
@@ -49,40 +49,50 @@ export function BadgeFiabilite({ rel }) {
   )
 }
 
+// Message affiché quand les valeurs d'une culture sont encore en cours de chargement.
+export function Chargement({ texte = 'Chargement…' }) {
+  return <div className="notice" role="status">{texte}</div>
+}
+
 export function Pastille({ cls, taille = 9, couleur }) {
   return <span className={`dot ${cls ? (cls === 'na' ? 'na' : 'c-' + cls) : ''}`} style={{ width: taille, height: taille, background: couleur }} />
 }
 
-// Petite courbe nationale 2001-2020 + point de prévision.
+// Petite courbe nationale observée (production / superficie de tous les gouvernorats) + point de prévision.
 export function MiniCourbe({ culture, w = 120, h = 30 }) {
   const s = serieNationale(culture)
+  const annees = anneesCulture(culture)
   const p = previsionNationale(culture)
-  const vals = ANNEES.map((y) => s[y]).concat(p)
+  const vals = annees.map((y) => s[y]).concat(p ?? [])
+  if (vals.length < 2) return <svg width={w} height={h} aria-hidden="true" />
   const mn = Math.min(...vals) * 0.9
   const mx = Math.max(...vals) * 1.05
-  const X = (i) => 2 + (i * (w - 10)) / ANNEES.length
-  const Y = (v) => h - 2 - ((v - mn) / (mx - mn)) * (h - 4)
-  const pts = ANNEES.map((y, i) => `${X(i).toFixed(1)},${Y(s[y]).toFixed(1)}`).join(' ')
-  const cl = CULTURES[culture].rel === 1 ? '#ECEFE6' : COULEURS[classe(p, CULTURES[culture].th)]
-  const n = ANNEES.length
+  const n = annees.length
+  const X = (i) => 2 + (i * (w - 10)) / n
+  const Y = (v) => h - 2 - ((v - mn) / (mx - mn || 1)) * (h - 4)
+  const pts = annees.map((y, i) => `${X(i).toFixed(1)},${Y(s[y]).toFixed(1)}`).join(' ')
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       <polyline points={pts} fill="none" stroke="rgba(236,239,230,.6)" strokeWidth="1.3" />
-      <line x1={X(n - 1)} y1={Y(s[2020])} x2={X(n)} y2={Y(p)} stroke={cl} strokeWidth="1.3" strokeDasharray="2 2" />
-      <circle cx={X(n)} cy={Y(p)} r="3" fill={cl} stroke="#0E1611" strokeWidth="1.5" />
+      {p != null && (
+        <>
+          <line x1={X(n - 1)} y1={Y(s[annees[n - 1]])} x2={X(n)} y2={Y(p)} stroke="#ECEFE6" strokeWidth="1.3" strokeDasharray="2 2" />
+          <circle cx={X(n)} cy={Y(p)} r="3" fill="#ECEFE6" stroke="#0E1611" strokeWidth="1.5" />
+        </>
+      )}
     </svg>
   )
 }
 
-export function LegendePrediction({ couche, annee }) {
-  const th = CULTURES[couche.crop].th
-  let lignes
-  if (couche.ind === 'risk') lignes = [['good', '< 25 %'], ['mid', '25 – 50 %'], ['low', '> 50 %']]
-  else if (couche.ind === 'anom') lignes = [['good', '≥ +5 %'], ['mid', '−10 à +5 %'], ['low', '< −10 %']]
-  else lignes = [['good', '≥ ' + fmt(th[1]) + ' t/ha'], ['mid', fmt(th[0]) + ' – ' + fmt(th[1]) + ' t/ha'], ['low', '< ' + fmt(th[0]) + ' t/ha']]
+// Légende des couleurs de prévision : classes calculées par rapport à la moyenne du MÊME gouvernorat.
+export function LegendePrediction({ couche, annee, pcodes }) {
+  const pct = fmt(seuils(couche.crop).classe_pct, 0)
+  const lignes = couche.ind === 'risk'
+    ? [['good', '< 25 %'], ['mid', '25 – 50 %'], ['low', '> 50 %']]
+    : [['good', `> +${pct} %`], ['mid', `± ${pct} %`], ['low', `< −${pct} %`]]
   const compte = { good: 0, mid: 0, low: 0, na: 0 }
-  PCODES.forEach((p) => {
-    const i = infoPrediction(couche.crop, p, couche.ind, annee)
+  pcodes.forEach((p) => {
+    const i = aPrevisionRegionale(couche.crop) ? info(couche, p, annee, pcodes) : { na: true }
     compte[i.na ? 'na' : i.cls]++
   })
   const noms = couche.ind === 'risk' ? { good: 'Risque faible', mid: 'Risque modéré', low: 'Risque élevé' } : CLASSES
@@ -105,10 +115,10 @@ export function LegendePrediction({ couche, annee }) {
   )
 }
 
-export function LegendeSequentielle({ couche, annee }) {
-  const q = valeursSequentielles(couche, annee)
-  const m = SEQUENTIELLES[couche.metric]
-  const d = m[1] === '°C' || q.max < 10 ? 1 : 0
+export function LegendeSequentielle({ couche, annee, pcodes }) {
+  const q = valeursSequentielles(couche, annee, pcodes)
+  const m = SEQUENTIELLES[q.metric]
+  const d = q.max < 10 ? 1 : 0
   return (
     <div className="legende">
       <div className="degrade" style={{ background: `linear-gradient(90deg,${rampe(m[2], 0)},${rampe(m[2], 1)})` }} />

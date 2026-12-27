@@ -1,6 +1,6 @@
 import L from 'leaflet'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { CULTURES, INDICATEURS, aUneCarte, campagne, info } from './donneesDemo.js'
+import { INDICATEURS, aUneCarte, campagne, culture, estIndicative, info } from './donnees.js'
 import { Icone } from './elements.jsx'
 
 const TUNISIE = [[30.2, 7.5], [37.55, 11.6]]
@@ -11,7 +11,7 @@ const echapper = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
  * et écran partagé pour la comparaison de deux cultures.
  */
 export default function CarteLeaflet({
-  ref, geo, regions, couches, annee, selection, comparaison, couchePrincipale, cultureB, optionsB,
+  ref, geo, regions, pcodes, couches, annee, version, selection, comparaison, couchePrincipale, cultureB, optionsB,
   onCultureB, panneauOuvert, ficheOuverte, onSelection,
 }) {
   const conteneur = useRef(null)
@@ -107,12 +107,14 @@ export default function CarteLeaflet({
       tip.style.transform = `translate(${x}px,${y}px)`
     }
     const afficher = (l, p, ev) => {
-      const i = info(l, p, annee)
-      const culture = l.kind === 'pred' || l.kind === 'hist' ? CULTURES[l.crop].nom : ''
+      const i = info(l, p, annee, pcodes)
+      const nomCulture = l.kind === 'pred' || l.kind === 'hist' ? culture(l.crop).nom : ''
+      const manque = i.neutre ? 'Pas de donnée observée' : 'Pas de prédiction fiable'
       const valeur = i.na
-        ? '<span class="dot na" style="width:12px;height:12px"></span><span style="font-size:14px;font-weight:500">Pas de prédiction fiable</span>'
+        ? `<span class="dot na" style="width:12px;height:12px"></span><span style="font-size:14px;font-weight:500">${manque}</span>`
         : `<span class="dot" style="background:${i.color};width:11px;height:11px"></span>${echapper(i.txt)}`
-      const sousTitre = [i.lab || INDICATEURS[l.ind] || '', culture, l.kind === 'pred' && l.ind !== 'hist' ? campagne(annee) : '']
+      const indicative = l.kind === 'pred' && annee === 'pred' && !i.neutre && estIndicative(l.crop) ? 'estimation indicative' : ''
+      const sousTitre = [i.lab || INDICATEURS[l.ind] || '', nomCulture, l.kind === 'pred' && l.ind !== 'hist' ? campagne(annee) : '', indicative]
         .filter(Boolean).join(' · ')
       tip.innerHTML = `<div class="h"><span class="n">${echapper(regions[p]?.nom)}</span><span class="ar">${echapper(regions[p]?.nom_ar)}</span></div>
         <div class="v num">${valeur}</div><div class="s">${echapper(sousTitre)}</div>`
@@ -126,7 +128,7 @@ export default function CarteLeaflet({
         interactive: interactif,
         style: (f) => {
           const p = f.properties.pcode
-          const i = info(l, p, annee)
+          const i = info(l, p, annee, pcodes)
           const sel = selection === p
           return {
             fillColor: i.na ? 'url(#hachures)' : i.color,
@@ -177,7 +179,7 @@ export default function CarteLeaflet({
     })
     if (comparaison && couchePrincipale) remplissage({ ...couchePrincipale, crop: cultureB }, 'paneB', true).addTo(b)
     majDecoupe()
-  }, [prete, geo, regions, couches, annee, selection, comparaison, couchePrincipale, cultureB, majDecoupe])
+  }, [prete, geo, regions, pcodes, couches, annee, version, selection, comparaison, couchePrincipale, cultureB, majDecoupe])
 
   // Poignée de l'écran partagé.
   const glisser = useRef(false)
@@ -196,11 +198,11 @@ export default function CarteLeaflet({
         <div className="divider" ref={separateur} style={{ left: `${positionDiv * window.innerWidth}px` }}>
           <div className="cmpl l glass">
             <span className="dot" style={{ background: '#F4EBD6' }} />
-            {CULTURES[couchePrincipale.crop].nom}
+            {culture(couchePrincipale.crop).nom}
           </div>
           <div className="cmpl r glass">
             <select value={cultureB} onChange={(e) => onCultureB(e.target.value)} aria-label="Culture comparée">
-              {optionsB.map(([k, c]) => <option key={k} value={k}>{c.nom}</option>)}
+              {[cultureB, ...optionsB.filter((k) => k !== cultureB)].map((k) => <option key={k} value={k}>{culture(k).nom}</option>)}
             </select>
             <Icone nom="chevron" taille={14} style={{ marginLeft: -4, pointerEvents: 'none' }} />
           </div>

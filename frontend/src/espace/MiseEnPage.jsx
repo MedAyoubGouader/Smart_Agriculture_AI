@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import { Icone } from './icones.jsx'
 import PanneauExploitation from './PanneauExploitation.jsx'
-import { CAMPAGNE, DEMONSTRATION } from './predictions.js'
+import { useCampagne } from './predictions.js'
 import './espace.css'
 
 // Navigation selon le rôle. La carte reste la page d'accueil (mode prévision une fois connecté).
@@ -39,6 +39,7 @@ function Logo() {
 export default function MiseEnPage() {
   const { utilisateur, deconnexion } = useAuth()
   const navigate = useNavigate()
+  const campagne = useCampagne()
   // Panneau « Nouvelle exploitation » / « Modifier » : partagé par le tableau de bord et la liste.
   const [panneau, setPanneau] = useState(null) // null | { exploitation?: {...} }
   // Incrémenté après chaque enregistrement : les pages rechargent leurs données.
@@ -91,12 +92,10 @@ export default function MiseEnPage() {
         <div className="lat-liens">{liens('lat-lien')}</div>
         <div className="lat-espace" />
         <div className="lat-note lat-texte">
-          <b>{estAdmin ? 'Administration' : `Campagne ${CAMPAGNE}`}</b>
-          {DEMONSTRATION
-            ? estAdmin
-              ? `Aucun modèle importé : la plateforme affiche des prédictions de démonstration (campagne ${CAMPAGNE}).`
-              : 'Prédictions de démonstration : elles seront remplacées par celles du modèle.'
-            : 'Prédictions issues du modèle statistique.'}
+          <b>{estAdmin ? 'Administration' : `Campagne ${campagne}`}</b>
+          {estAdmin
+            ? 'Prévisions et scores importés depuis les fichiers des modèles (data/modelling).'
+            : 'Estimations de modèles statistiques, non des garanties.'}
         </div>
         <button type="button" className="lat-compte" onClick={seDeconnecter} title="Se déconnecter">
           <span className="avatar">{initiales}</span>

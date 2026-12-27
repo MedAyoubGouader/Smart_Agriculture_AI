@@ -1,10 +1,13 @@
 import { Link, useOutletContext } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth.js'
 import { useExploitations, useTableauDeBord } from './donnees.js'
-import { depuis, fmt, fmtHa, fmtT, pluriel, semaineEnCours } from './format.js'
+import { LigneTache } from './Planning.jsx'
+import { periode, usePlanning } from './planning.js'
+import { depuis, fmt, fmtHa, pluriel, semaineEnCours } from './format.js'
 import { Icone } from './icones.jsx'
 import { traceCulture } from './traces.js'
 import MiniCarte from './MiniCarte.jsx'
-import { CAMPAGNE, DEMONSTRATION, SEUIL_RISQUE, predictionExploitation } from './predictions.js'
+import { SEUIL_RISQUE, predictionExploitation, useCampagne } from './predictions.js'
 
 export function Indicateur({ icone, titre, valeur, unite, sous }) {
   return (
@@ -27,20 +30,17 @@ export function Pastille({ classe }) {
 
 export default function TableauDeBord() {
   const { ouvrirPanneau, version, prenom } = useOutletContext()
+  const { utilisateur } = useAuth()
   const resume = useTableauDeBord(version)
   const liste = useExploitations(version)
+  const CAMPAGNE = useCampagne()
 
   const exploitations = (liste.donnees ?? []).map((e) => {
     const prediction = predictionExploitation(e)
-    return { ...e, prediction, production: prediction.production }
+    return { ...e, prediction }
   })
-  const avecPrediction = exploitations.filter((e) => e.production)
-  const production = avecPrediction.reduce(
-    (t, e) => ({ v: t.v + e.production.v, lo: t.lo + e.production.lo, hi: t.hi + e.production.hi }),
-    { v: 0, lo: 0, hi: 0 },
-  )
   const alertes = exploitations
-    .filter((e) => !e.prediction.na && e.prediction.risque > SEUIL_RISQUE)
+    .filter((e) => !e.prediction.na && e.prediction.risque != null && e.prediction.risque > SEUIL_RISQUE)
     .sort((a, b) => b.prediction.risque - a.prediction.risque)
   const r = resume.donnees
   const couleurs = {}
@@ -49,6 +49,16 @@ export default function TableauDeBord() {
     couleurs[e.gouvernorat] ??= e.prediction.classe.point
   })
   const chargement = !r || !liste.donnees
+
+  // Planning : tâches non faites des 7 prochains jours (et en retard), pour les exploitations existantes.
+  const planning = usePlanning(utilisateur.id)
+  const parId = new Map(exploitations.map((e) => [e.id, e]))
+  const ouvertes = liste.donnees && planning.taches
+    ? planning.taches.filter((t) => parId.has(t.exploitation) && ['retard', 'semaine'].includes(periode(t))).sort((a, b) => a.date.localeCompare(b.date))
+    : null
+  const semaine = ouvertes ?? []
+  const enRetard = semaine.filter((t) => periode(t) === 'retard').length
+  const aVenir = ouvertes && ouvertes.filter((t) => periode(t) === 'semaine')
 
   return (
     <div className="page">
@@ -63,7 +73,7 @@ export default function TableauDeBord() {
 
       {(resume.erreur || liste.erreur) && <p className="bandeau-err">Serveur injoignable : les données n'ont pas pu être chargées.</p>}
 
-      <div className="kpis">
+      <div className="kpis trois">
         <Indicateur
           icone="ferme" titre="Exploitations" valeur={r ? r.nombre_exploitations : '—'}
           sous={r ? (r.gouvernorats.length ? `dans ${pluriel(r.gouvernorats.length, 'gouvernorat')}` : 'aucune pour le moment') : ' '}
@@ -73,10 +83,9 @@ export default function TableauDeBord() {
           sous={r ? `dont ${fmtHa(r.surface_cereales_ha)} ha en céréales` : ' '}
         />
         <Indicateur
-          icone="courbe" titre="Production estimée" valeur={avecPrediction.length ? fmtT(production.v) : '—'} unite={avecPrediction.length ? 't' : ''}
-          sous={avecPrediction.length ? `[${fmtT(production.lo)} – ${fmtT(production.hi)}] t · campagne ${CAMPAGNE}` : 'aucune prédiction disponible'}
+          icone="calendrier" titre="Tâches à venir" valeur={aVenir ? aVenir.length : '—'}
+          sous={aVenir ? (enRetard ? `dans les 7 jours · ${enRetard} en retard` : 'dans les 7 prochains jours') : ' '}
         />
-        <Indicateur icone="calendrier" titre="Tâches à venir" valeur="—" sous="planning bientôt disponible" />
       </div>
 
       <div className="grille-2">
@@ -102,15 +111,14 @@ export default function TableauDeBord() {
               </span>
               <span className="val-pred">
                 <b>{e.prediction.na ? '—' : `${fmt(e.prediction.v)} t/ha`}</b>
-                <small>{e.prediction.na ? 'Pas de prédiction fiable' : `[${fmt(e.prediction.lo)} – ${fmt(e.prediction.hi)}]`}</small>
+                <small>{e.prediction.na ? e.prediction.motif ?? 'Pas de prédiction fiable' : `[${fmt(e.prediction.lo)} – ${fmt(e.prediction.hi)}]`}</small>
               </span>
               <span className="col-pastille"><Pastille classe={e.prediction.classe} /></span>
             </div>
           ))}
           {exploitations.length > 0 && (
             <p className="sec-note">
-              {DEMONSTRATION && <b>Valeurs de démonstration. </b>}
-              Estimation issue d'un modèle statistique, non une garantie.
+                Estimation issue d'un modèle statistique, non une garantie.
             </p>
           )}
         </section>
@@ -135,15 +143,26 @@ export default function TableauDeBord() {
 
       <div className="grille-2">
         <section className="carte-ap">
-          <div className="sec-tete"><h2>Tâches de la semaine</h2></div>
-          <div className="sec-vide avec-icone">
-            <span className="vignette"><Icone nom="calendrier" taille={22} epaisseur={1.4} /></span>
-            <p>
-              <b>Planning bientôt disponible</b>
-              Un calendrier cultural sera proposé pour chaque exploitation (semis, fertilisation, irrigation, traitement,
-              récolte), modifiable et à cocher.
-            </p>
+          <div className="sec-tete">
+            <h2>Tâches de la semaine</h2>
+            {semaine.length > 0 && <span className="compteur">{semaine.length}</span>}
+            <span className="flex" />
+            <Link to="/espace/planning" className="lien-ap">Planning complet</Link>
           </div>
+          {planning.taches && !semaine.length && (
+            <div className="sec-vide avec-icone">
+              <span className="vignette"><Icone nom="calendrier" taille={22} epaisseur={1.4} /></span>
+              <p>
+                <b>{planning.taches.length ? 'Rien à faire cette semaine' : 'Pas encore de planning'}</b>
+                {planning.taches.length
+                  ? 'Les prochaines tâches sont dans le planning.'
+                  : "L'assistant propose un calendrier pour chaque exploitation (semis, fertilisation, irrigation, traitement, récolte), modifiable et à cocher."}
+              </p>
+            </div>
+          )}
+          {semaine.slice(0, 5).map((t) => (
+            <LigneTache key={t.id} t={t} ferme={parId.get(t.exploitation)} afficherFerme compacte onBasculer={() => planning.basculer(t)} />
+          ))}
         </section>
 
         <section className="carte-ap pad">
