@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import Assistant from './espace/Assistant.jsx'
 import RouteProtegee from './auth/RouteProtegee.jsx'
 import { useAuth } from './auth/useAuth.js'
 import CartePublique from './carte/CartePublique.jsx'
@@ -46,6 +47,8 @@ export default function App() {
         <Route path="predictions" element={<RoleRequis role="agriculteur"><Predictions /></RoleRequis>} />
         <Route path="comparer" element={<RoleRequis role="agriculteur"><Comparer /></RoleRequis>} />
         <Route path="planning" element={<RoleRequis role="agriculteur"><Planning /></RoleRequis>} />
+        <Route path="assistant" element={<RoleRequis role="agriculteur"><Assistant /></RoleRequis>} />
+        <Route path="assistant/:id" element={<RoleRequis role="agriculteur"><Assistant /></RoleRequis>} />
         {/* Administrateur : gestion de la plateforme */}
         <Route path="utilisateurs" element={<RoleRequis role="admin"><Utilisateurs /></RoleRequis>} />
         <Route path="modeles" element={<RoleRequis role="admin"><Modeles /></RoleRequis>} />

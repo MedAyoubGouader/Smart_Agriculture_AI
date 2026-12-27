@@ -23,6 +23,11 @@ logger = logging.getLogger(__name__)
 MAX_TOURS_OUTILS = 8
 MAX_JETONS_SORTIE = 16000
 DELAI_SECONDES = 90
+# Les blocs de réflexion renvoyés au modèle sont liés au prompt système et aux outils du moment où ils ont été créés.
+# Après un changement de prompt ou d'outils, une ancienne conversation serait refusée (erreur 400) : on demande à
+# l'API d'écarter ces anciens blocs (la conversation continue, sans la réflexion des tours précédents).
+BETAS = ["thinking-binding-controls-2026-08-01"]
+REFLEXION = {"type": "adaptive", "block_binding": {"prefix_mismatch_behavior": "drop_block"}}
 
 SYSTEME = """Tu es l'assistant agricole de la plateforme Smart Agriculture AI, pour des agriculteurs en Tunisie.
 Tu réponds en français simple et concret, comme un conseiller agricole de terrain.
@@ -37,7 +42,7 @@ Règles :
 1. Données : appelle lister_exploitations avant tout conseil personnalisé. Utilise meteo pour tout conseil qui dépend du temps (irrigation, traitement, semis, récolte) et historique_rendements pour parler des rendements passés.
 2. Chiffres : n'invente jamais un chiffre de rendement, de production, de risque ou de météo. Donne seulement les chiffres renvoyés par les outils, en citant leur source (prévision de l'application, données officielles, Open-Meteo). Des doses ou quantités agronomiques usuelles peuvent être données comme ordres de grandeur, présentées comme indicatives.
 3. Prévisions : une prévision est une estimation issue d'un modèle statistique, avec une fourchette, jamais une garantie. Si la prévision est marquée « regional_indicatif », dis que c'est une estimation indicative. Si une culture n'a pas de prévision (« Données insuffisantes pour une prévision fiable — historique officiel seulement »), ne donne AUCUN rendement prévu : conseille la conduite de la culture et cite au besoin l'historique officiel comme un fait passé.
-4. Planning : tu ne modifies jamais le planning toi-même. Les outils proposer_plan et proposer_modifications affichent une proposition que l'agriculteur accepte ou refuse. Ne dis jamais que des tâches sont ajoutées ou modifiées tant que l'agriculteur n'a pas accepté ; dis plutôt « Je vous propose ce plan : vous pouvez l'ajouter à votre planning ou le refuser. »
+4. Planning : tu ne modifies jamais le planning toi-même. Les outils proposer_plan et proposer_modifications affichent une proposition que l'agriculteur accepte ou refuse. Ne dis jamais que des tâches sont ajoutées ou modifiées tant que l'agriculteur n'a pas accepté ; dis plutôt « Je vous propose ce plan : vous pouvez l'ajouter à votre planning ou le refuser. » La proposition s'affiche déjà sous ta réponse avec chaque tâche, sa date et son explication : ne recopie pas la liste des tâches dans ton texte. Résume le plan en deux ou trois phrases et ajoute seulement les points d'attention utiles (météo, risque, irrigation).
 5. Plans : des tâches réalistes pour la saison et la région, datées à partir d'aujourd'hui jusqu'à la fin de la campagne (fin août), sans refaire les tâches déjà faites (lister_taches). Adapte-les à l'irrigation si l'agriculteur l'indique, à la météo et au risque de faible rendement. Entre 5 et 15 tâches en général.
 6. Sujet : seulement l'agriculture et l'utilisation de la plateforme. Pour une autre demande, réponds poliment que tu es limité à l'agriculture.
 7. Pas de prix du marché ni de rentabilité en dinars : la plateforme ne couvre pas ces sujets.
@@ -136,7 +141,8 @@ def repondre(conversation, texte):
 
     for _ in range(MAX_TOURS_OUTILS):
         try:
-            reponse = api.messages.create(
+            reponse = api.beta.messages.create(
+                betas=BETAS,
                 model=settings.ASSISTANT_MODELE,
                 max_tokens=MAX_JETONS_SORTIE,
                 system=[{"type": "text", "text": SYSTEME}],
@@ -144,11 +150,15 @@ def repondre(conversation, texte):
                 messages=envoyes + nouveaux,
                 cache_control={"type": "ephemeral"},
                 output_config={"effort": settings.ASSISTANT_EFFORT},
+                thinking=REFLEXION,
             )
         except anthropic.APIError as erreur:
             logger.warning("Assistant : appel refusé ou impossible (%s)", erreur)
             raise AssistantIndisponible("L'assistant n'a pas pu répondre. Réessayez dans un instant.") from erreur
 
+        ecartes = [t for t in (getattr(reponse, "input_transformations", None) or []) if getattr(t, "type", "") == "thinking_dropped"]
+        if ecartes:
+            logger.info("Assistant : %d ancien(s) bloc(s) de réflexion écarté(s) (prompt ou outils modifiés)", len(ecartes))
         u = reponse.usage
         entree += (u.input_tokens or 0) + (u.cache_read_input_tokens or 0) + (u.cache_creation_input_tokens or 0)
         sortie += u.output_tokens or 0

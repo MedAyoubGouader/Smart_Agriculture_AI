@@ -47,7 +47,7 @@ class FauxClient:
     def __init__(self, *reponses):
         self.reponses = list(reponses)
         self.appels = []
-        self.messages = SimpleNamespace(create=self.create)
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self.create))
 
     def create(self, **requete):
         self.appels.append(copy.deepcopy(requete))
@@ -280,6 +280,9 @@ class AssistantTests(APITestCase):
         premier_tour = faux.appels[1]["messages"] + [{"role": "assistant", "content": [texte("Réponse 1")]}]
         self.assertEqual(faux.appels[2]["messages"][:len(premier_tour)], premier_tour)  # ajout seulement
         self.assertEqual(faux.appels[2]["messages"][1]["content"][0], {"type": "thinking", "thinking": "", "signature": "sig"})
+        # Après un changement de prompt, les anciens blocs de réflexion sont écartés par l'API au lieu d'une erreur 400.
+        self.assertEqual(faux.appels[2]["thinking"]["block_binding"], {"prefix_mismatch_behavior": "drop_block"})
+        self.assertIn("thinking-binding-controls-2026-08-01", faux.appels[2]["betas"])
         self.assertEqual(faux.appels[2]["system"], faux.appels[0]["system"])  # instruction système stable
 
     def test_refus_et_reponse_coupee(self):

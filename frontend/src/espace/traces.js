@@ -28,6 +28,10 @@ export const TRACES = {
   coche: 'M5 12.5l4.5 4.5L19 7',
   sortie: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  etincelle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  horloge: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  corbeille: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  envoyer: 'M4 12l16-8-6 16-3-7zM11 13l9-9',
 }
 
 // Icône d'une culture : propre à la culture si la maquette en a une, sinon celle de sa catégorie.

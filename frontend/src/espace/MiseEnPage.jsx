@@ -16,6 +16,7 @@ const NAVIGATION = {
     ['Prédictions', '/espace/predictions', 'courbe'],
     ['Comparer', '/espace/comparer', 'comparer'],
     ['Planning', '/espace/planning', 'calendrier'],
+    ['Assistant', '/espace/assistant', 'etincelle'],
     ['Profil', '/espace/profil', 'profil'],
   ],
   // L'administrateur gère la plateforme : il n'a pas d'exploitations.
@@ -76,7 +77,7 @@ export default function MiseEnPage() {
   const estAdmin = utilisateur.role === 'admin'
   const liens = (classe) =>
     NAVIGATION[estAdmin ? 'admin' : 'agriculteur'].map(([libelle, chemin, icone]) => (
-      <NavLink key={chemin} to={chemin} end title={libelle} className={({ isActive }) => `${classe}${isActive && chemin !== '/' ? ' actif' : ''}`}>
+      <NavLink key={chemin} to={chemin} end={chemin === '/espace'} title={libelle} className={({ isActive }) => `${classe}${isActive && chemin !== '/' ? ' actif' : ''}`}>
         <Icone nom={icone} />
         <span>{libelle}</span>
       </NavLink>
