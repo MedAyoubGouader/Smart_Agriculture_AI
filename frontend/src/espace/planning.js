@@ -1,17 +1,16 @@
 /*
  * Planning des tâches — couche de données.
  *
- * FRONTEND SEUL pour l'instant : les tâches sont gardées dans ce navigateur (localStorage, une clé par utilisateur)
- * et le plan est proposé par un calendrier type de démonstration (planDemo). Quand le backend existera
- * (app `planning` + appel à l'assistant IA côté serveur, clé API dans .env), seules les fonctions exportées
- * ici changeront :
+ * Les tâches sont enregistrées en base (app Django `planning`) :
  *   chargerTaches        → GET    /api/planning/taches/
  *   enregistrerTache     → POST   /api/planning/taches/          (PATCH /api/planning/taches/<id>/)
  *   supprimerTache       → DELETE /api/planning/taches/<id>/
- *   genererPlan          → POST   /api/planning/exploitations/<id>/generer/   (contexte → tâches proposées)
- * Les pages n'appellent rien d'autre.
+ *   ajouterPlan          → POST   /api/planning/plans/           (plusieurs tâches, remplacement facultatif)
+ * Le plan proposé vient encore d'un calendrier type de démonstration (planDemo) : il sera remplacé par
+ * l'assistant (chat avec un modèle de langage côté serveur). Les pages n'appellent rien d'autre que ce fichier.
  */
 import { useCallback, useEffect, useState } from 'react'
+import api from '../api/client.js'
 
 export const MODE_DEMO = true
 
@@ -30,43 +29,26 @@ export const TYPES = {
 }
 export const PRIORITES = { haute: 'Prioritaire', normale: 'Normale' }
 
-// ---- Stockage local (temporaire) ---------------------------------------------------------------
-const cle = (utilisateur) => `sa_planning_${utilisateur}`
-const lire = (utilisateur) => {
-  try {
-    return JSON.parse(localStorage.getItem(cle(utilisateur))) ?? []
-  } catch {
-    return []
-  }
-}
-const ecrire = (utilisateur, taches) => localStorage.setItem(cle(utilisateur), JSON.stringify(taches))
-const identifiant = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()))
+// ---- API ---------------------------------------------------------------------------------------
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms))
+const CHAMPS = ['exploitation', 'titre', 'type', 'date', 'explication', 'priorite', 'faite']
 
-export async function chargerTaches(utilisateur) {
-  return lire(utilisateur)
+export async function chargerTaches() {
+  return (await api.get('/planning/taches/')).data
 }
 
-export async function enregistrerTache(utilisateur, tache) {
-  const taches = lire(utilisateur)
-  const nouvelle = { faite: false, source: 'manuel', priorite: 'normale', explication: '', ...tache, id: tache.id ?? identifiant() }
-  const i = taches.findIndex((t) => t.id === nouvelle.id)
-  if (i >= 0) taches[i] = nouvelle
-  else taches.push(nouvelle)
-  ecrire(utilisateur, taches)
-  return nouvelle
+export async function enregistrerTache(tache) {
+  const corps = Object.fromEntries(CHAMPS.filter((c) => tache[c] !== undefined).map((c) => [c, tache[c]]))
+  const { data } = tache.id ? await api.patch(`/planning/taches/${tache.id}/`, corps) : await api.post('/planning/taches/', corps)
+  return data
 }
 
-export async function supprimerTache(utilisateur, id) {
-  ecrire(utilisateur, lire(utilisateur).filter((t) => t.id !== id))
-}
+export const supprimerTache = (id) => api.delete(`/planning/taches/${id}/`)
 
 /** Ajoute les tâches retenues ; `remplacer` retire d'abord les tâches de l'assistant non faites de l'exploitation. */
-export async function ajouterPlan(utilisateur, exploitation, taches, remplacer) {
-  const gardees = lire(utilisateur).filter((t) => !(remplacer && t.exploitation === exploitation && t.source === 'assistant' && !t.faite))
-  const ajout = taches.map((t) => ({ ...t, id: identifiant(), exploitation, faite: false, source: 'assistant' }))
-  ecrire(utilisateur, [...gardees, ...ajout])
-  return ajout
+export async function ajouterPlan(exploitation, taches, remplacer) {
+  const liste = taches.map(({ titre, type, date, explication, priorite }) => ({ titre, type, date, explication: explication ?? '', priorite }))
+  return (await api.post('/planning/plans/', { exploitation, taches: liste, remplacer: Boolean(remplacer) })).data
 }
 
 // ---- Contexte envoyé à l'assistant -------------------------------------------------------------
@@ -229,16 +211,29 @@ export function periode(tache, aujourdhui = aujourdhuiIso()) {
 export const PERIODES = { retard: 'En retard', semaine: 'Cette semaine', mois: 'Dans le mois', plus_tard: 'Plus tard', faite: 'Faites' }
 
 // ---- Hook partagé (page Planning, tableau de bord) ---------------------------------------------
+// `utilisateur` recharge les tâches quand on change de compte. Les actions renvoient une erreur à l'appelant.
 export function usePlanning(utilisateur) {
   const [taches, setTaches] = useState(null)
-  const recharger = useCallback(() => chargerTaches(utilisateur).then(setTaches), [utilisateur])
-  useEffect(() => { recharger() }, [recharger])
+  const [erreur, setErreur] = useState(false)
+  const recharger = useCallback(
+    () => chargerTaches().then((t) => { setTaches(t); setErreur(false) }, () => setErreur(true)),
+    [],
+  )
+  useEffect(() => { recharger() }, [recharger, utilisateur])
   return {
     taches,
+    erreur,
     recharger,
-    enregistrer: async (t) => { await enregistrerTache(utilisateur, t); await recharger() },
-    supprimer: async (id) => { await supprimerTache(utilisateur, id); await recharger() },
-    basculer: async (t) => { await enregistrerTache(utilisateur, { ...t, faite: !t.faite }); await recharger() },
-    ajouterPlan: async (exploitation, liste, remplacer) => { await ajouterPlan(utilisateur, exploitation, liste, remplacer); await recharger() },
+    enregistrer: async (t) => { await enregistrerTache(t); await recharger() },
+    supprimer: async (id) => { await supprimerTache(id); await recharger() },
+    basculer: async (t) => {
+      setTaches((liste) => liste?.map((x) => (x.id === t.id ? { ...x, faite: !t.faite } : x))) // retour immédiat
+      try {
+        await enregistrerTache({ id: t.id, faite: !t.faite })
+      } finally {
+        await recharger()
+      }
+    },
+    ajouterPlan: async (exploitation, liste, remplacer) => { await ajouterPlan(exploitation, liste, remplacer); await recharger() },
   }
 }

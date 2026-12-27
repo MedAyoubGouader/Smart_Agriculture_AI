@@ -44,11 +44,27 @@ export default function Planning() {
   const chargement = fermes == null || taches == null
 
   async function ajouter(exploitation, liste, remplacer) {
-    await planning.ajouterPlan(exploitation, liste, remplacer)
+    try {
+      await planning.ajouterPlan(exploitation, liste, remplacer)
+    } catch {
+      return notifier("Le plan n'a pas pu être enregistré. Réessayez.")
+    }
     setGeneration(null)
     setFiltre(exploitation)
     notifier(`${pluriel(liste.length, 'tâche')} ajoutée${liste.length > 1 ? 's' : ''} au planning`)
   }
+
+  // Enregistrer / supprimer : le panneau ne se ferme que si le serveur a accepté.
+  async function agir(action, message) {
+    try {
+      await action()
+    } catch {
+      return notifier("L'opération n'a pas pu être enregistrée. Réessayez.")
+    }
+    setEdition(null)
+    notifier(message)
+  }
+  const basculer = (t) => planning.basculer(t).catch(() => notifier("La tâche n'a pas pu être mise à jour."))
 
   return (
     <div className="page">
@@ -65,13 +81,13 @@ export default function Planning() {
         </button>
       </div>
 
-      {erreur && <p className="bandeau-err">Serveur injoignable : les exploitations n'ont pas pu être chargées.</p>}
+      {(erreur || planning.erreur) && <p className="bandeau-err">Serveur injoignable : le planning n'a pas pu être chargé.</p>}
       {MODE_DEMO && (
         <p className="bandeau-demo">
           <Icone nom="info" taille={16} />
           <span>
-            <b>Assistant en démonstration.</b> Les plans viennent d'un calendrier type et les tâches sont gardées dans ce
-            navigateur. L'assistant IA (modèle de langage interrogé par le serveur) sera branché à l'étape suivante.
+            <b>Assistant en démonstration.</b> Les plans proposés viennent d'un calendrier type ; vos tâches sont bien
+            enregistrées sur votre compte. L'assistant IA (interrogé par le serveur) arrive à l'étape suivante.
           </span>
         </p>
       )}
@@ -150,7 +166,7 @@ export default function Planning() {
           {liste.map((t) => (
             <LigneTache
               key={t.id} t={t} ferme={parId.get(t.exploitation)} afficherFerme={filtre === 'toutes'}
-              onBasculer={() => planning.basculer(t)} onModifier={() => setEdition(t)}
+              onBasculer={() => basculer(t)} onModifier={() => setEdition(t)}
             />
           ))}
         </section>
@@ -173,8 +189,8 @@ export default function Planning() {
         <PanneauTache
           tache={edition} fermes={fermes ?? []} filtre={filtre}
           onFermer={() => setEdition(null)}
-          onEnregistrer={async (t) => { await planning.enregistrer(t); setEdition(null); notifier(t.id ? 'Tâche modifiée' : 'Tâche ajoutée') }}
-          onSupprimer={async (id) => { await planning.supprimer(id); setEdition(null); notifier('Tâche supprimée') }}
+          onEnregistrer={(t) => agir(() => planning.enregistrer(t), t.id ? 'Tâche modifiée' : 'Tâche ajoutée')}
+          onSupprimer={(id) => agir(() => planning.supprimer(id), 'Tâche supprimée')}
         />
       )}
     </div>

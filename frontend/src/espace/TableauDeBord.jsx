@@ -165,7 +165,7 @@ export default function TableauDeBord() {
             </div>
           )}
           {semaine.slice(0, 5).map((t) => (
-            <LigneTache key={t.id} t={t} ferme={parId.get(t.exploitation)} afficherFerme compacte onBasculer={() => planning.basculer(t)} />
+            <LigneTache key={t.id} t={t} ferme={parId.get(t.exploitation)} afficherFerme compacte onBasculer={() => planning.basculer(t).catch(() => {})} />
           ))}
         </section>
 

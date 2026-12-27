@@ -12,4 +12,5 @@ urlpatterns = [
     path("api/prediction/", include("prediction.urls")),
     path("api/administration/", include("administration.urls")),
     path("api/meteo/", include("meteo.urls")),
+    path("api/planning/", include("planning.urls")),
 ]

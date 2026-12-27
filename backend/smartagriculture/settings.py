@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "prediction.apps.PredictionConfig",  # C5 (prévisions importées, calculs, service de prédiction)
     "administration.apps.AdministrationConfig",  # C10 (tableau de bord administrateur)
     "meteo.apps.MeteoConfig",  # météo du jour (Open-Meteo), servira aussi à l'assistant
+    "planning.apps.PlanningConfig",  # C8 (tâches des exploitations)
 ]
 
 MIDDLEWARE = [
