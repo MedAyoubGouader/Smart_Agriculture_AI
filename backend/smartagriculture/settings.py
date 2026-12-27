@@ -33,6 +33,11 @@ DATA_DIR = PROJECT_DIR / "data"  # data/geo, data/referentiels, data/modelling
 # Sorties de Colab (prévisions, scores, historique, modèles) : lues seulement, jamais modifiées.
 MODELLING_DIR = Path(env("MODELLING_DIR", default=str(DATA_DIR / "modelling")))
 
+# Assistant agricole : clé et modèle dans .env seulement (la clé ne part jamais vers le navigateur).
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+ASSISTANT_MODELE = env("ASSISTANT_MODELE", default="")
+ASSISTANT_EFFORT = env("ASSISTANT_EFFORT", default="medium")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -54,6 +59,7 @@ INSTALLED_APPS = [
     "administration.apps.AdministrationConfig",  # C10 (tableau de bord administrateur)
     "meteo.apps.MeteoConfig",  # météo du jour (Open-Meteo), servira aussi à l'assistant
     "planning.apps.PlanningConfig",  # C8 (tâches des exploitations)
+    "assistant.apps.AssistantConfig",  # C6 (assistant agricole : chat, conseils, plans à confirmer)
 ]
 
 MIDDLEWARE = [
