@@ -1,5 +1,6 @@
 import { Link, useOutletContext } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import CarteMeteo from './CarteMeteo.jsx'
 import { useExploitations, useTableauDeBord } from './donnees.js'
 import { LigneTache } from './Planning.jsx'
 import { periode, usePlanning } from './planning.js'
@@ -87,6 +88,9 @@ export default function TableauDeBord() {
           sous={aVenir ? (enRetard ? `dans les 7 jours · ${enRetard} en retard` : 'dans les 7 prochains jours') : ' '}
         />
       </div>
+
+      {/* Météo des gouvernorats de mes exploitations (attend le résumé pour ne pas charger Tunis pour rien). */}
+      {r && <CarteMeteo gouvernorats={r.gouvernorats} />}
 
       <div className="grille-2">
         <section className="carte-ap">

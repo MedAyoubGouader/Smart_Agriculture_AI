@@ -68,6 +68,8 @@ export const lancerEstimation = (corps) => api.post('/prediction/estimation/', c
 export const chargerHistorique = (pcode, culture) => api.get(`/donnees/historique/${pcode}/`, { params: { culture } })
 // Toutes les prévisions de la campagne à venir pour un gouvernorat (fiche région, page Comparer).
 export const usePrevisionsGouvernorat = (pcode) => useLecture(pcode ? `/prediction/gouvernorats/${pcode}/` : null, 0)
+// Météo du jour et prévisions à 7 jours d'un gouvernorat (Open-Meteo via le serveur, cache 30 min).
+export const useMeteo = (pcode) => useLecture(pcode ? `/meteo/${pcode}/` : null, 0)
 
 // Contours des gouvernorats projetés en SVG (même projection que la maquette : viewBox 0 0 106 226).
 export function useContours() {

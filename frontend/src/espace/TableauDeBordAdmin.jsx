@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
+import CarteMeteo from './CarteMeteo.jsx'
 import { useMetriques, useTableauDeBordAdmin } from './donnees.js'
 import { depuis, fmt, fmtHa, pluriel } from './format.js'
 import { Icone } from './icones.jsx'
@@ -100,6 +101,8 @@ export default function TableauDeBordAdmin() {
         <Indicateur icone="surface" titre="Surface déclarée" valeur={d ? fmtHa(d.exploitations.surface_ha) : '—'} unite="ha"
           sous={d && d.exploitations.total ? `${fmt(d.exploitations.surface_ha / d.exploitations.total, 1)} ha par exploitation en moyenne` : 'aucune exploitation'} />
       </div>
+
+      <CarteMeteo />
 
       <div className="grille-2">
         <section className="carte-ap">
