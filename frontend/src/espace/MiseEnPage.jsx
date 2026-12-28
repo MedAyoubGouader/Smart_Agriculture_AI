@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import BulleAssistant from './BulleAssistant.jsx'
 import { Icone } from './icones.jsx'
 import PanneauExploitation from './PanneauExploitation.jsx'
 import { useCampagne } from './predictions.js'
@@ -57,6 +58,8 @@ export default function MiseEnPage() {
 
   const ouvrirPanneau = useCallback((exploitation = null) => setPanneau({ exploitation }), [])
   const fermerPanneau = useCallback(() => setPanneau(null), [])
+  // Proposition acceptée dans la bulle de l'assistant : les pages rechargent leur planning.
+  const planningModifie = useCallback(() => setVersion((v) => v + 1), [])
 
   function apresEnregistrement(message, versListe) {
     setPanneau(null)
@@ -127,6 +130,7 @@ export default function MiseEnPage() {
           onEnregistre={apresEnregistrement}
         />
       )}
+      {!estAdmin && <BulleAssistant prenom={prenom} notifier={notifier} onPlanningModifie={planningModifie} />}
       {toast && (
         <div className="toast-ap" role="status">
           <Icone nom="coche" taille={16} epaisseur={2.2} />

@@ -43,6 +43,10 @@ describe('questions préparées', () => {
     expect(suggestions([exploitation]).join(' ')).not.toContain('Champ du nord')
   })
 
+  it('couvrent toutes les exploitations quand aucune n’est choisie', () => {
+    expect(questionPlan()).toContain('chacune de mes exploitations')
+  })
+
   it('proposent des questions générales sans exploitation', () => {
     expect(suggestions([]).length).toBeGreaterThan(0)
   })

@@ -113,12 +113,22 @@ export default function Assistant() {
   )
 }
 
+const rien = () => {}
+// Nombre de lignes de la zone de saisie : selon les retours à la ligne et la longueur (question préparée), 6 au plus.
+const hauteurSaisie = (texte, compacte) =>
+  Math.min(6, Math.max(2, texte.split('\n').reduce((n, l) => n + Math.ceil((l.length || 1) / (compacte ? 38 : 75)), 0)))
+
 /*
  * Une conversation (recréée à chaque changement d'adresse : son état repart de zéro).
+ * Utilisée par la page et, en version `compacte`, par la bulle d'accès rapide (BulleAssistant.jsx).
+ * `onDecision` : appelée après « Accepter » / « Refuser » (le planning a pu changer) ; `entete` : boutons en plus.
  * `initiale` : conversation qu'on vient de créer, affichée tout de suite ; l'API est relue dans tous les cas
  * (après un rechargement, l'état de navigation conservé par le navigateur peut être ancien).
  */
-function Conversation({ id, initiale, fermes, prenom, notifier, depart, question, onOccupe, onCreee, onReponse }) {
+export function Conversation({
+  id, initiale, fermes, prenom, notifier, depart = null, question = '', onCreee, onOccupe = rien, onReponse = rien,
+  onDecision = rien, compacte = false, entete = null,
+}) {
   const [conversation, setConversation] = useState(initiale)
   const [chargement, setChargement] = useState(id != null && !initiale)
   const [erreurConv, setErreurConv] = useState('')
@@ -179,11 +189,13 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
     }
   }
 
-  const remplacerProposition = (p) =>
+  function remplacerProposition(p) {
     setConversation((c) => ({
       ...c,
       messages: c.messages.map((m) => ({ ...m, propositions: m.propositions.map((x) => (x.id === p.id ? p : x)) })),
     }))
+    onDecision(p)
+  }
 
   const parId = new Map((fermes ?? []).map((f) => [f.id, f]))
   const exploitationConv = conversation ? parId.get(conversation.exploitation) : null
@@ -191,7 +203,7 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
   const vide = !chargement && !erreurConv && messages.length === 0 && !envoi
 
   return (
-    <section className="carte-ap asst-chat" aria-label="Conversation">
+    <section className={'carte-ap asst-chat' + (compacte ? ' compacte' : '')} aria-label="Conversation">
       <div className="asst-chat-tete">
         <span className="flex coupe"><b>{conversation?.titre || 'Nouvelle conversation'}</b></span>
         {conversation ? (
@@ -212,6 +224,7 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
             </label>
           )
         )}
+        {entete}
       </div>
 
       <div className="asst-fil" ref={fil} aria-live="polite">
@@ -226,7 +239,7 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
               Il peut vous proposer un plan de travaux : rien n'est ajouté à votre planning sans votre accord.
             </p>
             <div className="asst-suggestions">
-              {suggestions(fermes ?? [], exploitationDepart).map((s) => (
+              {suggestions(fermes ?? [], exploitationDepart).slice(0, compacte ? 2 : undefined).map((s) => (
                 <button key={s} type="button" onClick={() => { setSaisie(s); zone.current?.focus() }}>{s}</button>
               ))}
             </div>
@@ -247,7 +260,7 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
         {erreurEnvoi && <p className="bandeau-err">{erreurEnvoi}</p>}
         <div className="asst-zone">
           <textarea
-            ref={zone} className="saisie zone" rows={Math.min(6, Math.max(2, saisie.split('\n').length))}
+            ref={zone} className="saisie zone" rows={hauteurSaisie(saisie, compacte)}
             maxLength={LONGUEUR_MAX_QUESTION} value={saisie} disabled={Boolean(envoi) || Boolean(erreurConv)}
             onChange={(e) => setSaisie(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer() } }}
@@ -260,8 +273,9 @@ function Conversation({ id, initiale, fermes, prenom, notifier, depart, question
           </button>
         </div>
         <p className="aide-champ">
-          Entrée pour envoyer, Maj + Entrée pour aller à la ligne. Conseils indicatifs, issus d'un modèle de langage : vérifiez-les
-          sur le terrain. Votre nom, votre email et le nom de vos exploitations ne sont jamais transmis.
+          {compacte
+            ? "Conseils indicatifs, issus d'un modèle de langage. Rien n'est ajouté au planning sans votre accord."
+            : "Entrée pour envoyer, Maj + Entrée pour aller à la ligne. Conseils indicatifs, issus d'un modèle de langage : vérifiez-les sur le terrain. Votre nom, votre email et le nom de vos exploitations ne sont jamais transmis."}
         </p>
       </form>
     </section>

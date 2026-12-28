@@ -52,7 +52,7 @@ export default function TableauDeBord() {
   const chargement = !r || !liste.donnees
 
   // Planning : tâches non faites des 7 prochains jours (et en retard), pour les exploitations existantes.
-  const planning = usePlanning(utilisateur.id)
+  const planning = usePlanning(utilisateur.id, version)
   const parId = new Map(exploitations.map((e) => [e.id, e]))
   const ouvertes = liste.donnees && planning.taches
     ? planning.taches.filter((t) => parId.has(t.exploitation) && ['retard', 'semaine'].includes(periode(t))).sort((a, b) => a.date.localeCompare(b.date))

@@ -1,36 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useOutletContext } from 'react-router-dom'
+import { Link, useNavigate, useOutletContext } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import { questionPlan } from './assistant.js'
 import { useExploitations } from './donnees.js'
-import { fmt, fmtHa, pluriel, semaineEnCours } from './format.js'
+import { fmtHa, semaineEnCours } from './format.js'
 import { Icone } from './icones.jsx'
-import {
-  MODE_DEMO, PERIODES, PRIORITES, TYPES, aujourdhuiIso, contexteAssistant, genererPlan, periode, usePlanning,
-} from './planning.js'
-import { CLASSES } from './predictions.js'
+import { PERIODES, PRIORITES, TYPES, aujourdhuiIso, periode, usePlanning } from './planning.js'
 import { traceCulture } from './traces.js'
 
-const CLE_CLASSE = { favorable: 'good', intermediaire: 'mid', faible: 'low', non_fiable: 'na' }
 const dateCourte = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })
-const dateLongue = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 /*
  * « Planning » : tâches à faire pour chaque exploitation (semis, fertilisation, irrigation, traitement, récolte…).
- * Un assistant reçoit la situation de l'exploitation (culture, lieu, surface, prévision, irrigation, remarques,
- * tâches déjà faites) et propose un plan, que l'agriculteur relit avant de l'ajouter. Tout est modifiable et cochable.
- * Données : planning.js (aujourd'hui dans le navigateur, demain l'API).
+ * « Générer un plan » ouvre l'assistant agricole avec une question préparée : l'agriculteur la complète, l'envoie,
+ * puis accepte (en tout ou en partie) le plan proposé. Tout est modifiable et cochable. Données : planning.js (API).
  */
 export default function Planning() {
   const { utilisateur } = useAuth()
-  const { notifier } = useOutletContext()
-  const location = useLocation()
+  const { notifier, version } = useOutletContext()
+  const navigate = useNavigate()
   const { donnees: fermes, erreur } = useExploitations(0)
-  const planning = usePlanning(utilisateur.id)
+  const planning = usePlanning(utilisateur.id, version)
   const taches = planning.taches
 
   const [filtre, setFiltre] = useState('toutes')
   const [voirFaites, setVoirFaites] = useState(false)
-  const [generation, setGeneration] = useState(location.state?.generer ?? null) // id d'exploitation ou '' (à choisir)
   const [edition, setEdition] = useState(null) // null | {} (nouvelle) | tâche
 
   const parId = new Map((fermes ?? []).map((f) => [f.id, f]))
@@ -43,16 +37,11 @@ export default function Planning() {
   const sansPlan = (fermes ?? []).filter((f) => !(taches ?? []).some((t) => t.exploitation === f.id))
   const chargement = fermes == null || taches == null
 
-  async function ajouter(exploitation, liste, remplacer) {
-    try {
-      await planning.ajouterPlan(exploitation, liste, remplacer)
-    } catch {
-      return notifier("Le plan n'a pas pu être enregistré. Réessayez.")
-    }
-    setGeneration(null)
-    setFiltre(exploitation)
-    notifier(`${pluriel(liste.length, 'tâche')} ajoutée${liste.length > 1 ? 's' : ''} au planning`)
+  // Ouvre l'assistant avec une question préparée (non envoyée : l'agriculteur précise l'irrigation, ses remarques…).
+  function genererPlan(ferme) {
+    navigate('/espace/assistant', { state: { exploitation: ferme?.id ?? null, question: questionPlan(ferme) } })
   }
+  const fermeChoisie = filtre !== 'toutes' ? parId.get(filtre) : fermes?.length === 1 ? fermes[0] : null
 
   // Enregistrer / supprimer : le panneau ne se ferme que si le serveur a accepté.
   async function agir(action, message) {
@@ -76,22 +65,12 @@ export default function Planning() {
         <button type="button" className="btn-sec" onClick={() => setEdition({})} disabled={!fermes?.length}>
           <Icone nom="plus" taille={18} epaisseur={1.8} />Ajouter une tâche
         </button>
-        <button type="button" className="btn-or" onClick={() => setGeneration(filtre === 'toutes' ? '' : filtre)} disabled={!fermes?.length}>
-          <Icone d={ETINCELLE} taille={18} epaisseur={1.6} />Générer un plan avec l'assistant
+        <button type="button" className="btn-or" onClick={() => genererPlan(fermeChoisie)} disabled={!fermes?.length}>
+          <Icone nom="etincelle" taille={18} epaisseur={1.6} />Générer un plan avec l'assistant
         </button>
       </div>
 
       {(erreur || planning.erreur) && <p className="bandeau-err">Serveur injoignable : le planning n'a pas pu être chargé.</p>}
-      {MODE_DEMO && (
-        <p className="bandeau-demo">
-          <Icone nom="info" taille={16} />
-          <span>
-            <b>Assistant en démonstration.</b> Les plans proposés viennent d'un calendrier type ; vos tâches sont bien
-            enregistrées sur votre compte. L'assistant IA (interrogé par le serveur) arrive à l'étape suivante.
-          </span>
-        </p>
-      )}
-
       <div className="kpis trois">
         <Kpi icone="alerte" titre="En retard" valeur={chargement ? '—' : compte('retard')} sous="à faire ou à décaler" />
         <Kpi icone="calendrier" titre="Cette semaine" valeur={chargement ? '—' : compte('semaine')} sous="dans les 7 prochains jours" />
@@ -118,8 +97,8 @@ export default function Planning() {
                 <b>{f.nom} n'a pas encore de plan</b>
                 <small>{f.culture_nom} · {f.gouvernorat_nom} · {fmtHa(f.superficie_ha)} ha</small>
               </span>
-              <button type="button" className="btn-or petit" onClick={() => setGeneration(f.id)}>
-                <Icone d={ETINCELLE} taille={16} epaisseur={1.6} />Générer son plan
+              <button type="button" className="btn-or petit" onClick={() => genererPlan(f)}>
+                <Icone nom="etincelle" taille={16} epaisseur={1.6} />Générer son plan
               </button>
             </div>
           ))}
@@ -179,12 +158,6 @@ export default function Planning() {
         </p>
       )}
 
-      {generation != null && fermes && (
-        <PanneauGeneration
-          fermes={fermes} initiale={generation} taches={taches ?? []}
-          onFermer={() => setGeneration(null)} onAjouter={ajouter}
-        />
-      )}
       {edition && (
         <PanneauTache
           tache={edition} fermes={fermes ?? []} filtre={filtre}
@@ -196,8 +169,6 @@ export default function Planning() {
     </div>
   )
 }
-
-const ETINCELLE = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'
 
 function Kpi({ icone, titre, valeur, sous }) {
   return (
@@ -251,177 +222,6 @@ function useEchap(onFermer) {
     document.addEventListener('keydown', echap)
     return () => document.removeEventListener('keydown', echap)
   }, [onFermer])
-}
-
-function PanneauGeneration({ fermes, initiale, taches, onFermer, onAjouter }) {
-  useEchap(onFermer)
-  const [ferme, setFerme] = useState(initiale || fermes[0].id)
-  const [reponses, setReponses] = useState({ irrigation: '', remarques: '' })
-  const [etat, setEtat] = useState('question') // question | calcul | proposition | erreur
-  const [proposition, setProposition] = useState([])
-  const [retenues, setRetenues] = useState(new Set())
-  const [remplacer, setRemplacer] = useState(true)
-  const actif = useRef(true)
-  useEffect(() => {
-    actif.current = true // remis à vrai : en développement, React monte deux fois les composants (StrictMode)
-    return () => { actif.current = false }
-  }, [])
-
-  const exploitation = fermes.find((f) => f.id === Number(ferme))
-  const contexte = contexteAssistant(exploitation, reponses, taches)
-  const anciennes = taches.filter((t) => t.exploitation === exploitation.id && t.source === 'assistant' && !t.faite).length
-  const pr = exploitation.prediction
-  const K = CLASSES[pr?.disponible ? CLE_CLASSE[pr.classe] ?? 'na' : 'na']
-
-  async function generer() {
-    setEtat('calcul')
-    try {
-      const liste = await genererPlan(contexte)
-      if (!actif.current) return
-      setProposition(liste)
-      setRetenues(new Set(liste.map((_, i) => i)))
-      setEtat('proposition')
-    } catch {
-      if (actif.current) setEtat('erreur')
-    }
-  }
-  const basculer = (i) => setRetenues((r) => {
-    const n = new Set(r)
-    if (n.has(i)) n.delete(i)
-    else n.add(i)
-    return n
-  })
-
-  return (
-    <div className="tiroir" role="dialog" aria-modal="true" aria-labelledby="titre-gen">
-      <div className="tiroir-fond" onClick={onFermer} />
-      <div className="tiroir-corps large">
-        <div className="tiroir-tete">
-          <div className="flex">
-            <h2 id="titre-gen">Plan proposé par l'assistant</h2>
-            <p>L'assistant tient compte de votre culture, de votre région et de la prévision de la campagne. Vous choisissez les tâches à garder.</p>
-          </div>
-          <button type="button" className="btn-icone discret" onClick={onFermer} aria-label="Fermer"><Icone nom="croix" taille={18} /></button>
-        </div>
-
-        <div className="tiroir-contenu">
-          {etat !== 'proposition' && (
-            <>
-              <label className="champ">
-                <span>Exploitation</span>
-                <select className="saisie" value={ferme} onChange={(e) => setFerme(Number(e.target.value))} disabled={etat === 'calcul'}>
-                  {fermes.map((f) => <option key={f.id} value={f.id}>{f.nom} · {f.culture_nom}</option>)}
-                </select>
-              </label>
-
-              <div className="champ" role="radiogroup" aria-label="Votre champ est-il irrigué ?">
-                <span>Votre champ est-il irrigué ?</span>
-                <div className="segments">
-                  {[['oui', 'Oui'], ['non', 'Non, en sec'], ['', 'Je ne sais pas']].map(([v, l]) => (
-                    <button key={v} type="button" role="radio" aria-checked={reponses.irrigation === v} className={reponses.irrigation === v ? 'on' : ''} onClick={() => setReponses((r) => ({ ...r, irrigation: v }))}>
-                      {l}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <label className="champ">
-                <span>Votre situation, vos objectifs <em>· facultatif</em></span>
-                <textarea
-                  className="saisie zone" rows={3} maxLength={500} value={reponses.remarques}
-                  onChange={(e) => setReponses((r) => ({ ...r, remarques: e.target.value }))}
-                  placeholder="Ex. : sol argileux, semis déjà fait le 20 novembre, peu de main-d'œuvre en mars…"
-                />
-                <span className="aide-champ">Ne mettez pas d'informations personnelles : ce texte est transmis à l'assistant.</span>
-              </label>
-
-              <div className="contexte-ia">
-                <div className="contexte-tete"><Icone nom="info" taille={16} />Ce que l'assistant reçoit</div>
-                <dl>
-                  <div><dt>Culture</dt><dd>{contexte.culture} <small>({contexte.categorie_nom})</small></dd></div>
-                  <div><dt>Lieu</dt><dd>{contexte.gouvernorat}{contexte.delegation ? ` · ${contexte.delegation}` : ''}</dd></div>
-                  <div><dt>Superficie</dt><dd>{fmtHa(contexte.superficie_ha)} ha</dd></div>
-                  <div><dt>Irrigation</dt><dd>{contexte.irrigation === 'oui' ? 'Irrigué' : contexte.irrigation === 'non' ? 'En sec' : 'Non précisé'}</dd></div>
-                  <div>
-                    <dt>Prévision {contexte.prevision?.campagne ?? ''}</dt>
-                    <dd>
-                      {contexte.prevision ? (
-                        <>
-                          {fmt(contexte.prevision.rendement_t_ha)} t/ha <small>[{fmt(contexte.prevision.intervalle_t_ha[0])} – {fmt(contexte.prevision.intervalle_t_ha[1])}]</small>
-                          <span className="pastille mini" style={{ background: K.bg, color: K.fg }}>{K.libelle}</span>
-                        </>
-                      ) : 'Pas de prévision'}
-                    </dd>
-                  </div>
-                  {contexte.prevision?.risque_faible_rendement != null && (
-                    <div><dt>Risque de faible rendement</dt><dd>{fmt(contexte.prevision.risque_faible_rendement * 100, 0)} %</dd></div>
-                  )}
-                  <div><dt>Tâches déjà faites</dt><dd>{contexte.taches_deja_faites.length}</dd></div>
-                  <div><dt>Date</dt><dd>{dateLongue(contexte.date)}</dd></div>
-                </dl>
-                <p>Le nom de l'exploitation, votre nom et votre email ne sont jamais transmis.</p>
-              </div>
-              {etat === 'erreur' && <p className="bandeau-err">L'assistant n'a pas pu répondre. Réessayez dans un instant.</p>}
-            </>
-          )}
-
-          {etat === 'proposition' && (
-            <>
-              <p className="resume-cas">{exploitation.nom} · {exploitation.culture_nom} · {exploitation.gouvernorat_nom}</p>
-              {proposition.length === 0 ? (
-                <p className="sec-vide nu">Aucune tâche à proposer d'ici la fin de la campagne pour cette culture.</p>
-              ) : (
-                <div className="propositions">
-                  {proposition.map((t, i) => {
-                    const type = TYPES[t.type] ?? TYPES.autre
-                    return (
-                      <label key={i} className={'proposition' + (retenues.has(i) ? ' on' : '')}>
-                        <input type="checkbox" checked={retenues.has(i)} onChange={() => basculer(i)} />
-                        <span className="vignette petite"><Icone d={type.d} taille={16} epaisseur={1.5} /></span>
-                        <span className="flex">
-                          <b>{t.titre}</b>
-                          <small>{dateCourte(t.date)} · {type.libelle}{t.priorite === 'haute' ? ' · prioritaire' : ''}</small>
-                          <em>{t.explication}</em>
-                        </span>
-                      </label>
-                    )
-                  })}
-                </div>
-              )}
-              {anciennes > 0 && (
-                <label className="case">
-                  <input type="checkbox" checked={remplacer} onChange={(e) => setRemplacer(e.target.checked)} />
-                  Remplacer les {anciennes} tâche{anciennes > 1 ? 's' : ''} de l'assistant pas encore faite{anciennes > 1 ? 's' : ''} pour cette exploitation
-                </label>
-              )}
-              <p className="aide-champ">Conseil indicatif : vérifiez les dates selon la météo et l'état de votre culture. Vous pourrez tout modifier ensuite.</p>
-            </>
-          )}
-        </div>
-
-        <div className="tiroir-pied">
-          {etat === 'proposition' ? (
-            <>
-              <button type="button" className="btn-sec" onClick={() => setEtat('question')}>Retour</button>
-              <span className="flex" />
-              <button type="button" className="btn-or" disabled={!retenues.size} onClick={() => onAjouter(exploitation.id, proposition.filter((_, i) => retenues.has(i)), remplacer)}>
-                Ajouter {pluriel(retenues.size, 'tâche')} au planning
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" className="btn-sec" onClick={onFermer}>Annuler</button>
-              <span className="flex" />
-              <button type="button" className="btn-or" onClick={generer} disabled={etat === 'calcul'}>
-                {etat === 'calcul' ? <span className="rouet" /> : <Icone d={ETINCELLE} taille={17} epaisseur={1.6} />}
-                {etat === 'calcul' ? "L'assistant prépare votre plan…" : 'Générer le plan'}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  )
 }
 
 function PanneauTache({ tache, fermes, filtre, onFermer, onEnregistrer, onSupprimer }) {

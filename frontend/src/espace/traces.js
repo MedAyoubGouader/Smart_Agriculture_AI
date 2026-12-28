@@ -32,6 +32,7 @@ export const TRACES = {
   horloge: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   corbeille: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   envoyer: 'M4 12l16-8-6 16-3-7zM11 13l9-9',
+  agrandir: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
 }
 
 // Icône d'une culture : propre à la culture si la maquette en a une, sinon celle de sa catégorie.

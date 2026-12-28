@@ -107,7 +107,12 @@ export function regrouperConversations(liste, maintenant = new Date()) {
 const lieu = (e) => `mon ${e.culture_nom.toLowerCase()} à ${e.gouvernorat_nom}`
 
 /** Question envoyée depuis le Planning (« Générer un plan ») : la culture et le lieu suffisent, le serveur fournit le reste. */
-export function questionPlan(exploitation) {
+export function questionPlan(exploitation = null) {
+  if (!exploitation) {
+    return "Propose-moi un plan de travaux pour chacune de mes exploitations (un plan par culture), d'aujourd'hui jusqu'à la fin de la campagne. "
+      + "Tiens compte de la météo des prochains jours, de la prévision de rendement et des tâches déjà dans mon planning. "
+      + 'Mes champs sont … (irrigués / en sec) ; précisions éventuelles : …'
+  }
   return `Propose-moi un plan de travaux pour ${lieu(exploitation)}, d'aujourd'hui jusqu'à la fin de la campagne. `
     + "Tiens compte de la météo des prochains jours, de la prévision de rendement et des tâches déjà dans mon planning. "
     + 'Mon champ est … (irrigué / en sec) ; '
