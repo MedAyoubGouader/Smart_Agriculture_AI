@@ -5,7 +5,7 @@ import {
   MESSAGE_HISTORIQUE, chargerCatalogue, codesCultures, culture as infosCulture, pret, sansModele, useDonnees,
 } from '../carte/donnees.js'
 import {
-  chargerFormulaire, chargerHistorique, lancerEstimation, useEstimationsPossibles, useExploitations, useReferentiels,
+  chargerEstimationsPassees, chargerFormulaire, chargerHistorique, lancerEstimation, useEstimationsPossibles, useExploitations, useReferentiels,
 } from './donnees.js'
 import { fmt, fmtHa, fmtProduction } from './format.js'
 import { Icone } from './icones.jsx'
@@ -328,9 +328,10 @@ function Resultat({ r, onModifier, onNouvelle }) {
   const [historique, setHistorique] = useState(null)
   useEffect(() => {
     let actif = true
-    chargerHistorique(r.gouvernorat.pcode, r.culture.code)
-      .then(({ data }) => actif && setHistorique(data))
-      .catch(() => actif && setHistorique({ serie: [] }))
+    Promise.all([
+      chargerHistorique(r.gouvernorat.pcode, r.culture.code).then(({ data }) => data.serie, () => []),
+      chargerEstimationsPassees(r.gouvernorat.pcode, r.culture.code).then(({ data }) => data.valeurs, () => []),
+    ]).then(([serie, estimations]) => actif && setHistorique({ serie, estimations }))
     return () => { actif = false }
   }, [r.gouvernorat.pcode, r.culture.code])
   const climat = r.entrees.filter((e) => e.normale != null)
@@ -411,7 +412,7 @@ function Resultat({ r, onModifier, onNouvelle }) {
             <span className="sec-legende">t/ha</span>
           </div>
           {historique == null ? <p className="aide-champ">Chargement de l'historique…</p> : (
-            <GraphiqueHistorique serie={historique.serie} moyenne={r.moyenne_historique_t_ha} r={r} couleur={K.point} />
+            <GraphiqueHistorique serie={historique.serie} estimations={historique.estimations} moyenne={r.moyenne_historique_t_ha} r={r} couleur={K.point} />
           )}
         </section>
 
@@ -493,15 +494,18 @@ function pasRond(brut) {
 
 const L = 640, H = 236, G = 44, D = 624, HAUT = 14, BAS = 200
 
-function GraphiqueHistorique({ serie, moyenne, r, couleur }) {
+function GraphiqueHistorique({ serie, estimations = [], moyenne, r, couleur }) {
   const [survol, setSurvol] = useState(null)
   const zone = useRef(null)
   const points = serie.filter((s) => s.rendement_t_ha != null).map((s) => ({ annee: s.annee, v: s.rendement_t_ha }))
+  // Campagnes passées sans chiffre officiel : estimation du modèle, dessinée à part (cercles vides, pointillés).
+  const estimes = estimations.map(([, a, v, bb, bh]) => ({ annee: a, v, bb, bh, estime: true }))
+  const tous = [...points, ...estimes].sort((p, q) => p.annee - q.annee)
   const annee = Number(r.campagne.split('-')[1])
   if (!points.length) return <p className="aide-champ">Pas d'historique officiel pour ce gouvernorat.</p>
 
   const a0 = points[0].annee
-  const max = Math.max(...points.map((p) => p.v), r.borne_haute_t_ha ?? r.rendement_predit_t_ha, (moyenne ?? 0) * 1.1)
+  const max = Math.max(...tous.map((p) => p.bh ?? p.v), r.borne_haute_t_ha ?? r.rendement_predit_t_ha, (moyenne ?? 0) * 1.1)
   const pas = pasRond(max / 4)
   const yMax = Math.ceil(max / pas) * pas
   const x = (a) => G + ((a - a0) / (annee - a0)) * (D - G)
@@ -513,20 +517,22 @@ function GraphiqueHistorique({ serie, moyenne, r, couleur }) {
     acc[acc.length - 1].push(p)
     return acc
   }, [])
-  const dernier = points[points.length - 1]
+  const pointilles = tous.slice(1).map((p, i) => [tous[i], p])
+    .filter(([p, q]) => (p.estime || q.estime) && q.annee - p.annee === 1)
+  const dernier = tous[tous.length - 1]
   const reperes = [a0, Math.round((a0 + annee) / 2), annee]
 
   function bouger(evt) {
     const boite = zone.current.getBoundingClientRect()
     const xs = ((evt.clientX - boite.left) / boite.width) * L
-    const cibles = [...points, { annee, v: r.rendement_predit_t_ha, prev: true }]
+    const cibles = [...tous, { annee, v: r.rendement_predit_t_ha, prev: true }]
     setSurvol(cibles.reduce((m, p) => (Math.abs(x(p.annee) - xs) < Math.abs(x(m.annee) - xs) ? p : m)))
   }
 
   return (
     <div className="graphe-pred">
       <svg ref={zone} viewBox={`0 0 ${L} ${H}`} onMouseMove={bouger} onMouseLeave={() => setSurvol(null)} role="img"
-        aria-label={`Rendements observés de ${a0} à ${dernier.annee} et prédiction ${r.campagne}`}>
+        aria-label={`Rendements observés de ${a0} à ${points.at(-1).annee}${estimes.length ? ', estimations du modèle' : ''} et prédiction ${r.campagne}`}>
         {graduations.map((g) => (
           <g key={g}>
             <line x1={G} x2={D} y1={y(g)} y2={y(g)} stroke="#EFECE4" />
@@ -545,6 +551,15 @@ function GraphiqueHistorique({ serie, moyenne, r, couleur }) {
           m.length > 1
             ? <polyline key={m[0].annee} points={m.map((p) => `${x(p.annee)},${y(p.v)}`).join(' ')} fill="none" stroke="#17211B" strokeWidth="2" strokeLinejoin="round" />
             : <circle key={m[0].annee} cx={x(m[0].annee)} cy={y(m[0].v)} r="2.5" fill="#17211B" />
+        ))}
+        {pointilles.map(([p, q]) => (
+          <line key={p.annee} x1={x(p.annee)} y1={y(p.v)} x2={x(q.annee)} y2={y(q.v)} stroke="#17211B" strokeWidth="1.6" strokeDasharray="2 3" strokeOpacity=".7" />
+        ))}
+        {estimes.map((p) => (
+          <g key={p.annee}>
+            {p.bb != null && <line x1={x(p.annee)} x2={x(p.annee)} y1={y(p.bh)} y2={y(p.bb)} stroke="#17211B" strokeOpacity=".18" strokeWidth="2" />}
+            <circle cx={x(p.annee)} cy={y(p.v)} r="3.5" fill="#fff" stroke="#17211B" strokeWidth="1.6" />
+          </g>
         ))}
         <line x1={x(dernier.annee)} y1={y(dernier.v)} x2={x(annee)} y2={y(r.rendement_predit_t_ha)} stroke={couleur} strokeWidth="1.6" strokeDasharray="3 3" />
         {r.borne_basse_t_ha != null && (
@@ -565,11 +580,12 @@ function GraphiqueHistorique({ serie, moyenne, r, couleur }) {
       {survol && (
         <div className="bulle-graphe" style={{ left: `${(x(survol.annee) / L) * 100}%` }}>
           <b>{survol.prev ? `Prévision ${r.campagne}` : `${survol.annee - 1}-${survol.annee}`}</b>
-          {fmt(survol.v)} t/ha{survol.prev ? '' : ' observé'}
+          {fmt(survol.v)} t/ha{survol.prev ? '' : survol.estime ? ' · estimation du modèle, pas un chiffre officiel' : ' observé'}
         </div>
       )}
       <div className="legende-graphe">
         <span><i className="trait" />Observé (statistiques officielles)</span>
+        {estimes.length > 0 && <span><i className="rond-vide" />Estimation du modèle (pas de chiffre officiel publié)</span>}
         <span><i className="point" style={{ background: couleur }} />Prévision et intervalle {(r.confiance * 100).toFixed(0)} %</span>
         {moyenne != null && <span><i className="tirets" />Moyenne du gouvernorat</span>}
         {moyenne != null && <span><i className="pointilles" />Seuils de classe (±10 %)</span>}

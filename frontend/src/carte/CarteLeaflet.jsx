@@ -1,6 +1,6 @@
 import L from 'leaflet'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { INDICATEURS, aUneCarte, campagne, culture, estIndicative, info } from './donnees.js'
+import { INDICATEURS, MENTION_ESTIMATION, aUneCarte, campagne, culture, estIndicative, info } from './donnees.js'
 import { Icone } from './elements.jsx'
 
 const TUNISIE = [[30.2, 7.5], [37.55, 11.6]]
@@ -116,8 +116,9 @@ export default function CarteLeaflet({
       const indicative = l.kind === 'pred' && annee === 'pred' && !i.neutre && estIndicative(l.crop) ? 'estimation indicative' : ''
       const sousTitre = [i.lab || INDICATEURS[l.ind] || '', nomCulture, l.kind === 'pred' && l.ind !== 'hist' ? campagne(annee) : '', indicative]
         .filter(Boolean).join(' · ')
+      const mention = i.estime ? `<div class="s estime">${echapper(MENTION_ESTIMATION)}</div>` : ''
       tip.innerHTML = `<div class="h"><span class="n">${echapper(regions[p]?.nom)}</span><span class="ar">${echapper(regions[p]?.nom_ar)}</span></div>
-        <div class="v num">${valeur}</div><div class="s">${echapper(sousTitre)}</div>`
+        <div class="v num">${valeur}</div><div class="s">${echapper(sousTitre)}</div>${mention}`
       tip.classList.add('on')
       placer(ev)
     }
@@ -130,11 +131,13 @@ export default function CarteLeaflet({
           const p = f.properties.pcode
           const i = info(l, p, annee, pcodes)
           const sel = selection === p
+          // Estimation du modèle (campagne passée sans chiffre officiel) : plus pâle, contour pointillé clair.
           return {
             fillColor: i.na ? 'url(#hachures)' : i.color,
-            fillOpacity: i.na ? Math.min(0.85, l.opacity) : l.opacity,
-            color: sel ? '#FFFFFF' : 'rgba(8,14,10,.6)',
-            weight: sel ? 2.6 : 0.8,
+            fillOpacity: i.na ? Math.min(0.85, l.opacity) : i.estime ? l.opacity * 0.55 : l.opacity,
+            color: sel ? '#FFFFFF' : i.estime ? 'rgba(244,235,214,.85)' : 'rgba(8,14,10,.6)',
+            weight: sel ? 2.6 : i.estime ? 1.4 : 0.8,
+            dashArray: i.estime && !sel ? '4 3' : null,
             opacity: 1,
           }
         },

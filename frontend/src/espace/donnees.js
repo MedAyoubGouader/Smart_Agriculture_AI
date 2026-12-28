@@ -66,6 +66,9 @@ export const chargerFormulaire = (culture, gouvernorat) =>
 // Le premier appel charge le modèle en mémoire côté serveur : délai plus long que le reste de l'API.
 export const lancerEstimation = (corps) => api.post('/prediction/estimation/', corps, { timeout: 60000 })
 export const chargerHistorique = (pcode, culture) => api.get(`/donnees/historique/${pcode}/`, { params: { culture } })
+// Estimations du modèle pour les campagnes passées sans chiffre officiel (ex. céréales après 2020).
+export const chargerEstimationsPassees = (pcode, culture) =>
+  api.get('/prediction/passees/', { params: { culture, pcode } })
 // Toutes les prévisions de la campagne à venir pour un gouvernorat (fiche région, page Comparer).
 export const usePrevisionsGouvernorat = (pcode) => useLecture(pcode ? `/prediction/gouvernorats/${pcode}/` : null, 0)
 // Météo du jour et prévisions à 7 jours d'un gouvernorat (Open-Meteo via le serveur, cache 30 min).

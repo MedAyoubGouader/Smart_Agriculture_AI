@@ -1,4 +1,6 @@
-import { MESSAGE_HISTORIQUE, campagne, campagnePrevision, fmt, previsionNationale, serieNationale } from './donnees.js'
+import {
+  MESSAGE_HISTORIQUE, campagne, campagnePrevision, couverture, fmt, previsionNationale, serieNationale, serieNationaleEstimee,
+} from './donnees.js'
 import { Icone } from './elements.jsx'
 
 // Libellé court d'une campagne pour l'axe : 2019-20.
@@ -10,8 +12,18 @@ const court = (y) => `${y - 1}-${String(y).slice(2)}`
 export default function Frise({ culture, annees, annee: anneeChoisie, prevision, sansModele, visiteur, enLecture, onAnnee, onLecture, onVerrou }) {
   const annee = sansModele && anneeChoisie === 'pred' && annees.length ? annees.at(-1) : anneeChoisie
   const s = serieNationale(culture)
+  // Campagnes incomplètes (peu de gouvernorats officiels) : pour un compte, valeur complétée par le modèle.
+  const e = serieNationaleEstimee(culture)
   const p = prevision ? previsionNationale(culture) : null
-  const max = Math.max(...annees.map((y) => s[y] ?? 0), p ?? 0, 0.001)
+  const max = Math.max(...annees.map((y) => s[y] ?? e[y] ?? 0), p ?? 0, 0.001)
+  const titre = (y) => {
+    if (s[y] != null) return `Campagne ${campagne(y)} · ${fmt(s[y])} t/ha (ensemble des gouvernorats observés)`
+    const n = couverture(culture, y)
+    const partiel = `statistiques officielles partielles (${n} gouvernorat${n > 1 ? 's' : ''})`
+    return e[y] != null
+      ? `Campagne ${campagne(y)} · ${fmt(e[y])} t/ha · ${partiel}, complétées par les estimations du modèle`
+      : `Campagne ${campagne(y)} · ${partiel}`
+  }
   const enPrevision = annee === 'pred'
   // 5 repères régulièrement espacés sur l'axe.
   const reperes = annees.length > 1
@@ -23,7 +35,7 @@ export default function Frise({ culture, annees, annee: anneeChoisie, prevision,
         <Icone nom={enLecture ? 'pause' : 'lecture'} taille={16} />
       </button>
       <div className="tl-cur">
-        <div className="lbl">{enPrevision ? 'Prévision' : 'Campagne observée'}</div>
+        <div className="lbl">{enPrevision ? 'Prévision' : s[annee] == null ? 'Campagne passée · données partielles' : 'Campagne observée'}</div>
         <div className="y num">{campagne(annee)}</div>
       </div>
       <div className="tl-track">
@@ -32,12 +44,12 @@ export default function Frise({ culture, annees, annee: anneeChoisie, prevision,
             <button
               key={y}
               type="button"
-              className={annee === y ? 'on' : ''}
-              title={`Campagne ${campagne(y)} · ${fmt(s[y])} t/ha (ensemble des gouvernorats observés)`}
+              className={[annee === y ? 'on' : '', s[y] == null ? (e[y] != null ? 'estime' : 'partiel') : ''].join(' ').trim()}
+              title={titre(y)}
               aria-label={`Campagne ${campagne(y)}`}
               onClick={() => onAnnee(y)}
             >
-              <i style={{ height: `${Math.max(8, ((s[y] ?? 0) / max) * 100)}%` }} />
+              <i style={{ height: `${Math.max(8, ((s[y] ?? e[y] ?? 0) / max) * 100)}%` }} />
             </button>
           )) : <span className="tl-vide">Pas d’historique officiel pour cette culture</span>}
         </div>

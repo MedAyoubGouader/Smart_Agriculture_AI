@@ -32,6 +32,8 @@ RAW_DATA_DIR = Path(env("RAW_DATA_DIR", default=str(PROJECT_DIR / "raw")))  # le
 DATA_DIR = PROJECT_DIR / "data"  # data/geo, data/referentiels, data/modelling
 # Sorties de Colab (prévisions, scores, historique, modèles) : lues seulement, jamais modifiées.
 MODELLING_DIR = Path(env("MODELLING_DIR", default=str(DATA_DIR / "modelling")))
+# Fichiers préparés pour l'import (ex. historique des céréales après 2020 tiré des CRDA).
+PROCESSED_DIR = Path(env("PROCESSED_DIR", default=str(DATA_DIR / "processed")))
 
 # Assistant agricole : clé et modèle dans .env seulement (la clé ne part jamais vers le navigateur).
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")

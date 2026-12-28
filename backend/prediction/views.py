@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.permissions import EstAdministrateur
+from donnees.models import RendementHistorique
 from referentiels.models import Culture, Gouvernorat
 
 from . import calculs, service
@@ -96,6 +97,40 @@ class CartePredictionView(APIView):
             "metrique": MetriqueModeleSerializer(metrique).data if metrique else None,
             "nationale": next((v for v in valeurs if v["nationale"]), None),
             "gouvernorats": [v for v in valeurs if not v["nationale"]],
+        })
+
+
+class EstimationsPasseesView(APIView):
+    """
+    GET (compte obligatoire) : estimations du modèle pour les campagnes PASSÉES sans chiffre officiel
+    (ex. céréales 2020-2021 → 2024-2025 : les statistiques officielles complètes s'arrêtent en 2020).
+    Seulement là où l'historique officiel n'a pas de valeur : un chiffre officiel l'emporte toujours.
+    Jamais présentées comme observées : le frontend les affiche à part (« estimation du modèle »).
+    ?culture= obligatoire ; ?pcode= facultatif. Format compact, comme /api/donnees/series/.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        parametres = ParametresCarteSerializer(data=request.query_params)
+        parametres.is_valid(raise_exception=True)
+        culture = parametres.validated_data["culture"]
+        lignes = Prediction.objects.filter(
+            culture=culture, gouvernorat__isnull=False, rendement_predit_t_ha__isnull=False,
+        ).exclude(classe=Prediction.Classe.NON_FIABLE).exclude(campagne__libelle=campagne_prevision())
+        if pcode := request.query_params.get("pcode"):
+            lignes = lignes.filter(gouvernorat__pcode=pcode)
+        officiel = set(RendementHistorique.objects.filter(culture=culture).values_list("gouvernorat__pcode", "annee"))
+        valeurs = []
+        for p in lignes.select_related("gouvernorat", "campagne").order_by("campagne__date_debut", "gouvernorat__pcode"):
+            annee = p.campagne.date_fin.year  # année de récolte, comme l'historique officiel
+            if (p.gouvernorat.pcode, annee) not in officiel:
+                valeurs.append([p.gouvernorat.pcode, annee, p.rendement_predit_t_ha, p.borne_basse_t_ha,
+                                p.borne_haute_t_ha, p.version_modele])
+        return Response({
+            "culture": culture.code,
+            "colonnes": ["pcode", "annee", "rendement_t_ha", "borne_basse_t_ha", "borne_haute_t_ha", "version_modele"],
+            "valeurs": valeurs,
         })
 
 

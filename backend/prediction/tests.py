@@ -212,6 +212,23 @@ class ApiPredictionTests(DossierModellingMixin, APITestCase):
     def setUp(self):
         self.importer(self.dossier_standard())
 
+    def test_estimations_passees_seulement_sans_chiffre_officiel(self):
+        url = reverse("prediction:passees") + "?culture=ble_dur"
+        self.assertEqual(self.client.get(url).status_code, status.HTTP_401_UNAUTHORIZED)  # réservé aux comptes
+        self.client.force_authenticate(self.agriculteur)
+        reponse = self.client.get(url)
+        self.assertEqual(reponse.status_code, status.HTTP_200_OK)
+        # Seule la campagne passée 2024-2025 (récolte 2025) ; jamais la campagne prévue 2025-2026.
+        self.assertEqual([v[:3] for v in reponse.data["valeurs"]], [["TN31", 2025, 1.1]])
+        self.assertEqual(self.client.get(url + "&pcode=TN21").data["valeurs"], [])
+        # Un chiffre officiel arrive pour cette année : il l'emporte, l'estimation disparaît.
+        RendementHistorique.objects.create(
+            culture=Culture.objects.get(code="ble_dur"), gouvernorat=Gouvernorat.objects.get(pcode="TN31"), annee=2025,
+            campagne=SaisonAgricole.objects.get(libelle="2024-2025"), rendement_t_ha=1.4, source="crda_test",
+        )
+        self.assertEqual(self.client.get(url).data["valeurs"], [])
+        self.assertEqual(self.client.get(reverse("prediction:passees")).status_code, status.HTTP_400_BAD_REQUEST)
+
     def test_catalogue_public_sans_valeurs(self):
         reponse = self.client.get(reverse("prediction:catalogue"))
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)

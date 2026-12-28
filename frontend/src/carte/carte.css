@@ -174,6 +174,10 @@
 .cp .tl-bars button i { display: block; width: 100%; border-radius: 2px 2px 0 0; background: rgba(236, 239, 230, 0.2); transition: background 0.15s; }
 .cp .tl-bars button:hover i { background: rgba(236, 239, 230, 0.45); }
 .cp .tl-bars button.on i { background: #f4ebd6; }
+/* Campagne incomplète : officiel partiel (visiteur) ou complété par le modèle (compte, contour pointillé). */
+.cp .tl-bars button.partiel i { background: repeating-linear-gradient(135deg, rgba(236, 239, 230, 0.16) 0 2px, transparent 2px 4px); }
+.cp .tl-bars button.estime i { background: rgba(236, 239, 230, 0.08); outline: 1px dashed rgba(236, 239, 230, 0.5); outline-offset: -1px; }
+.cp .tl-bars button.estime.on i { background: rgba(244, 235, 214, 0.45); outline-color: #f4ebd6; }
 .cp .tl-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; gap: 6px; }
 @container (max-width: 340px) { .cp .tl-ax span:nth-child(2n) { display: none; } }
 .cp .tl-sep { width: 1px; align-self: stretch; margin: 14px 0; background: var(--line2); }
@@ -191,6 +195,7 @@
 .cp .tip .ar { color: var(--mut); font-size: 14px; }
 .cp .tip .v { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 18px; font-weight: 600; font-family: var(--ft); }
 .cp .tip .s { font-size: 11.5px; color: var(--mut); margin-top: 3px; }
+.cp .tip .s.estime { color: #f4ebd6; font-style: italic; }
 
 /* Fiche région */
 .cp .fiche { top: 82px; right: 14px; bottom: 14px; width: var(--fw); display: flex; flex-direction: column; animation: cp-glisse 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -215,6 +220,9 @@
 .cp .chart { border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--line); padding: 8px 6px 4px; position: relative; }
 .cp .chart svg { display: block; width: 100%; height: auto; }
 .cp .chart .hv { position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--mut); }
+.cp .chart .legende-estime { margin: 4px 4px 2px; font-size: 11px; line-height: 1.4; color: var(--dim); }
+.cp .motif-estime-graph { display: inline-block; width: 16px; height: 0; margin-right: 3px; vertical-align: 3px; border-top: 1.4px dashed #e6e9df; }
+.cp .big.estime { color: rgba(244, 235, 214, 0.8); font-style: italic; }
 .cp .clim { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cp .cc { border-radius: 12px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); padding: 12px; }
 .cp .cc .k { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mut); }
@@ -362,6 +370,7 @@
   color: var(--mut); font-size: 14px; background: #0b110e;
 }
 .cp .aide-legende { margin-top: 8px; font-size: 11.5px; line-height: 1.4; color: var(--dim); }
+.cp .motif-estime { display: inline-block; width: 14px; height: 9px; margin-right: 3px; vertical-align: -1px; border: 1.4px dashed rgba(244, 235, 214, 0.85); border-radius: 2px; }
 .cp .tl-vide { align-self: center; margin: auto; font-size: 12px; color: var(--dim); }
 .cp .tl-pred:disabled { opacity: 0.45; cursor: not-allowed; }/* Culture de niveau « historique » : message à la place de la prévision (fiche région). */
 .cp .sans-modele { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 18px; }

@@ -17,6 +17,7 @@ from exploitations.serializers import ExploitationSerializer
 from meteo.service import MeteoIndisponible, meteo_gouvernorat
 from planning.models import Tache
 from planning.serializers import TacheProposeeSerializer
+from prediction.models import Prediction
 from prediction.selection import campagne_prevision, index_predictions, sigmas
 from referentiels.models import Culture, Gouvernorat
 
@@ -26,6 +27,23 @@ TYPES_TACHE = [code for code, _ in Tache.TYPES]
 MAX_TACHES_PLAN = 25
 MAX_TACHES_LISTE = 60
 ANNEES_HISTORIQUE = 12
+
+
+def estimations_passees(culture, gouvernorat):
+    """Estimations du modèle des campagnes passées sans chiffre officiel (même règle que /api/prediction/passees/)."""
+    officielles = set(RendementHistorique.objects.filter(culture=culture, gouvernorat=gouvernorat)
+                      .values_list("annee", flat=True))
+    lignes = (
+        Prediction.objects.filter(culture=culture, gouvernorat=gouvernorat, rendement_predit_t_ha__isnull=False)
+        .exclude(classe=Prediction.Classe.NON_FIABLE).exclude(campagne__libelle=campagne_prevision())
+        .select_related("campagne").order_by("campagne__date_debut")
+    )
+    return [
+        {"annee_recolte": p.campagne.date_fin.year, "rendement_estime_t_ha": round(p.rendement_predit_t_ha, 2),
+         "intervalle_t_ha": [round(p.borne_basse_t_ha, 2), round(p.borne_haute_t_ha, 2)]
+         if p.borne_basse_t_ha is not None else None}
+        for p in lignes if p.campagne.date_fin.year not in officielles
+    ]
 
 
 def _nullable(schema):
@@ -60,7 +78,9 @@ DEFINITIONS = [
         "name": "historique_rendements",
         "description": (
             "Rendements officiels observés (t/ha) d'une culture dans un gouvernorat, dernières années disponibles, "
-            "et moyenne officielle. Ce sont des faits passés, jamais une prévision."
+            "et moyenne officielle. Ce sont des faits passés, jamais une prévision. Pour les campagnes passées sans "
+            "chiffre officiel publié, donne à part l'estimation du modèle : à citer comme estimation, jamais comme "
+            "un chiffre officiel."
         ),
         "input_schema": {
             "type": "object",
@@ -241,7 +261,7 @@ class Outils:
         if not serie:
             return {"culture": culture_obj.nom, "gouvernorat": gouvernorat.nom, "note": "Aucune donnée officielle."}
         moyenne = moyennes_par_gouvernorat(culture_obj, pcode).get(pcode)
-        return {
+        resultat = {
             "culture": culture_obj.nom,
             "gouvernorat": gouvernorat.nom,
             "moyenne_officielle_t_ha": round(moyenne, 2) if moyenne else None,
@@ -249,6 +269,13 @@ class Outils:
             "dernieres_annees": serie,
             "source": "Données officielles (DGEDA, CRDA)",
         }
+        if estimees := estimations_passees(culture_obj, gouvernorat):
+            resultat["estimations_modele_sans_chiffre_officiel"] = estimees
+            resultat["note_estimations"] = (
+                "Campagnes passées sans statistique officielle publiée : valeur calculée par le modèle avec le climat "
+                "réel. À citer comme « estimation du modèle », jamais comme un rendement observé."
+            )
+        return resultat
 
     def outil_meteo(self, pcode):
         gouvernorat = Gouvernorat.objects.filter(pcode=pcode).first()

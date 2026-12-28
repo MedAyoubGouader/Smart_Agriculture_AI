@@ -11,6 +11,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from .management.commands.preparer_historique_crda import chiffree, minimum_recent
 from .models import RendementHistorique
 
 COLONNES = ["culture", "famille", "gouvernorat", "pcode", "delegation", "niveau", "annee", "saison", "regime",
@@ -84,6 +85,38 @@ class ImportHistoriqueTests(APITestCase):
         self.assertEqual(RendementHistorique.objects.count(), 2)
         self.assertIn("figue_de_barbarie", sortie)
         self.assertEqual(self.valeur("figue_de_barbarie", "TN41", 2020).culture.categorie.code, "arboriculture_fruitiere")
+
+    def test_complements_de_data_processed(self):
+        """Un 2e dossier complète le 1er sans jamais additionner deux sources du même chiffre."""
+        complements = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, complements, ignore_errors=True)
+        self.ecrire("historique_orge.csv", COLONNES, [
+            ligne("orge", "TN16", 2020, 100, 150, famille="cereales"),
+            ligne("orge", "TN17", 2017, 100, 0, famille="cereales", alerte="rendement_nul"),
+        ])
+        with (complements / "historique_cereales_crda.csv").open("w", encoding="utf-8", newline="") as f:
+            ecrivain = csv.writer(f)
+            ecrivain.writerow(COLONNES)
+            ecrivain.writerows([
+                ligne("orge", "TN16", 2020, 999, 999, famille="cereales"),  # déjà dans le 1er dossier : ignorée
+                ligne("orge", "TN16", 2021, 200, 400, famille="cereales"),
+                ligne("orge", "TN17", 2017, 50, 90, famille="cereales"),  # comble une valeur en alerte
+                ligne("orge", "TN42", 2024, 10, 9, famille="cereales", alerte="superficie_hors_plage"),
+            ])
+        call_command("importer_historique", dossier=[self.dossier, complements], stdout=StringIO())
+        self.assertEqual(self.valeur("orge", "TN16", 2020).superficie_ha, 100)
+        self.assertAlmostEqual(self.valeur("orge", "TN16", 2021).rendement_t_ha, 2.0)
+        self.assertAlmostEqual(self.valeur("orge", "TN17", 2017).rendement_t_ha, 1.8)
+        self.assertFalse(RendementHistorique.objects.filter(gouvernorat__pcode="TN42").exists())
+
+    def test_controles_de_la_preparation_crda(self):
+        officiel = {("orge", "TN42", 2000 + i): 60000.0 + 1000 * i for i in range(21)}
+        # Les 20 dernières années seulement : 2001 → 2020, minimum 61 000 ha.
+        self.assertEqual(minimum_recent(officiel, "orge", "TN42"), 61000)
+        self.assertIsNone(minimum_recent(officiel, "orge", "TN43"))
+        self.assertTrue(chiffree({"superficie_ha": 10.0, "production_t": 0.0}))
+        self.assertFalse(chiffree({"superficie_ha": 10.0, "production_t": "  *  "}))
+        self.assertFalse(chiffree({"superficie_ha": float("nan"), "production_t": 1.0}))
 
     def test_vide_puis_recharge(self):
         self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN31", 2010, 100, 5000)])

@@ -20,10 +20,12 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from comptes.models import Utilisateur
+from donnees.models import RendementHistorique
 from exploitations.models import Exploitation
 from planning.models import Tache
+from prediction.models import Prediction
 from prediction.selection import MESSAGE_HISTORIQUE
-from referentiels.models import Culture, Gouvernorat
+from referentiels.models import Culture, Gouvernorat, SaisonAgricole
 
 from .models import Conversation, Message, Proposition
 from .outils import etat_campagnes
@@ -158,6 +160,34 @@ class AssistantTests(APITestCase):
         self.assertIn("dernière prévision disponible", etat["note_previsions"])
         self.assertNotIn("note_previsions", etat_campagnes(date(2026, 6, 1), "2025-2026"))
         self.assertNotIn("note_previsions", etat_campagnes(date(2026, 12, 28), None))
+
+    def test_historique_avec_estimations_a_part(self):
+        ble, beja = Culture.objects.get(code="ble_dur"), Gouvernorat.objects.get(pcode="TN21")
+        passee, prevue = SaisonAgricole.objects.get_or_create(
+            libelle="2023-2024", defaults={"date_debut": date(2023, 9, 1), "date_fin": date(2024, 8, 31)}
+        )[0], SaisonAgricole.objects.get_or_create(
+            libelle="2025-2026", defaults={"date_debut": date(2025, 9, 1), "date_fin": date(2026, 8, 31)}
+        )[0]
+        RendementHistorique.objects.create(culture=ble, gouvernorat=beja, annee=2020,
+                                           campagne=SaisonAgricole.objects.get_or_create(
+                                               libelle="2019-2020",
+                                               defaults={"date_debut": date(2019, 9, 1), "date_fin": date(2020, 8, 31)})[0],
+                                           rendement_t_ha=2.1, superficie_ha=100, production_t=210, source="test")
+        for campagne, valeur in ((passee, 1.8), (prevue, 2.4)):
+            Prediction.objects.create(culture=ble, gouvernorat=beja, campagne=campagne, rendement_predit_t_ha=valeur,
+                                      borne_basse_t_ha=valeur - 0.5, borne_haute_t_ha=valeur + 0.5,
+                                      classe="intermediaire", niveau="regional", version_modele="v_test")
+        faux = FauxClient(
+            reponse(outil("historique_rendements", {"culture": "ble_dur", "pcode": "TN21"}, "t1"), arret="tool_use"),
+            reponse(texte("En 2024, le modèle estime 1,8 t/ha.")),
+        )
+        self.poser(faux)
+        resultat = json.loads(self.resultats_outils(faux.appels[1])[0]["content"])
+        self.assertEqual(resultat["dernieres_annees"], [{"annee_recolte": 2020, "rendement_t_ha": 2.1}])
+        # Seulement la campagne passée sans chiffre officiel, jamais la prévision de la campagne à venir.
+        self.assertEqual(resultat["estimations_modele_sans_chiffre_officiel"],
+                         [{"annee_recolte": 2024, "rendement_estime_t_ha": 1.8, "intervalle_t_ha": [1.3, 2.3]}])
+        self.assertIn("jamais comme un rendement observé", resultat["note_estimations"])
 
     def test_outil_meteo_et_taches(self):
         Tache.objects.create(exploitation=self.ferme, titre="Semer", type="semis", date=self.demain)

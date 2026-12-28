@@ -7,6 +7,7 @@ app_name = "prediction"
 urlpatterns = [
     path("catalogue/", views.CatalogueView.as_view(), name="catalogue"),
     path("carte/", views.CartePredictionView.as_view(), name="carte"),
+    path("passees/", views.EstimationsPasseesView.as_view(), name="passees"),
     path("gouvernorats/<str:pcode>/", views.PredictionsGouvernoratView.as_view(), name="gouvernorat"),
     path("metriques/", views.MetriquesView.as_view(), name="metriques"),
     path("estimation/", views.EstimationView.as_view(), name="estimation"),

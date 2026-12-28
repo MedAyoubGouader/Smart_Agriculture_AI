@@ -2251,6 +2251,13 @@
   width: 18px;
   border-top: 1.5px dotted #b9b39f;
 }
+.ap .legende-graphe .rond-vide {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.6px solid var(--encre);
+  background: #fff;
+}
 .ap .facteurs {
   display: flex;
   flex-direction: column;

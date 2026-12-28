@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
-  CLASSES, COULEURS, MESSAGE_HISTORIQUE, aPrevisionRegionale, campagne, campagnePrevision, classeAffichee,
-  culture as infosCulture, derniereAnnee, estNationale, fmt, historiqueCharge, metrique, moyenne, prediction,
-  predictionNationale, predictionsChargees, sansModele, seriePcode, seuils, signe,
+  CLASSES, COULEURS, MENTION_ESTIMATION, MESSAGE_HISTORIQUE, aPrevisionRegionale, campagne, campagnePrevision,
+  classeAffichee, culture as infosCulture, derniereAnnee, estNationale, estimationsPcode, fmt, historiqueCharge, metrique,
+  moyenne, prediction, predictionNationale, predictionsChargees, sansModele, seriePcode, seuils, signe,
 } from './donnees.js'
 import { BadgeFiabilite, Chargement, Icone } from './elements.jsx'
 
@@ -14,30 +14,38 @@ const HAUT = 12
 const BAS = 22
 const anneePrevue = () => Number(String(campagnePrevision()).slice(5)) || null
 
-// Historique observé du gouvernorat, et (seulement si `pr`) le point de prévision avec son intervalle.
-function Graphique({ serie, m, annee, pr }) {
+// Historique observé du gouvernorat, les estimations du modèle des campagnes passées sans chiffre officiel
+// (`est`, comptes seulement : pointillés et cercles vides), et (seulement si `pr`) la prévision avec son intervalle.
+function Graphique({ serie, m, annee, pr, est }) {
   const [survol, setSurvol] = useState(null)
-  const annees = Object.keys(serie).map(Number).sort((a, b) => a - b)
+  const points = { ...(est ?? {}), ...serie } // l'officiel l'emporte toujours
+  const annees = Object.keys(points).map(Number).sort((a, b) => a - b)
   const anPrevu = pr ? anneePrevue() : null
   const anMin = annees[0]
   const anMax = anPrevu ?? annees.at(-1)
   const cl = pr ? COULEURS[classeAffichee(pr)] ?? '#ECEFE6' : null
-  const mx = Math.max(...annees.map((y) => serie[y].r), pr?.borne_haute_t_ha ?? 0, m ?? 0) * 1.08 || 1
+  const mx = Math.max(...annees.map((y) => points[y].r), pr?.borne_haute_t_ha ?? 0, m ?? 0) * 1.08 || 1
   const X = (y) => G + ((y - anMin) / (anMax - anMin || 1)) * (W - G - D)
   const Y = (v) => HAUT + (1 - v / mx) * (H - HAUT - BAS)
-  const pts = annees.map((y) => `${X(y).toFixed(1)},${Y(serie[y].r).toFixed(1)}`).join(' ')
+  // Segments entre années consécutives : trait plein entre deux valeurs officielles, pointillé dès qu'une estimation.
+  const segment = (a, b) => `M${X(a).toFixed(1)},${Y(points[a].r).toFixed(1)}L${X(b).toFixed(1)},${Y(points[b].r).toFixed(1)}`
+  const paires = annees.slice(1).map((b, i) => [annees[i], b])
+  const plein = paires.filter(([a, b]) => !points[a].estime && !points[b].estime).map(([a, b]) => segment(a, b)).join('')
+  const pointille = paires.filter(([a, b]) => points[a].estime || points[b].estime).map(([a, b]) => segment(a, b)).join('')
+  const estimees = annees.filter((y) => points[y].estime)
   const pas = [0.25, 0.5, 1, 2, 5, 10, 20, 50].find((p) => mx / p <= 6) ?? 100
   const grille = []
   for (let v = 0; v < mx; v += pas) grille.push(v)
   const reperes = [...new Set([0, 1, 2, 3].map((k) => Math.round(anMin + (k * (anMax - anMin)) / 3)))]
-  const anneeMarquee = annee !== 'pred' && serie[annee] ? annee : null
+  const anneeMarquee = annee !== 'pred' && points[annee] ? annee : null
+  const derniere = annees.at(-1)
 
   function bouger(e) {
     const r = e.currentTarget.ownerSVGElement.getBoundingClientRect()
     const x = ((e.clientX - r.left) / r.width) * W
     const y = Math.round(anMin + ((x - G) / (W - G - D)) * (anMax - anMin))
     if (anPrevu && y >= anPrevu - 1) return setSurvol(anPrevu)
-    setSurvol(serie[y] ? y : null)
+    setSurvol(points[y] ? y : null)
   }
 
   return (
@@ -56,11 +64,18 @@ function Graphique({ serie, m, annee, pr }) {
             <text x={G + 4} y={Y(m) - 4} fill="#A9B3A2" fontSize="9.5">moyenne officielle</text>
           </>
         )}
-        <polyline points={pts} fill="none" stroke="#E6E9DF" strokeWidth="1.5" strokeLinejoin="round" />
-        {annees.length < 12 && annees.map((y) => <circle key={y} cx={X(y)} cy={Y(serie[y].r)} r="2" fill="#E6E9DF" />)}
+        <path d={plein} fill="none" stroke="#E6E9DF" strokeWidth="1.5" strokeLinejoin="round" />
+        {pointille && <path d={pointille} fill="none" stroke="#E6E9DF" strokeWidth="1.3" strokeDasharray="2.5 2.5" opacity="0.8" />}
+        {annees.length < 12 && annees.filter((y) => !points[y].estime).map((y) => <circle key={y} cx={X(y)} cy={Y(points[y].r)} r="2" fill="#E6E9DF" />)}
+        {estimees.map((y) => (
+          <g key={y}>
+            {points[y].bb != null && <line x1={X(y)} x2={X(y)} y1={Y(points[y].bh)} y2={Y(points[y].bb)} stroke="rgba(230,233,223,.3)" strokeWidth="1" />}
+            <circle cx={X(y)} cy={Y(points[y].r)} r="2.6" fill="#0E1611" stroke="#E6E9DF" strokeWidth="1.2" />
+          </g>
+        ))}
         {pr && (
           <>
-            <line x1={X(annees.at(-1))} y1={Y(serie[annees.at(-1)].r)} x2={X(anPrevu)} y2={Y(pr.rendement_predit_t_ha)} stroke={cl} strokeDasharray="3 2" strokeWidth="1.5" />
+            <line x1={X(derniere)} y1={Y(points[derniere].r)} x2={X(anPrevu)} y2={Y(pr.rendement_predit_t_ha)} stroke={cl} strokeDasharray="3 2" strokeWidth="1.5" />
             <line x1={X(anPrevu)} x2={X(anPrevu)} y1={Y(pr.borne_haute_t_ha)} y2={Y(pr.borne_basse_t_ha)} stroke={cl} strokeWidth="2" />
             <line x1={X(anPrevu) - 4} x2={X(anPrevu) + 4} y1={Y(pr.borne_haute_t_ha)} y2={Y(pr.borne_haute_t_ha)} stroke={cl} strokeWidth="2" />
             <line x1={X(anPrevu) - 4} x2={X(anPrevu) + 4} y1={Y(pr.borne_basse_t_ha)} y2={Y(pr.borne_basse_t_ha)} stroke={cl} strokeWidth="2" />
@@ -70,7 +85,7 @@ function Graphique({ serie, m, annee, pr }) {
         {anneeMarquee && (
           <>
             <line x1={X(anneeMarquee)} x2={X(anneeMarquee)} y1={HAUT} y2={H - BAS} stroke="rgba(244,235,214,.5)" />
-            <circle cx={X(anneeMarquee)} cy={Y(serie[anneeMarquee].r)} r="3.5" fill="#F4EBD6" />
+            <circle cx={X(anneeMarquee)} cy={Y(points[anneeMarquee].r)} r="3.5" fill="#F4EBD6" />
           </>
         )}
         {reperes.map((y) => (
@@ -82,8 +97,14 @@ function Graphique({ serie, m, annee, pr }) {
       <div className="hv num">
         {survol != null && (survol === anPrevu
           ? `Prévision ${campagnePrevision()} · ${fmt(pr.rendement_predit_t_ha)} t/ha`
-          : `${campagne(survol)} · ${fmt(serie[survol].r)} t/ha`)}
+          : `${campagne(survol)} · ${fmt(points[survol].r)} t/ha${points[survol].estime ? ' · estimation du modèle' : ''}`)}
       </div>
+      {estimees.length > 0 && (
+        <div className="legende-estime">
+          <span className="motif-estime-graph" aria-hidden="true" /> Pointillés et cercles vides : {MENTION_ESTIMATION.toLowerCase()}
+          {' '}(campagnes {campagne(estimees[0])}{estimees.length > 1 ? ` → ${campagne(estimees.at(-1))}` : ''} sans statistique officielle publiée).
+        </div>
+      )}
     </div>
   )
 }
@@ -123,9 +144,11 @@ function CorpsHistorique({ culture, pcode, annee, verrou, onVerrou }) {
   const C = infosCulture(culture)
   if (!historiqueCharge(culture) && C.historique) return <Chargement />
   const serie = seriePcode(culture, pcode)
+  const est = estimationsPcode(culture, pcode)
   const m = moyenne(culture, pcode)
   const y = annee === 'pred' ? derniereAnnee(culture) : annee
   const v = serie?.[y]?.r
+  const e = v == null ? est?.[y] : null
   return (
     <>
       {/* Culture sans modèle : le message prend la place de la prévision (connecté ou non). */}
@@ -138,7 +161,7 @@ function CorpsHistorique({ culture, pcode, annee, verrou, onVerrou }) {
       {!serie ? <SansHistorique C={C} /> : (
         <>
           <div>
-            <div className="lbl">Rendement observé · {C.nom} · {campagne(y)}</div>
+            <div className="lbl">{e ? 'Rendement estimé' : 'Rendement observé'} · {C.nom} · {campagne(y)}</div>
             {v != null ? (
               <>
                 <div className="big num" style={{ marginTop: 8 }}>{fmt(v)}<small>t/ha</small></div>
@@ -146,13 +169,25 @@ function CorpsHistorique({ culture, pcode, annee, verrou, onVerrou }) {
                   {m ? `${signe(((v - m) / m) * 100)} par rapport à la moyenne officielle du gouvernorat (${fmt(m)} t/ha)` : ''}
                 </div>
               </>
+            ) : e ? (
+              <>
+                <div className="big num estime" style={{ marginTop: 8 }}>{fmt(e.r)}<small>t/ha</small></div>
+                <div className="ci num">
+                  Intervalle à 80 % : [{fmt(e.bb)} – {fmt(e.bh)}] t/ha
+                  {m ? ` · ${signe(((e.r - m) / m) * 100)} vs moyenne officielle (${fmt(m)} t/ha)` : ''}
+                </div>
+                <p className="notice" style={{ marginTop: 10 }}>
+                  {MENTION_ESTIMATION} : pas de statistique officielle publiée pour {campagne(y)} dans ce gouvernorat,
+                  valeur calculée par le modèle ({e.version}) avec le climat réel de la campagne.
+                </p>
+              </>
             ) : (
               <p className="notice" style={{ marginTop: 8 }}>Pas de valeur officielle pour cette campagne.</p>
             )}
           </div>
           <div className="sec">
-            <h4>Historique officiel</h4>
-            <Graphique serie={serie} m={m} annee={y} />
+            <h4>{est ? 'Historique officiel et estimations du modèle' : 'Historique officiel'}</h4>
+            <Graphique serie={serie} m={m} annee={y} est={est} />
           </div>
           <DernieresCampagnes serie={serie} m={m} />
         </>
@@ -222,7 +257,7 @@ function CorpsPrevision({ culture, pcode }) {
         {serie && (
           <div className="sec">
             <h4>Historique officiel</h4>
-            <Graphique serie={serie} m={m} annee="pred" />
+            <Graphique serie={serie} m={m} annee="pred" est={estimationsPcode(culture, pcode)} />
           </div>
         )}
       </>
@@ -271,7 +306,7 @@ function CorpsPrevision({ culture, pcode }) {
         <>
           <div className="sec">
             <h4>Historique officiel et prévision</h4>
-            <Graphique serie={serie} m={m} annee="pred" pr={pr} />
+            <Graphique serie={serie} m={m} annee="pred" pr={pr} est={estimationsPcode(culture, pcode)} />
           </div>
           <DernieresCampagnes serie={serie} m={m} />
         </>

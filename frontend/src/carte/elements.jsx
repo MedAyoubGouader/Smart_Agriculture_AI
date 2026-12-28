@@ -1,6 +1,6 @@
 import {
-  CLASSES, NIVEAUX, SEQUENTIELLES, anneesCulture, aPrevisionRegionale, fmt, info, previsionNationale, rampe,
-  seuils, serieNationale, valeursSequentielles,
+  CLASSES, MENTION_ESTIMATION, NIVEAUX, SEQUENTIELLES, anneesCulture, aPrevisionRegionale, fmt, info,
+  previsionNationale, rampe, seuils, serieNationale, serieNationaleEstimee, valeursSequentielles,
 } from './donnees.js'
 
 const TRACES = {
@@ -60,8 +60,8 @@ export function Pastille({ cls, taille = 9, couleur }) {
 
 // Petite courbe nationale observée (production / superficie de tous les gouvernorats) + point de prévision.
 export function MiniCourbe({ culture, w = 120, h = 30 }) {
-  const s = serieNationale(culture)
-  const annees = anneesCulture(culture)
+  const s = { ...serieNationaleEstimee(culture), ...serieNationale(culture) }
+  const annees = anneesCulture(culture).filter((y) => s[y] != null)
   const p = previsionNationale(culture)
   const vals = annees.map((y) => s[y]).concat(p ?? [])
   if (vals.length < 2) return <svg width={w} height={h} aria-hidden="true" />
@@ -127,6 +127,12 @@ export function LegendeSequentielle({ couche, annee, pcodes }) {
         <span style={{ margin: 'auto' }}>{m[1]}</span>
         <span>{fmt(q.max, d)}</span>
       </div>
+      {q.estimes.size > 0 && (
+        <div className="aide-legende">
+          <span className="motif-estime" aria-hidden="true" /> Contour pointillé : {MENTION_ESTIMATION.toLowerCase()}
+          {' '}({q.estimes.size} gouvernorat{q.estimes.size > 1 ? 's' : ''} sans statistique officielle publiée pour cette campagne).
+        </div>
+      )}
     </div>
   )
 }

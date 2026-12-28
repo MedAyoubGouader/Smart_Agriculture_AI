@@ -3,6 +3,9 @@
  * - catalogue des cultures (public)                     GET /api/prediction/catalogue/
  * - historique officiel d'une culture (public)          GET /api/donnees/series/?culture=
  * - prévisions de la campagne à venir (compte requis)   GET /api/prediction/carte/?culture=
+ * - estimations du modèle pour les campagnes passées SANS chiffre officiel (compte requis)
+ *                                                       GET /api/prediction/passees/?culture=
+ *   Jamais mélangées à l'observé : marquées « estime » et dessinées à part (contour pointillé).
  *
  * Les données sont gardées dans un petit magasin partagé ; `useDonnees()` fait redessiner un composant
  * quand une réponse arrive. Toutes les valeurs sont indexées par le code de gouvernorat (pcode).
@@ -20,6 +23,9 @@ export const NIVEAUX = { 3: 'Prévision régionale', 2: 'Prévision régionale i
 export { MESSAGE_HISTORIQUE } from '../messages.js'
 export const INDICATEURS = { yield: 'Rendement prédit', anom: 'Écart à la moyenne', risk: 'Risque de faible rendement', hist: 'Moyenne historique' }
 export const NB_ANNEES_FRISE = 25
+// Une campagne est « complète » quand au moins cette part des gouvernorats habituels a un chiffre officiel.
+export const COUVERTURE_MIN = 0.5
+export const MENTION_ESTIMATION = 'Estimation du modèle, pas un chiffre officiel'
 export const SEUILS_DEFAUT = { confiance: 0.8, classe_pct: 10, faible: 0.8 }
 
 export const fmt = (v, d) => {
@@ -31,7 +37,7 @@ export const normaliser = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 export const signe = (v, d = 0) => (v == null ? '—' : (v >= 0 ? '+' : '−') + fmt(Math.abs(v), d) + ' %')
 
 // ---- Magasin -------------------------------------------------------------------------------------
-const etat = { pret: false, erreur: null, codes: [], cultures: {}, campagne: null, historique: {}, predictions: {} }
+const etat = { pret: false, erreur: null, codes: [], cultures: {}, campagne: null, historique: {}, predictions: {}, estimations: {} }
 const enCours = new Map()
 const abonnes = new Set()
 let version = 0
@@ -88,13 +94,33 @@ function chargerHistorique(code) {
       if (s == null || prod == null) t.complet = false
       else { t.prod += prod; t.sup += s }
     })
-    // Rendement national d'une année = production totale / superficie totale des gouvernorats observés.
+    // Rendement national d'une année = production totale / superficie totale des gouvernorats observés,
+    // seulement si l'année est complète : avec 2 ou 3 gouvernorats, ce ne serait pas un chiffre national.
+    const nMax = Math.max(0, ...Object.values(parAnnee).map((t) => t.n))
     const national = {}
-    Object.entries(parAnnee).forEach(([a, t]) => { national[a] = t.complet && t.sup ? t.prod / t.sup : t.somme / t.n })
+    const couverture = {}
+    Object.entries(parAnnee).forEach(([a, t]) => {
+      couverture[a] = t.n
+      if (t.n >= COUVERTURE_MIN * nMax) national[a] = t.complet && t.sup ? t.prod / t.sup : t.somme / t.n
+    })
+    // Superficie moyenne officielle de chaque gouvernorat : poids d'une estimation dans le total national.
+    const surfaces = {}
+    Object.entries(valeurs).forEach(([p, ans]) => {
+      const s = Object.values(ans).map((o) => o.s).filter((v) => v != null)
+      if (s.length) surfaces[p] = s.reduce((t, v) => t + v, 0) / s.length
+    })
     etat.historique[code] = {
-      valeurs, moyennes: d.moyennes, national,
+      valeurs, moyennes: d.moyennes, national, couverture, surfaces,
       annees: Object.keys(parAnnee).map(Number).sort((a, b) => a - b),
     }
+  })
+}
+
+function chargerEstimations(code) {
+  return charger('e:' + code, () => api.get('/prediction/passees/', { params: { culture: code } }), (d) => {
+    const parGouv = {}
+    d.valeurs.forEach(([p, annee, r, bb, bh, version]) => { (parGouv[p] ??= {})[annee] = { r, bb, bh, version, estime: true } })
+    etat.estimations[code] = parGouv
   })
 }
 
@@ -114,6 +140,7 @@ export function assurer(codes, prevision) {
     if (!c) return
     if (c.historique && !etat.historique[code]) chargerHistorique(code)
     if (prevision && c.prevision && !etat.predictions[code]) chargerPredictions(code)
+    if (prevision && c.prevision && !etat.estimations[code]) chargerEstimations(code)
   })
 }
 
@@ -137,6 +164,10 @@ export const cultureParDefaut = () => etat.codes.find(aPrevisionRegionale) ?? et
 export const autreCulture = (code, filtre = aPrevisionRegionale) => etat.codes.find((c) => c !== code && filtre(c)) ?? code
 
 export const observe = (code, p, annee) => etat.historique[code]?.valeurs[p]?.[annee]
+/** Estimation du modèle pour une campagne passée sans chiffre officiel (comptes seulement), sinon undefined. */
+export const estimation = (code, p, annee) => (observe(code, p, annee) ? undefined : etat.estimations[code]?.[p]?.[annee])
+/** Observé, ou à défaut l'estimation du modèle (marquée `estime: true`). */
+export const observeOuEstime = (code, p, annee) => observe(code, p, annee) ?? estimation(code, p, annee)
 export const moyenne = (code, p) => etat.historique[code]?.moyennes[p]
 export const prediction = (code, p) => etat.predictions[code]?.gouv[p]
 export const predictionNationale = (code) => etat.predictions[code]?.nationale
@@ -144,14 +175,53 @@ export const metrique = (code) => etat.predictions[code]?.metrique
 export const seuils = (code) => etat.predictions[code]?.seuils ?? SEUILS_DEFAUT
 export const classeAffichee = (pr) => (pr && pr.rendement_predit_t_ha != null ? CLASSE_API[pr.classe] ?? 'na' : 'na')
 
-/** Années observées d'une culture (les NB_ANNEES_FRISE dernières, pour la frise). */
+/** Années de la frise : les NB_ANNEES_FRISE dernières, observées ou (connecté) estimées par le modèle. */
 export function anneesCulture(code) {
-  const a = etat.historique[code]?.annees ?? []
-  return a.slice(-NB_ANNEES_FRISE)
+  const a = new Set(etat.historique[code]?.annees ?? [])
+  Object.values(etat.estimations[code] ?? {}).forEach((ans) => Object.keys(ans).forEach((y) => a.add(Number(y))))
+  return [...a].sort((x, y) => x - y).slice(-NB_ANNEES_FRISE)
 }
-export const derniereAnnee = (code) => etat.historique[code]?.annees.at(-1) ?? null
+/** Dernière campagne complète (assez de gouvernorats observés) : campagne montrée par défaut. */
+export function derniereAnnee(code) {
+  const h = etat.historique[code]
+  if (!h) return null
+  return [...h.annees].reverse().find((y) => h.national[y] != null) ?? h.annees.at(-1) ?? null
+}
+/** Nombre de gouvernorats avec un chiffre officiel une année donnée. */
+export const couverture = (code, annee) => etat.historique[code]?.couverture[annee] ?? 0
 export const serieNationale = (code) => etat.historique[code]?.national ?? {}
+/**
+ * Valeur nationale des campagnes incomplètes, avec les estimations du modèle là où l'officiel manque
+ * (moyenne pondérée par la superficie officielle : réelle si observée, moyenne du gouvernorat sinon).
+ * { annee: valeur } ; seulement pour un compte (sans estimations chargées : vide).
+ */
+export function serieNationaleEstimee(code) {
+  return memo('nat-est|' + code, () => {
+    const h = etat.historique[code]
+    const e = etat.estimations[code]
+    const out = {}
+    if (!h || !e) return out
+    anneesCulture(code).forEach((y) => {
+      if (h.national[y] != null) return
+      let somme = 0
+      let poids = 0
+      const ajouter = (r, w) => { if (r != null && w) { somme += r * w; poids += w } }
+      Object.keys(h.surfaces).forEach((p) => {
+        const o = h.valeurs[p]?.[y]
+        if (o) ajouter(o.r, o.s ?? h.surfaces[p])
+        else ajouter(e[p]?.[y]?.r, h.surfaces[p])
+      })
+      if (poids) out[y] = somme / poids
+    })
+    return out
+  })
+}
 export const seriePcode = (code, p) => etat.historique[code]?.valeurs[p] ?? null
+/** Vrai si au moins un gouvernorat n'a qu'une estimation du modèle pour cette campagne passée. */
+export const aDesEstimations = (code, annee) =>
+  Object.keys(etat.estimations[code] ?? {}).some((p) => estimation(code, p, annee))
+/** Estimations du modèle d'un gouvernorat pour les campagnes passées sans chiffre officiel ({ annee: {r, bb, bh} }). */
+export const estimationsPcode = (code, p) => etat.estimations[code]?.[p] ?? null
 
 /** Valeur nationale prévue : celle du modèle national, sinon la moyenne des gouvernorats prévus. */
 export function previsionNationale(code) {
@@ -187,28 +257,34 @@ export const estSequentielle = (l, annee) => l.kind === 'hist' || (l.kind === 'p
 function mesure(l, p, annee) {
   if (l.kind === 'pred' && l.ind === 'hist') return { metric: 'moyenne', v: moyenne(l.crop, p) }
   const y = l.kind === 'hist' ? anneeHistorique(l.crop, annee) : annee
-  const o = observe(l.crop, p, y)
   if (l.kind === 'pred') {
+    // Couche de prévision sur une campagne passée : l'officiel, ou à défaut l'estimation du modèle (comptes).
+    // Les couches « Historique officiel » (kind 'hist') ne montrent jamais d'estimation.
+    const o = observeOuEstime(l.crop, p, y)
+    const estime = Boolean(o?.estime)
     if (l.ind === 'anom') {
       const m = moyenne(l.crop, p)
-      return { metric: 'ecart', v: o && m ? ((o.r - m) / m) * 100 : null }
+      return { metric: 'ecart', v: o && m ? ((o.r - m) / m) * 100 : null, estime }
     }
-    return { metric: 'rendement', v: o?.r }
+    return { metric: 'rendement', v: o?.r, estime }
   }
+  const o = observe(l.crop, p, y)
   return { metric: l.metric, v: o ? { rendement: o.r, superficie: o.s, production: o.p }[l.metric] : null }
 }
 
 export function valeursSequentielles(l, annee, pcodes) {
   return memo(`seq|${l.kind}|${l.crop}|${l.metric}|${l.ind}|${annee}`, () => {
     const out = {}
+    const estimes = new Set()
     let metric = l.metric ?? 'rendement'
     pcodes.forEach((p) => {
       const m = mesure(l, p, annee)
       metric = m.metric
       out[p] = m.v ?? null
+      if (m.estime && m.v != null) estimes.add(p)
     })
     const vs = Object.values(out).filter((v) => v != null)
-    return { out, metric, min: vs.length ? Math.min(...vs) : 0, max: vs.length ? Math.max(...vs) : 1 }
+    return { out, estimes, metric, min: vs.length ? Math.min(...vs) : 0, max: vs.length ? Math.max(...vs) : 1 }
   })
 }
 
@@ -241,7 +317,11 @@ export function info(l, p, annee, pcodes) {
   const min = l.echelle?.min ?? q.min
   const max = l.echelle?.max ?? q.max
   const txt = q.metric === 'ecart' ? signe(v) : fmt(v, unite === 't/ha' ? 2 : 0) + ' ' + unite
-  return { v, color: rampe(nomRampe, (v - min) / (max - min || 1)), txt, lab, neutre: true }
+  const estime = q.estimes.has(p)
+  return {
+    v, color: rampe(nomRampe, (v - min) / (max - min || 1)), txt, neutre: true, estime,
+    lab: estime ? (q.metric === 'ecart' ? 'Écart estimé à la moyenne' : 'Rendement estimé') : lab,
+  }
 }
 
 export const aUneCarte = (l) => l.kind === 'admin' || l.kind === 'hist' || (l.kind === 'pred' && aPrevisionRegionale(l.crop))
@@ -251,7 +331,12 @@ export function titreCouche(l, annee) {
   if (l.kind === 'pred') {
     if (l.ind === 'hist') return ['Moyenne historique', nom + ' · rendement moyen observé']
     const prevu = annee === 'pred'
-    const t = { yield: prevu ? 'Rendement prédit' : 'Rendement observé', anom: prevu ? 'Écart prévu à la moyenne' : 'Écart observé à la moyenne', risk: 'Risque de faible rendement' }[l.ind]
+    const estime = !prevu && aDesEstimations(l.crop, annee)
+    const t = {
+      yield: prevu ? 'Rendement prédit' : estime ? 'Rendement observé ou estimé' : 'Rendement observé',
+      anom: prevu ? 'Écart prévu à la moyenne' : estime ? 'Écart à la moyenne (observé ou estimé)' : 'Écart observé à la moyenne',
+      risk: 'Risque de faible rendement',
+    }[l.ind]
     return [t, nom + ' · ' + campagne(annee)]
   }
   if (l.kind === 'admin') return ['Limites administratives', 'Gouvernorats · 24 unités']

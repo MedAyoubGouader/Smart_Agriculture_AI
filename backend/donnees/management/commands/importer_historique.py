@@ -1,12 +1,15 @@
 """
-python manage.py importer_historique [--dossier CHEMIN] [--simulation]
+python manage.py importer_historique [--dossier CHEMIN ...] [--simulation]
 
-Vide puis recharge la table des rendements officiels passés à partir de data/modelling/data/.
+Vide puis recharge la table des rendements officiels passés à partir de data/modelling/ (sorties de Colab) puis
+de data/processed/ (compléments préparés, ex. historique_cereales_crda.csv par preparer_historique_crda).
 Les fichiers sont découverts automatiquement : tout CSV dont l'en-tête contient au moins
 culture, pcode, annee et rendement_t_ha (ex. cereales_propre.csv, historique_<culture>.csv).
 
 Règles (aucune n'est propre à une culture) :
 - une ligne dont la colonne « alerte » n'est pas vide est ignorée (ni affichée, ni utilisée dans un calcul) ;
+- une culture × gouvernorat × année vient d'un seul dossier : le premier qui la contient (data/modelling/ avant
+  data/processed/), pour ne jamais additionner deux sources du même chiffre ;
 - pour une culture × gouvernorat × année, on prend les lignes au niveau gouvernorat, sinon la somme des
   délégations ;
 - dans chaque saison, la ligne « tous_regimes » quand elle existe, sinon la somme des régimes
@@ -62,17 +65,21 @@ class Command(BaseCommand):
     help = "Vide puis recharge les rendements officiels passés (historique de la carte) depuis data/modelling/."
 
     def add_arguments(self, parser):
-        parser.add_argument("--dossier", type=Path, default=settings.MODELLING_DIR,
-                            help="Dossier des sorties de Colab (défaut : MODELLING_DIR).")
+        parser.add_argument("--dossier", type=Path, nargs="+", default=[settings.MODELLING_DIR, settings.PROCESSED_DIR],
+                            help="Dossiers lus dans l'ordre de priorité (défaut : MODELLING_DIR puis PROCESSED_DIR).")
         parser.add_argument("--simulation", action="store_true",
                             help="Vérifie les fichiers et affiche le bilan sans rien enregistrer.")
 
     def handle(self, *args, dossier, simulation, **options):
-        if not dossier.is_dir():
-            raise CommandError(f"Dossier introuvable : {dossier}")
-        fichiers = fichiers_historique(dossier)
+        dossiers = [dossier] if isinstance(dossier, (str, Path)) else list(dossier)
+        dossiers = [Path(d) for d in dossiers]
+        if not dossiers[0].is_dir():
+            raise CommandError(f"Dossier introuvable : {dossiers[0]}")
+        # Rang de priorité de chaque fichier = rang de son dossier (un dossier facultatif absent est ignoré).
+        rangs = {f: rang for rang, d in enumerate(dossiers) if d.is_dir() for f in fichiers_historique(d)}
+        fichiers = list(rangs)
         if not fichiers:
-            raise CommandError(f"Aucun fichier d'historique dans {dossier}.")
+            raise CommandError(f"Aucun fichier d'historique dans {dossiers[0]}.")
 
         with transaction.atomic():
             ref = Referentiels()
@@ -94,10 +101,13 @@ class Command(BaseCommand):
                         continue
                     culture = ref.culture(ligne["culture"], ligne.get("famille", ""))
                     gouvernorat = ref.gouvernorat(ligne["pcode"], ou)
-                    groupes[(culture.code, gouvernorat.pcode, annee)].append({**ligne, "_source": fichier.stem})
+                    groupes[(culture.code, gouvernorat.pcode, annee)].append(
+                        {**ligne, "_source": fichier.stem, "_rang": rangs[fichier]})
 
             objets = []
             for (code, pcode, annee), lignes in groupes.items():
+                premier = min(l["_rang"] for l in lignes)
+                lignes = [l for l in lignes if l["_rang"] == premier]
                 superficie, production, rendement = agreger(lignes)
                 sources = sorted({(l.get("source") or l["_source"]).strip() for l in lignes})
                 objets.append(RendementHistorique(
