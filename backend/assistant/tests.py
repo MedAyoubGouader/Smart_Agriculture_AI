@@ -6,7 +6,7 @@ change qu'à l'acceptation), historique renvoyé à l'identique, erreurs du serv
 
 import copy
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from io import StringIO
 from types import SimpleNamespace
 from unittest import mock
@@ -26,6 +26,7 @@ from prediction.selection import MESSAGE_HISTORIQUE
 from referentiels.models import Culture, Gouvernorat
 
 from .models import Conversation, Message, Proposition
+from .outils import etat_campagnes
 
 
 def texte(t):
@@ -149,6 +150,14 @@ class AssistantTests(APITestCase):
         envoye = json.dumps(faux.appels, ensure_ascii=False)
         for prive in ("Domaine Ben Amine", "Vergers", "amine.secret@example.com", "Amine", "Ferme Salma"):
             self.assertNotIn(prive, envoye)
+
+    def test_campagne_des_previsions(self):
+        # Le 28/12/2026, la campagne en cours est 2026-2027 : des prévisions 2025-2026 sont « la dernière disponible ».
+        etat = etat_campagnes(date(2026, 12, 28), "2025-2026")
+        self.assertEqual(etat["campagne_en_cours"], "2026-2027")
+        self.assertIn("dernière prévision disponible", etat["note_previsions"])
+        self.assertNotIn("note_previsions", etat_campagnes(date(2026, 6, 1), "2025-2026"))
+        self.assertNotIn("note_previsions", etat_campagnes(date(2026, 12, 28), None))
 
     def test_outil_meteo_et_taches(self):
         Tache.objects.create(exploitation=self.ferme, titre="Semer", type="semis", date=self.demain)

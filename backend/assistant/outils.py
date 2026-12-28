@@ -224,7 +224,9 @@ class Outils:
                 "superficie_ha": float(e.superficie_ha),
                 "prevision": prevision,
             })
-        return {"exploitations": resultat} if resultat else {"exploitations": [], "note": "Aucune exploitation enregistrée."}
+        if not resultat:
+            return {"exploitations": [], "note": "Aucune exploitation enregistrée."}
+        return {**etat_campagnes(timezone.localdate(), campagne_prevision()), "exploitations": resultat}
 
     def outil_historique_rendements(self, culture, pcode):
         culture_obj = Culture.objects.filter(code=culture).first()
@@ -346,6 +348,22 @@ class Outils:
             "statut": "en_attente",
             "note": "Modifications affichées à l'agriculteur, à accepter ou refuser. Rien n'est encore appliqué.",
         }
+
+
+def etat_campagnes(jour, campagne_des_previsions):
+    """Campagne en cours et campagne des prévisions importées, avec une note si les prévisions sont plus anciennes.
+
+    Les prévisions viennent des fichiers des modèles : tant qu'aucun fichier ne couvre la campagne en cours, la plus
+    récente est citée comme « dernière prévision disponible », jamais comme celle de la campagne en cours.
+    """
+    en_cours, _ = campagne_du_jour(jour)
+    etat = {"campagne_en_cours": en_cours, "campagne_des_previsions": campagne_des_previsions}
+    if campagne_des_previsions and campagne_des_previsions < en_cours:
+        etat["note_previsions"] = (
+            f"Les prévisions portent sur la campagne {campagne_des_previsions} : c'est la dernière prévision disponible. "
+            f"Aucune prévision n'existe encore pour la campagne en cours ({en_cours})."
+        )
+    return etat
 
 
 def campagne_du_jour(jour):

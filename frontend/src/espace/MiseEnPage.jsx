@@ -4,7 +4,7 @@ import { useAuth } from '../auth/useAuth.js'
 import BulleAssistant from './BulleAssistant.jsx'
 import { Icone } from './icones.jsx'
 import PanneauExploitation from './PanneauExploitation.jsx'
-import { useCampagne } from './predictions.js'
+import { libellePrevision, useCampagne } from './predictions.js'
 import './espace.css'
 
 // Navigation selon le rôle. La carte reste la page d'accueil (mode prévision une fois connecté).
@@ -96,7 +96,7 @@ export default function MiseEnPage() {
         <div className="lat-liens">{liens('lat-lien')}</div>
         <div className="lat-espace" />
         <div className="lat-note lat-texte">
-          <b>{estAdmin ? 'Administration' : `Campagne ${campagne}`}</b>
+          <b>{estAdmin ? 'Administration' : `Prévisions ${libellePrevision(campagne)}`}</b>
           {estAdmin
             ? 'Prévisions et scores importés depuis les fichiers des modèles (data/modelling).'
             : 'Estimations de modèles statistiques, non des garanties.'}

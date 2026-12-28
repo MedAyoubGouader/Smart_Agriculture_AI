@@ -3635,3 +3635,14 @@
     display: none;
   }
 }
+
+/* Information (sans gravité) : ex. prévisions plus anciennes que la campagne en cours. */
+.ap .bandeau-info {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--olive-pale);
+  color: var(--olive-fonce);
+  font-size: 13.5px;
+  line-height: 1.5;
+}

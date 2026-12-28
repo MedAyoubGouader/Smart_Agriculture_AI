@@ -8,7 +8,7 @@ import { depuis, fmt, fmtHa, pluriel, semaineEnCours } from './format.js'
 import { Icone } from './icones.jsx'
 import { traceCulture } from './traces.js'
 import MiniCarte from './MiniCarte.jsx'
-import { SEUIL_RISQUE, predictionExploitation, useCampagne } from './predictions.js'
+import { SEUIL_RISQUE, campagneDuJour, libellePrevision, predictionExploitation, useCampagne } from './predictions.js'
 
 export function Indicateur({ icone, titre, valeur, unite, sous }) {
   return (
@@ -65,7 +65,7 @@ export default function TableauDeBord() {
     <div className="page">
       <div className="page-tete">
         <div className="flex">
-          <div className="sur-titre">Campagne {CAMPAGNE} · {semaineEnCours()}</div>
+          <div className="sur-titre">Campagne {campagneDuJour()} · {semaineEnCours()}</div>
           <h1>Bonjour {prenom}</h1>
         </div>
         <Link to="/" className="btn-sec"><Icone nom="carte" taille={18} />Ouvrir la carte</Link>
@@ -102,7 +102,7 @@ export default function TableauDeBord() {
           {chargement && <p className="sec-vide">Chargement…</p>}
           {!chargement && !exploitations.length && (
             <div className="sec-vide">
-              <p>Aucune exploitation pour le moment. Ajoutez-en une pour obtenir la prédiction de rendement de la campagne {CAMPAGNE}.</p>
+              <p>Aucune exploitation pour le moment. Ajoutez-en une pour obtenir la prédiction de rendement de la campagne {libellePrevision(CAMPAGNE)}.</p>
               <button type="button" className="btn-or petit" onClick={() => ouvrirPanneau()}><Icone nom="plus" taille={16} epaisseur={1.8} />Ajouter une exploitation</button>
             </div>
           )}

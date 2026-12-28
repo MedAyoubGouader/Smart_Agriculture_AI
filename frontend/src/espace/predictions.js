@@ -26,6 +26,20 @@ export const NIVEAUX = {
   historique: 'Historique seulement',
 }
 
+/** Campagne agricole en cours (septembre → août), ex. « 2026-2027 » le 28 décembre 2026. */
+export function campagneDuJour(date = new Date()) {
+  const debut = date.getMonth() >= 8 ? date.getFullYear() : date.getFullYear() - 1
+  return `${debut}-${debut + 1}`
+}
+
+/** Prévisions plus anciennes que la campagne en cours (aucun fichier de prévisions pour celle-ci). */
+export const previsionAncienne = (campagne, date = new Date()) =>
+  /^\d{4}-\d{4}$/.test(campagne ?? '') && campagne < campagneDuJour(date)
+
+/** « 2025-2026 (dernière disponible) » tant que les prévisions de la campagne en cours n'existent pas. */
+export const libellePrevision = (campagne, date = new Date()) =>
+  previsionAncienne(campagne, date) ? `${campagne} (dernière disponible)` : (campagne ?? '…')
+
 /** Campagne prévue (lue dans le catalogue des prévisions), ex. « 2025-2026 ». */
 export function useCampagne() {
   useDonnees()

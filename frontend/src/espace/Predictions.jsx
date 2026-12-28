@@ -9,7 +9,7 @@ import {
 } from './donnees.js'
 import { fmt, fmtHa, fmtProduction } from './format.js'
 import { Icone } from './icones.jsx'
-import { CLASSES, NIVEAUX } from './predictions.js'
+import { CLASSES, NIVEAUX, libellePrevision } from './predictions.js'
 import { traceCulture } from './traces.js'
 
 // Classe renvoyée par l'API → couleurs de l'espace connecté.
@@ -119,7 +119,7 @@ export default function Predictions() {
     <div className="page">
       <div className="page-tete">
         <div className="flex">
-          <div className="sur-titre">Prédictions · campagne {possibles?.campagne ?? '…'}</div>
+          <div className="sur-titre">Prédictions · campagne {libellePrevision(possibles?.campagne)}</div>
           <h1>Nouvelle prédiction</h1>
         </div>
         <ol className="etapes-pred">

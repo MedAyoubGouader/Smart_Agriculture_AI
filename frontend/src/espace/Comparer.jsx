@@ -10,7 +10,7 @@ import {
 import { useExploitations, usePrevisionsGouvernorat, useReferentiels } from './donnees.js'
 import { fmt, fmtHa, fmtProduction, production } from './format.js'
 import { Icone } from './icones.jsx'
-import { CLASSES, NIVEAUX } from './predictions.js'
+import { CLASSES, NIVEAUX, libellePrevision } from './predictions.js'
 import { Pastille } from './TableauDeBord.jsx'
 import { traceCulture } from './traces.js'
 
@@ -95,7 +95,7 @@ export default function Comparer() {
     <div className="page">
       <div className="page-tete">
         <div className="flex">
-          <div className="sur-titre">Campagne {campagne} · prévision et historique officiel</div>
+          <div className="sur-titre">Campagne {libellePrevision(campagne)} · prévision et historique officiel</div>
           <h1>Comparer des cultures</h1>
         </div>
       </div>

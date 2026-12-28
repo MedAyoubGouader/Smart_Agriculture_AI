@@ -1,7 +1,7 @@
 import { useMetriques } from './donnees.js'
 import { fmt, pluriel } from './format.js'
 import { Icone } from './icones.jsx'
-import { NIVEAUX } from './predictions.js'
+import { NIVEAUX, campagneDuJour, libellePrevision, previsionAncienne } from './predictions.js'
 import { Indicateur } from './TableauDeBord.jsx'
 
 const dateHeure = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -17,12 +17,18 @@ export default function Modeles() {
     <div className="page">
       <div className="page-tete">
         <div className="flex">
-          <div className="sur-titre">Campagne prévue {d?.campagne ?? '…'}</div>
+          <div className="sur-titre">Campagne prévue {libellePrevision(d?.campagne)}</div>
           <h1>Modèles et prédictions</h1>
         </div>
       </div>
 
       {erreur && <p className="bandeau-err">Serveur injoignable : les scores des modèles n'ont pas pu être chargés.</p>}
+      {previsionAncienne(d?.campagne) && (
+        <p className="bandeau-info">
+          La campagne en cours est {campagneDuJour()} : les prévisions importées ({d.campagne}) sont les dernières disponibles.
+          Déposez les fichiers de prévisions {campagneDuJour()} dans data/modelling puis relancez la commande importer_predictions.
+        </p>
+      )}
 
       <div className="kpis">
         <Indicateur icone="courbe" titre="Cultures prévues" valeur={d ? metriques.length : '—'} sous={d ? 'un modèle par culture (céréales : modèle commun)' : ' '} />
