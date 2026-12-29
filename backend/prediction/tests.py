@@ -9,6 +9,7 @@ import math
 import shutil
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from io import StringIO
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from unittest.mock import patch
 
 from comptes.models import Utilisateur
 from donnees.models import RendementHistorique
@@ -29,7 +31,6 @@ from referentiels.models import Culture, Gouvernorat, SaisonAgricole
 from . import calculs, service
 from .management.commands.importer_predictions import COLONNES_METRIQUES, COLONNES_PREDICTIONS
 from .models import ImportPredictions, MetriqueModele, Prediction
-from .selection import MESSAGE_HISTORIQUE
 from .service.climat_mensuel import CLIMAT
 
 
@@ -200,6 +201,7 @@ class ImportTests(DossierModellingMixin, APITestCase):
                 self.assertEqual(Prediction.objects.count(), 5)  # rien n'a changé
 
 
+@patch("prediction.service.codes_actifs", new=lambda: ["ble_dur","lentille","agrumes"])
 class ApiPredictionTests(DossierModellingMixin, APITestCase):
     @classmethod
     def setUpTestData(cls):
@@ -277,9 +279,9 @@ class ApiPredictionTests(DossierModellingMixin, APITestCase):
         self.assertEqual(self.client.get(url).status_code, status.HTTP_403_FORBIDDEN)
         self.client.force_authenticate(self.admin)
         reponse = self.client.get(url)
-        ble = next(m for m in reponse.data["metriques"] if m["culture"] == "ble_dur")
-        self.assertTrue(ble["bat_reference"])
-        self.assertEqual(ble["nombre_predictions"], 2)
+        # Des scores sans fichiers exécutables ne sont pas des déploiements.
+        with tempfile.TemporaryDirectory() as vide, override_settings(MODELLING_DIR=Path(vide)):
+            self.assertEqual(self.client.get(url).data["metriques"], [])
         self.assertEqual(reponse.data["dernier_import"]["nombre_predictions"], 5)
 
     def test_prediction_des_exploitations(self):
@@ -373,6 +375,21 @@ class DossierModelesMixin(DossierModellingMixin):
 
 
 class ServicePredictionTests(DossierModelesMixin, APITestCase):
+    def test_verification_groupee_et_isolement_zone_invalide(self):
+        modele = Mock(spec=service.ModeleSaisonnier)
+        modele.empreinte = "test"
+        entrees = {p: Mock(valeurs={"pcode": p}) for p in ("TN11", "TN12")}
+        with patch("prediction.service.charger_modele") as charger:
+            lot = charger.return_value
+            lot.feature_names_in_ = ["pcode"]
+            lot.predict.return_value = [2, 3]
+            self.assertEqual(service._tester_entrees(modele, "test", "fichier", entrees), ["TN11", "TN12"])
+            lot.predict.assert_called_once()
+            modele.predire.assert_not_called()
+            lot.predict.return_value = [math.nan, 3]
+            modele.predire.side_effect = [service.Indisponible("prévision invalide"), 3]
+            self.assertEqual(service._tester_entrees(modele, "test", "fichier", entrees), ["TN12"])
+
     @classmethod
     def setUpTestData(cls):
         call_command("charger_referentiels", stdout=StringIO())
@@ -491,8 +508,7 @@ class ServicePredictionTests(DossierModelesMixin, APITestCase):
 
     def test_culture_sans_modele(self):
         reponse = self.formulaire("agrumes", "TN31")
-        self.assertFalse(reponse.data["disponible"])
-        self.assertIn("historique", reponse.data["motif"])
+        self.assertEqual(reponse.status_code, 400)
         self.assertEqual(self.estimer(culture="inconnue", gouvernorat="TN31").status_code, 400)
 
 
@@ -515,11 +531,30 @@ class CoherenceModelesTests(DossierModellingMixin, APITestCase):
     def test_service_redonne_les_fichiers(self):
         campagne = service.campagne_prevision()
         ecarts = []
+        indices = 0
+        disponibles = {c["culture"]: c["gouvernorats"] for c in service.interrogeables()}
         for m in service.modeles():
-            for code in m.cultures():
+            for code in m.cultures() & disponibles.keys():
                 culture = Culture.objects.get(code=code)
                 for pcode in m.gouvernorats(code):
                     carte = Prediction.objects.filter(culture=culture, gouvernorat__pcode=pcode, campagne__libelle=campagne).first()
+                    if isinstance(m, service.ModeleSaisonnier):
+                        self.assertIsNotNone(carte)
+                        g = Gouvernorat.objects.get(pcode=pcode)
+                        entree = m.entree(code, g, {}, None, service.annee_de_recolte(campagne))
+                        self.assertTrue(math.isfinite(m.predire(code, entree)))
+                        r = service.estimer(culture, g, superficie=2)
+                        self.assertEqual(r["version_modele"], m.version)
+                        ligne = m.lignes[code, pcode]
+                        if m.indice:
+                            self.assertIsNone(carte.rendement_predit_t_ha)
+                            self.assertIsNone(r["production_t"])
+                            self.assertEqual(r["ecart_carte_pct"], float(ligne["ecart_moyenne_pct"]))
+                            indices += 1
+                        else:
+                            self.assertEqual(carte.rendement_predit_t_ha, float(ligne["rendement_predit_t_ha"]))
+                            ecarts.append((abs(r["rendement_predit_t_ha"] - carte.rendement_predit_t_ha), code, pcode))
+                        continue
                     if carte is None or carte.rendement_predit_t_ha is None:
                         continue
                     g = Gouvernorat.objects.get(pcode=pcode)
@@ -529,12 +564,13 @@ class CoherenceModelesTests(DossierModellingMixin, APITestCase):
                                for _, x in m._contextes(code, pcode)]
                         valeur = sum(v * w for v, w in cas) / sum(w for _, w in cas)
                     else:
-                        if math.isnan(m.lignes[(code, pcode)].get("part_irriguee") or math.nan):
+                        part = m.lignes[(code, pcode)].get("part_irriguee")
+                        if part is None or math.isnan(part):
                             continue  # part irriguée manquante : le fichier de Colab a utilisé une autre valeur
                         valeur = service.estimer(culture, g)["rendement_predit_t_ha"]
                     ecarts.append((abs(valeur - carte.rendement_predit_t_ha), code, pcode))
-        # Céréales + 4 cultures du registre (les 11 sans modèle retenu sont archivées) : un peu plus de 100 cas.
-        self.assertGreater(len(ecarts), 90)
+        self.assertGreater(len(ecarts), 0)
+        self.assertGreaterEqual(len(ecarts) + indices, sum(len(g) for g in disponibles.values()) - 3)
         self.assertLess(max(ecarts)[0], 0.01, max(ecarts))
 
 
@@ -583,42 +619,37 @@ class CultureHistoriqueTests(DossierModelesMixin, APITestCase):
         self.assertFalse(MetriqueModele.objects.filter(culture=self.pomme).exists())
 
     def test_catalogue(self):
-        pomme = next(c for c in self.client.get(reverse("prediction:catalogue")).data if c["code"] == "pomme")
-        self.assertEqual(pomme["niveau"], "historique")
-        self.assertIsNone(pomme["prevision"])
-        self.assertEqual(pomme["historique"]["derniere_campagne"], "2019-2020")
+        for url in ["prediction:catalogue", "referentiels:cultures"]:
+            self.assertNotIn("pomme", [c["code"] for c in self.client.get(reverse(url)).data])
+        self.assertTrue(RendementHistorique.objects.filter(culture=self.pomme).exists())
 
     def test_carte_et_historique(self):
         self.client.force_authenticate(self.agriculteur)
         carte = self.client.get(reverse("prediction:carte") + "?culture=pomme")
-        self.assertEqual(carte.status_code, status.HTTP_200_OK)
-        self.assertEqual(carte.data["gouvernorats"], [])
-        self.assertIsNone(carte.data["nationale"])
-        self.assertIsNone(carte.data["metrique"])
+        self.assertEqual(carte.status_code, status.HTTP_400_BAD_REQUEST)
         fiche = self.client.get(reverse("prediction:gouvernorat", args=["TN42"]))
         self.assertNotIn("pomme", [p["culture"]["code"] for p in fiche.data["predictions"]])
-        # L'historique officiel reste servi (carte et page Comparer).
+        # Données conservées mais inaccessibles en l'absence d'un modèle publié.
         serie = self.client.get(reverse("donnees:historique_gouvernorat", args=["TN42"]) + "?culture=pomme")
-        self.assertEqual([s["rendement_t_ha"] for s in serie.data["serie"]], [12.5])
+        self.assertEqual(serie.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(RendementHistorique.objects.get(culture=self.pomme).rendement_t_ha, 12.5)
 
     def test_formulaire_et_estimation(self):
         self.client.force_authenticate(self.agriculteur)
         possibles = self.client.get(reverse("prediction:estimation")).data["cultures"]
         self.assertNotIn("pomme", [c["culture"] for c in possibles])
         formulaire = self.client.get(reverse("prediction:formulaire") + "?culture=pomme&gouvernorat=TN42")
-        self.assertFalse(formulaire.data["disponible"])
-        self.assertEqual(formulaire.data["motif"], MESSAGE_HISTORIQUE)
+        self.assertEqual(formulaire.status_code, status.HTTP_400_BAD_REQUEST)
         estimation = self.client.post(reverse("prediction:estimation"), {"culture": "pomme", "gouvernorat": "TN42"}, format="json")
-        self.assertEqual(estimation.status_code, status.HTTP_200_OK)
-        self.assertEqual((estimation.data["disponible"], estimation.data["motif"]), (False, MESSAGE_HISTORIQUE))
+        self.assertEqual(estimation.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_exploitation_et_metriques(self):
         Exploitation.objects.create(
             proprietaire=self.agriculteur, nom="Verger", superficie_ha=3, gouvernorat=self.kasserine, culture=self.pomme,
         )
         self.client.force_authenticate(self.agriculteur)
-        verger = self.client.get(reverse("exploitations:liste")).data[0]["prediction"]
-        self.assertEqual((verger["disponible"], verger["motif"]), (False, MESSAGE_HISTORIQUE))
+        self.assertEqual(self.client.get(reverse("exploitations:liste")).data, [])
+        self.assertTrue(Exploitation.objects.filter(nom="Verger").exists())
         self.assertEqual(self.client.get(reverse("exploitations:tableau_de_bord")).status_code, status.HTTP_200_OK)
         self.client.force_authenticate(self.admin)
         metriques = self.client.get(reverse("prediction:metriques"))

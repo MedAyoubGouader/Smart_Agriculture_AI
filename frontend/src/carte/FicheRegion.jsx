@@ -212,7 +212,7 @@ function Modele({ culture }) {
     <div className="sec">
       <h4>Modèle</h4>
       <p className="ci num" style={{ marginTop: 0 }}>
-        {mq.version_modele} · erreur moyenne {fmt(mq.mae)} t/ha (testé sur {mq.annees_test})
+        {mq.version_modele} · erreur moyenne {fmt(mq.mae, 3)} {mq.version_modele === 'dattes_v1' ? 'sur l’indice' : 't/ha'} (testé sur {mq.annees_test})
         {mq.bat_reference === false && ' · ne fait pas mieux que la moyenne historique sur le test'}
       </p>
     </div>
@@ -264,6 +264,16 @@ function CorpsPrevision({ culture, pcode }) {
     )
   }
 
+  if (pr.version_modele === 'dattes_v1') {
+    return (
+      <>
+        <div className="lbl">Dattes · écart régional prévu · {campagnePrevision()}</div>
+        <div className="big num">{signe(pr.ecart_moyenne_pct, 1)}</div>
+        <p className="notice">Écart indicatif par rapport à la moyenne du gouvernorat. Le fichier ne permet pas d’établir un rendement par hectare.</p>
+        <Modele culture={culture} />
+      </>
+    )
+  }
   const r = pr.proba_faible_rendement == null ? null : pr.proba_faible_rendement * 100
   const seuil = seuils(culture)
   return (

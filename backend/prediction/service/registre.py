@@ -37,7 +37,7 @@ class ModeleRegistre(ModelePredictif):
     def __init__(self, source):
         super().__init__(source)  # modele/registre_<nom>.json
         self.dossier = source.parent.parent
-        donnees = _lire(str(source), source.stat().st_mtime)
+        donnees = _lire(str(source), source.stat().st_mtime_ns)
         self.registre = {
             code: d for code, d in donnees.items()
             if isinstance(d, dict) and {"fichier_modele", "variables", "contextes"} <= d.keys()
@@ -170,7 +170,10 @@ class ModeleRegistre(ModelePredictif):
         libelle = " · ".join(([modalite(saison)] if len(saisons) > 1 else []) + [modalite(regime)])
         return Entree(valeurs=valeurs, hypotheses=hypotheses, contexte=libelle)
 
+    def chemin_modele(self, culture):
+        return self.dossier / self.registre[culture]["fichier_modele"]
+
     def predire(self, culture, entree):
         d = self.registre[culture]
-        modele = charger_modele(self.dossier / d["fichier_modele"])
+        modele = charger_modele(self.chemin_modele(culture), d.get("sha256_modele"))
         return appeler(modele, list(d["variables"]), entree.valeurs)

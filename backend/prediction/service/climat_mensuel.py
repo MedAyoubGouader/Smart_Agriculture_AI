@@ -15,6 +15,7 @@ Une ligne sans `moyenne_historique` = gouvernorat non fiable (< 15 ans de donné
 """
 
 import csv
+import json
 import math
 from functools import lru_cache
 from statistics import mean
@@ -89,6 +90,13 @@ class ModeleClimatMensuel(ModelePredictif):
         super().__init__(source)  # data/variables_<groupe>.csv
         self.dossier = source.parent.parent
         self.groupe = source.stem.removeprefix("variables_")
+        manifeste = self.dossier / "modele" / "integrite.json"
+        if manifeste.exists():
+            empreintes = json.loads(manifeste.read_text(encoding="utf-8"))
+            nom = f"modele_{self.groupe}_v1.joblib"
+            if nom in empreintes:
+                self.fichier_deploye = manifeste.parent / nom
+                self.empreinte = empreintes[nom]
         lignes, colonnes = lire_csv(source)
         self.variables = [c for c in colonnes if c not in ("culture", "pcode")]
         self.lignes = {
@@ -105,7 +113,12 @@ class ModeleClimatMensuel(ModelePredictif):
     def gouvernorats(self, culture):
         return sorted(p for (c, p), v in self.lignes.items() if c == culture and self._complete(v))
 
-    def chemin_modele(self):
+    fichier_deploye = None
+    empreinte = None
+
+    def chemin_modele(self, culture=None):
+        if self.fichier_deploye:
+            return self.fichier_deploye
         versions = MetriqueModele.objects.filter(culture__code__in=self.cultures()).values_list(
             "version_modele", flat=True
         )
@@ -119,7 +132,7 @@ class ModeleClimatMensuel(ModelePredictif):
         return candidats[-1]
 
     def modele(self):
-        return charger_modele(self.chemin_modele())
+        return charger_modele(self.chemin_modele(), self.empreinte)
 
     def climat(self):
         chemin = self.dossier / "data" / "climat_mensuel.csv"

@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Tache
+from prediction import service
 from .serializers import AjoutPlanSerializer, TacheSerializer
 from .services import ajouter_plan
 
@@ -15,7 +16,8 @@ class MesTachesMixin:
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Tache.objects.filter(exploitation__proprietaire=self.request.user).select_related("exploitation")
+        return Tache.objects.filter(exploitation__proprietaire=self.request.user,
+                                    exploitation__culture__code__in=service.codes_actifs()).select_related("exploitation")
 
 
 class TacheListCreateView(MesTachesMixin, generics.ListCreateAPIView):

@@ -18,6 +18,7 @@ from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
+from unittest.mock import patch
 
 from comptes.models import Utilisateur
 from donnees.models import RendementHistorique
@@ -61,6 +62,7 @@ class FauxClient:
 
 
 @override_settings(ANTHROPIC_API_KEY="cle-test", ASSISTANT_MODELE="modele-test", ASSISTANT_EFFORT="low")
+@patch("prediction.service.codes_actifs", new=lambda: ["ble_dur","orge","pomme"])
 class AssistantTests(APITestCase):
     @classmethod
     def setUpTestData(cls):

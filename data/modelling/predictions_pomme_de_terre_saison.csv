@@ -1,0 +1,10 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+pomme_de_terre_saison,TN14,2025-2026,20.873,8.126,33.619,25.577,-18.4,0.484,faible,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN15,2025-2026,20.541,7.795,33.287,25.365,-19.0,0.49,faible,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN17,2025-2026,18.706,5.959,31.452,22.04,-15.1,0.457,faible,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN21,2025-2026,18.615,5.869,31.361,19.571,-4.9,0.383,intermediaire,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN22,2025-2026,17.809,5.063,30.556,19.955,-10.8,0.426,faible,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN31,2025-2026,29.08,16.334,41.826,29.379,-1.0,0.287,intermediaire,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN32,2025-2026,28.86,16.114,41.606,29.439,-2.0,0.297,intermediaire,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN41,2025-2026,20.437,7.691,33.184,20.565,-0.6,0.344,intermediaire,regional_indicatif,pomme_de_terre_saison_v1
+pomme_de_terre_saison,TN42,2025-2026,22.231,9.485,34.977,23.579,-5.7,0.367,intermediaire,regional_indicatif,pomme_de_terre_saison_v1

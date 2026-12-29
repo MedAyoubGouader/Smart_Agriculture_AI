@@ -20,7 +20,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from prediction.models import ImportPredictions, MetriqueModele, Prediction
+from prediction.models import Deploiement, ImportPredictions, MetriqueModele, Prediction
 from referentiels.models import Culture
 from referentiels.outils_import import Referentiels, lire_csv, nombre
 
@@ -87,8 +87,12 @@ class Command(BaseCommand):
             for code in sorted(cultures_predites - {m.culture.code for m in metriques}):
                 self.avertissements.append(f"{code} : pas de ligne dans les metriques_*.csv (sigma inconnu).")
 
-            Prediction.objects.all().delete()
-            MetriqueModele.objects.all().delete()
+            # Les publications de l'interface ont leurs propres données et restent en place.
+            proteges = set(Deploiement.objects.exclude(profil="cereales").values_list("culture_id", flat=True))
+            predictions = [p for p in predictions if p.culture_id not in proteges]
+            metriques = [m for m in metriques if m.culture_id not in proteges]
+            Prediction.objects.exclude(culture_id__in=proteges).delete()
+            MetriqueModele.objects.exclude(culture_id__in=proteges).delete()
             Prediction.objects.bulk_create(predictions, batch_size=1000)
             MetriqueModele.objects.bulk_create(metriques)
             self.mettre_a_jour_niveaux(predictions)
@@ -140,6 +144,13 @@ class Command(BaseCommand):
                     classe=classe, niveau=niveau, version_modele=ligne["version_modele"].strip(),
                     fichier=fichier.name,
                 ))
+                # Le lot dattes_v1 mélange des volumes et des indices. Seul l'écart
+                # relatif publié a une unité exploitable sur la carte des rendements.
+                if objets[-1].version_modele == "dattes_v1" and culture.code == "dattes":
+                    p = objets[-1]
+                    p.ecart_moyenne_pct = obligatoire(ligne, "ecart_moyenne_pct", ou)
+                    p.rendement_predit_t_ha = p.moyenne_historique_t_ha = None
+                    p.borne_basse_t_ha = p.borne_haute_t_ha = p.proba_faible_rendement = None
         return objets
 
     def lire_metriques(self, fichiers):
@@ -170,7 +181,7 @@ class Command(BaseCommand):
         for code, trouves in niveaux.items():
             niveau = next(n for n in ordre if n in trouves)
             Culture.objects.filter(code=code).update(niveau=niveau)
-        Culture.objects.filter(niveau__in=NIVEAUX_PREDICTION).exclude(code__in=niveaux).update(
+        Culture.objects.filter(niveau__in=NIVEAUX_PREDICTION, deploiement=None).exclude(code__in=niveaux).update(
             niveau=Culture.Niveau.HISTORIQUE
         )
 

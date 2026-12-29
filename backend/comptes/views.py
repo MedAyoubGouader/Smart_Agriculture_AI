@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+from prediction import service
+
 from django.contrib.auth.password_validation import get_default_password_validators
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q, Sum, Value
@@ -131,9 +133,10 @@ class GestionUtilisateursMixin:
     permission_classes = [IsAuthenticated, EstAdministrateur]
 
     def get_queryset(self):
+        visibles = Q(exploitations__culture__code__in=service.codes_actifs())
         return Utilisateur.objects.annotate(
-            nombre_exploitations=Count("exploitations"),
-            surface_ha=Coalesce(Sum("exploitations__superficie_ha"), Value(Decimal("0"))),
+            nombre_exploitations=Count("exploitations", filter=visibles),
+            surface_ha=Coalesce(Sum("exploitations__superficie_ha", filter=visibles), Value(Decimal("0"))),
         ).order_by("-date_joined")
 
 

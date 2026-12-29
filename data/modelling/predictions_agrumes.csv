@@ -1,0 +1,12 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+agrumes,TN12,2025-2026,16.786,11.142,22.429,13.828,21.4,0.097,favorable,regional_indicatif,agrumes_v1
+agrumes,TN13,2025-2026,20.669,15.025,26.312,21.173,-2.4,0.198,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN14,2025-2026,10.703,5.059,16.346,10.68,0.2,0.312,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN15,2025-2026,14.86,9.216,20.503,16.209,-8.3,0.334,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN16,2025-2026,8.397,2.753,14.04,6.635,26.6,0.241,favorable,regional_indicatif,agrumes_v1
+agrumes,TN17,2025-2026,15.297,9.654,20.941,16.135,-5.2,0.294,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN21,2025-2026,11.253,5.61,16.897,11.016,2.1,0.29,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN22,2025-2026,10.289,4.646,15.933,10.558,-2.5,0.338,intermediaire,regional_indicatif,agrumes_v1
+agrumes,TN31,2025-2026,3.315,0.0,8.959,2.791,18.8,0.403,favorable,regional_indicatif,agrumes_v1
+agrumes,TN41,2025-2026,10.265,4.622,15.909,9.092,12.9,0.248,favorable,regional_indicatif,agrumes_v1
+agrumes,TN43,2025-2026,15.106,9.463,20.75,10.155,48.8,0.056,favorable,regional_indicatif,agrumes_v1

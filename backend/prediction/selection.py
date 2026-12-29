@@ -78,6 +78,8 @@ def motif_absence(culture, p):
         if culture.predictions.exists():
             return "Pas de prévision pour ce gouvernorat."
         return MESSAGE_HISTORIQUE
+    if p.version_modele == "dattes_v1":
+        return "Dattes · seul l’écart régional en pourcentage est disponible sur la carte."
     if p.rendement_predit_t_ha is None or p.classe == Prediction.Classe.NON_FIABLE:
         return "Pas de prévision fiable pour ce gouvernorat."
     return None

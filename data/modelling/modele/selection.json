@@ -1,0 +1,22 @@
+{
+  "predictions_agrumes.csv": [
+    "agrumes"
+  ],
+  "variables_cereales.csv": [
+    "ble_dur",
+    "ble_tendre",
+    "orge"
+  ],
+  "predictions_dattes.csv": [
+    "dattes"
+  ],
+  "predictions_olive_huile.csv": [
+    "olive_huile"
+  ],
+  "predictions_pomme_de_terre_arriere_saison.csv": [
+    "pomme_de_terre_arriere_saison"
+  ],
+  "predictions_pomme_de_terre_saison.csv": [
+    "pomme_de_terre_saison"
+  ]
+}

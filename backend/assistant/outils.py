@@ -18,6 +18,7 @@ from meteo.service import MeteoIndisponible, meteo_gouvernorat
 from planning.models import Tache
 from planning.serializers import TacheProposeeSerializer
 from prediction.models import Prediction
+from prediction import service
 from prediction.selection import campagne_prevision, index_predictions, sigmas
 from referentiels.models import Culture, Gouvernorat
 
@@ -202,7 +203,7 @@ class Outils:
 
     # ---- Lecture --------------------------------------------------------------------------------------
     def _exploitations(self):
-        return Exploitation.objects.filter(proprietaire=self.utilisateur).select_related("gouvernorat", "culture__categorie")
+        return Exploitation.objects.filter(proprietaire=self.utilisateur, culture__code__in=service.codes_actifs()).select_related("gouvernorat", "culture__categorie")
 
     def _exploitation(self, numero):
         e = self._exploitations().filter(pk=numero).first()
@@ -249,7 +250,7 @@ class Outils:
         return {**etat_campagnes(timezone.localdate(), campagne_prevision()), "exploitations": resultat}
 
     def outil_historique_rendements(self, culture, pcode):
-        culture_obj = Culture.objects.filter(code=culture).first()
+        culture_obj = Culture.objects.filter(code=culture, code__in=service.codes_actifs()).first()
         gouvernorat = Gouvernorat.objects.filter(pcode=pcode).first()
         if culture_obj is None or gouvernorat is None:
             raise ErreurOutil("Culture ou gouvernorat inconnu (utilisez les codes de lister_exploitations).")
@@ -298,7 +299,7 @@ class Outils:
         }
 
     def outil_lister_taches(self, exploitation, inclure_faites):
-        taches = Tache.objects.filter(exploitation__proprietaire=self.utilisateur)
+        taches = Tache.objects.filter(exploitation__proprietaire=self.utilisateur, exploitation__culture__code__in=service.codes_actifs())
         if exploitation is not None:
             taches = taches.filter(exploitation=self._exploitation(exploitation))
         if not inclure_faites:
@@ -345,7 +346,8 @@ class Outils:
         if not changements:
             raise ErreurOutil("Aucun changement proposé.")
         mes_taches = {t.pk: t for t in Tache.objects.filter(
-            exploitation__proprietaire=self.utilisateur, pk__in=[c["tache"] for c in changements]
+            exploitation__proprietaire=self.utilisateur, exploitation__culture__code__in=service.codes_actifs(),
+            pk__in=[c["tache"] for c in changements]
         )}
         nettoyes = []
         for c in changements:

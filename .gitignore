@@ -32,6 +32,7 @@ data/raw/*
 artifacts/*
 !artifacts/.gitkeep
 *.joblib
+data/modelling/modele/deployes/
 *.pkl
 *.nc
 *.zip

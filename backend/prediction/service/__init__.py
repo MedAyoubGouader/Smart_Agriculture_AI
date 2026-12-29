@@ -7,24 +7,35 @@ les modèles sont découverts dans MODELLING_DIR à partir de leurs fichiers de 
 Brancher un nouveau type de modèle = ajouter un adaptateur ici, sans toucher aux vues.
 """
 
+import hashlib
+import json
 import logging
 from pathlib import Path
+from threading import Lock
 
 from django.conf import settings
+from django.core.cache import cache
+
+from referentiels.models import Culture, Gouvernorat
 
 from .. import calculs
-from ..models import MetriqueModele, Prediction
-from ..selection import MESSAGE_HISTORIQUE, arrondi, campagne_prevision
-from .base import LIBELLES, Indisponible, ReponseInvalide, manquant, modalite
+from ..models import Deploiement, MetriqueModele, Prediction
+from ..selection import arrondi, campagne_prevision
+from .base import LIBELLES, Indisponible, ReponseInvalide, appeler_lot, charger_modele, manquant, modalite
 from .climat_mensuel import ModeleClimatMensuel
+from .publication import adaptateur
 from .registre import ModeleRegistre
+from .saisonnier import ModeleSaisonnier
 
 __all__ = ["Indisponible", "ReponseInvalide", "estimer", "formulaire", "interrogeables", "modele_pour"]
 
 journal = logging.getLogger(__name__)
+_verification = Lock()
+ERREURS_ZONE = (Indisponible, ReponseInvalide, KeyError, ValueError, TypeError, OSError)
 
 # (fichier de description dans MODELLING_DIR, adaptateur) ; le premier qui couvre une culture l'emporte.
 ADAPTATEURS = [
+    ("predictions_*.csv", ModeleSaisonnier),
     ("data/variables_*.csv", ModeleClimatMensuel),
     ("modele/registre_*.json", ModeleRegistre),
 ]
@@ -33,10 +44,31 @@ ADAPTATEURS = [
 def modeles():
     dossier = Path(settings.MODELLING_DIR)
     trouves = []
+    choix = dossier / "modele/selection.json"
+    selection = json.loads(choix.read_text(encoding="utf-8-sig")) if choix.is_file() else None
+    for publication in Deploiement.objects.select_related("culture"):
+        try:
+            modele = adaptateur(publication)
+            modele.publication = publication
+            trouves.append(modele)
+        except (OSError, ValueError, KeyError):
+            journal.exception("Configuration du modèle illisible : %s", publication.culture.code)
     for motif, classe in ADAPTATEURS:
         for fichier in sorted(dossier.glob(motif)):
+            if classe is ModeleSaisonnier and selection is None:
+                continue
+            if selection is not None and not selection.get(fichier.name):
+                continue
             try:
-                trouves.append(classe(fichier))
+                modele = classe(fichier)
+                if selection is not None:
+                    codes = set(selection.get(fichier.name, []))
+                    if isinstance(modele, ModeleRegistre):
+                        modele.registre = {k: v for k, v in modele.registre.items() if k in codes}
+                    else:
+                        modele.lignes = {k: v for k, v in modele.lignes.items() if k[0] in codes}
+                if modele.cultures():
+                    trouves.append(modele)
             except Exception:  # un fichier illisible ne doit pas bloquer les autres modèles
                 journal.exception("Description de modèle illisible : %s", fichier)
     return trouves
@@ -51,19 +83,90 @@ def annee_de_recolte(campagne):
 
 
 def motif_sans_modele(culture):
-    if culture.predictions.exists():
-        return "Pas de modèle interrogeable pour cette culture : consultez la prévision de la carte."
-    return MESSAGE_HISTORIQUE
+    return "Cette culture n’est pas disponible pour le moment."
+
+
+def verifier_zones(modele, code, campagne, gouvernorats):
+    """Tester le calcul réel par zone. Un changement de fichier invalide le cache immédiatement."""
+    fichier = modele.chemin_modele(code)
+    sources = [fichier]
+    if modele.source != fichier and modele.source.exists():
+        sources.append(modele.source)
+    if isinstance(modele, ModeleClimatMensuel):
+        sources.append(modele.dossier / "data/climat_mensuel.csv")
+    etats = [(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in sources]
+    zones = sorted(set(modele.gouvernorats(code)) & gouvernorats.keys())
+    cle = "verif:" + hashlib.sha256(repr((etats, campagne, code, zones, getattr(modele, "empreinte", None))).encode()).hexdigest()
+    valides = cache.get(cle)
+    if valides is not None:
+        return valides
+    # La carte, le formulaire et le tableau de bord peuvent s'ouvrir en même temps.
+    # Un seul contrôle par fichier et culture, même en cas de requêtes simultanées.
+    with _verification:
+        valides = cache.get(cle)
+        if valides is not None:
+            return valides
+        entrees = {}
+        for pcode in zones:
+            try:
+                g = gouvernorats[pcode]
+                modele.formulaire(code, g)
+                entrees[pcode] = modele.entree(code, g, {}, None, annee_de_recolte(campagne))
+            except ERREURS_ZONE:
+                continue
+        valides = _tester_entrees(modele, code, fichier, entrees)
+        cache.set(cle, valides, 3600 if valides else 120)
+        return valides
+
+
+def _tester_entrees(modele, code, fichier, entrees):
+    if entrees and isinstance(modele, (ModeleClimatMensuel, ModeleSaisonnier)):
+        pipeline = charger_modele(fichier, modele.empreinte)
+        try:
+            appeler_lot(pipeline, list(pipeline.feature_names_in_), [e.valeurs for e in entrees.values()])
+            return list(entrees)
+        except Indisponible:
+            # Une seule ligne incorrecte ne doit pas masquer les autres gouvernorats.
+            pass
+    valides = []
+    for pcode, entree in entrees.items():
+        try:
+            modele.predire(code, entree)
+            valides.append(pcode)
+        except ERREURS_ZONE:
+            continue
+    return valides
 
 
 def interrogeables():
-    """[{culture, methode, gouvernorats}] : cultures et gouvernorats où le formulaire peut lancer un modèle."""
-    vues, liste = set(), []
-    for m in modeles():
-        for code in sorted(m.cultures() - vues):
-            vues.add(code)
-            liste.append({"culture": code, "methode": m.methode, "gouvernorats": m.gouvernorats(code)})
+    """Source commune à l'administration et au choix de l'agriculteur."""
+    campagne = campagne_prevision()
+    if not campagne:
+        return []
+    gouvernorats = {g.pcode: g for g in Gouvernorat.objects.all()}
+    disponibles = {}
+    for modele in modeles():
+        for code in modele.cultures():
+            disponibles.setdefault(code, modele)
+    liste = []
+    for culture in Culture.objects.filter(code__in=disponibles):
+        code = culture.code
+        modele = disponibles[code]
+        publication = getattr(modele, "publication", None)
+        if publication and publication.campagne != campagne:
+            continue
+        try:
+            zones = verifier_zones(modele, code, campagne, gouvernorats)
+        except (OSError, Indisponible, ValueError, TypeError, KeyError):
+            continue
+        if zones:
+            liste.append({"culture": code, "nom": culture.nom, "methode": modele.methode, "gouvernorats": zones,
+                          "prevision_publiee": isinstance(modele, ModeleSaisonnier)})
     return liste
+
+
+def codes_actifs():
+    return [c["culture"] for c in interrogeables()]
 
 
 def formulaire(culture, gouvernorat):
@@ -74,6 +177,9 @@ def formulaire(culture, gouvernorat):
         return {**reponse, "motif": motif_sans_modele(culture)}
     try:
         champs = modele.formulaire(culture.code, gouvernorat)
+        if not any(c["culture"] == culture.code and gouvernorat.pcode in c["gouvernorats"]
+                   for c in interrogeables()):
+            raise Indisponible("Le modèle n'est pas disponible pour cette campagne dans ce gouvernorat.")
     except Indisponible as e:
         return {**reponse, "methode": modele.methode, "motif": str(e)}
     return {**reponse, "disponible": True, "methode": modele.methode, "champs": [c.en_dict() for c in champs]}
@@ -83,7 +189,7 @@ def _entrees(entree):
     """Variables d'entrée montrées à l'agriculteur (« Données utilisées par le modèle »)."""
     lignes = []
     for nom, valeur in entree.valeurs.items():
-        if nom in ("culture", "gouvernorat"):
+        if nom in ("culture", "gouvernorat", "pcode"):
             continue
         libelle, unite, periode = LIBELLES.get(nom, (nom.replace("_", " ").capitalize(), "", ""))
         texte = isinstance(valeur, str)
@@ -103,12 +209,36 @@ def estimer(culture, gouvernorat, reponses=None, superficie=None, confiance=calc
     modele = modele_pour(culture.code)
     if modele is None:
         raise Indisponible(motif_sans_modele(culture))
+    if hasattr(modele, "publication") and modele.publication.campagne != campagne:
+        raise Indisponible("Ce modèle appartient à une autre campagne.")
     entree = modele.entree(culture.code, gouvernorat, reponses or {}, superficie, annee_de_recolte(campagne))
-    rendement = modele.predire(culture.code, entree)
-
     metrique = MetriqueModele.objects.filter(culture=culture).first()
     sigma = metrique.ecart_type_erreur if metrique else None
     carte = Prediction.objects.filter(culture=culture, gouvernorat=gouvernorat, campagne__libelle=campagne).first()
+    if isinstance(modele, ModeleSaisonnier):
+        # Aucun paramètre de parcelle ne change la prévision régionale. On sert la
+        # sortie originale du lot après contrôle du modèle pour ce gouvernorat.
+        if (not carte or carte.version_modele != modele.version or not metrique
+                or metrique.version_modele != modele.version
+                or gouvernorat.pcode not in verifier_zones(modele, culture.code, campagne,
+                                                          {g.pcode: g for g in Gouvernorat.objects.all()})):
+            raise Indisponible("Prévision régionale indisponible pour cette campagne.")
+        rendement = carte.rendement_predit_t_ha
+        entree.hypotheses.append("Prévision du modèle publiée pour l’ensemble du gouvernorat.")
+    else:
+        rendement = modele.predire(culture.code, entree)
+    if getattr(modele, "indice", False):
+        return {
+            "campagne": campagne, "gouvernorat": {"pcode": gouvernorat.pcode, "nom": gouvernorat.nom},
+            "contexte": entree.contexte, "methode": modele.methode, "niveau": culture.niveau,
+            "version_modele": metrique.version_modele,
+            "ecart_carte_pct": carte.ecart_moyenne_pct if carte else None,
+            "rendement_predit_t_ha": None, "production_t": None, "superficie_ha": None,
+            "entrees": [e for e in _entrees(entree) if e["nom"] != "moyenne_historique"],
+            "hypotheses": entree.hypotheses, "confiance": None,
+        }
+    if rendement is None:
+        raise Indisponible("Rendement indisponible pour cette région.")
     moyenne = carte.moyenne_historique_t_ha if carte and carte.moyenne_historique_t_ha else None
     if moyenne is None and not manquant(entree.valeurs.get("moyenne_historique")):
         moyenne = entree.valeurs["moyenne_historique"]

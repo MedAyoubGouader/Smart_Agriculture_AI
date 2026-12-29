@@ -6,6 +6,7 @@ from django.core.management import call_command
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from unittest.mock import patch
 
 from comptes.models import Utilisateur
 from exploitations.models import Exploitation
@@ -14,6 +15,7 @@ from referentiels.models import Culture, Gouvernorat
 from .models import Tache
 
 
+@patch("prediction.service.codes_actifs", new=lambda: ["ble_dur"])
 class PlanningTests(APITestCase):
     @classmethod
     def setUpTestData(cls):

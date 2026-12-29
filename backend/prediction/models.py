@@ -88,6 +88,20 @@ class MetriqueModele(models.Model):
         return f"{self.culture} · {self.version_modele} (MAE {self.mae:.3f})"
 
 
+class Deploiement(models.Model):
+    """Publication web d'un modèle pour une culture. Plusieurs céréales peuvent partager le fichier."""
+
+    culture = models.OneToOneField(Culture, on_delete=models.PROTECT, related_name="deploiement")
+    version = models.CharField(max_length=60)
+    profil = models.CharField(max_length=20)
+    campagne = models.CharField(max_length=9)
+    fichier = models.CharField(max_length=80)
+    empreinte = models.CharField(max_length=64)
+    parametres = models.JSONField(default=dict)
+    date = models.DateTimeField(auto_now_add=True)
+    auteur = models.CharField(max_length=150)
+
+
 class ImportPredictions(models.Model):
     date = models.DateTimeField(auto_now_add=True)
     dossier = models.CharField(max_length=255)

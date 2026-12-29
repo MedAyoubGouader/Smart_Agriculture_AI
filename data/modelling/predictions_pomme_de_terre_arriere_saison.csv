@@ -1,0 +1,13 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+pomme_de_terre_arriere_saison,TN14,2025-2026,14.074,10.109,18.039,14.402,-2.3,0.205,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN15,2025-2026,12.897,8.932,16.862,12.757,1.1,0.192,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN17,2025-2026,12.852,8.887,16.817,13.226,-2.8,0.231,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN21,2025-2026,15.631,11.667,19.596,16.301,-4.1,0.201,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN22,2025-2026,12.891,8.926,16.855,13.385,-3.7,0.24,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN31,2025-2026,19.514,15.549,23.478,19.696,-0.9,0.112,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN32,2025-2026,17.368,13.404,21.333,17.733,-2.1,0.152,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN34,2025-2026,16.274,12.31,20.239,16.754,-2.9,0.177,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN41,2025-2026,18.245,14.281,22.21,18.703,-2.4,0.144,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN43,2025-2026,20.407,16.442,24.371,20.865,-2.2,0.115,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN51,2025-2026,21.816,17.851,25.781,22.441,-2.8,0.106,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1
+pomme_de_terre_arriere_saison,TN61,2025-2026,18.832,14.867,22.796,19.264,-2.2,0.134,intermediaire,regional_indicatif,pomme_de_terre_arriere_saison_v1

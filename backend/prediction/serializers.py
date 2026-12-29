@@ -3,6 +3,7 @@ from decimal import Decimal
 from rest_framework import serializers
 
 from referentiels.models import Culture, Gouvernorat
+from .champs import CultureActiveField
 
 from . import calculs
 from .models import ImportPredictions, MetriqueModele
@@ -69,8 +70,8 @@ class CultureCatalogueSerializer(serializers.ModelSerializer):
 class ParametresCarteSerializer(serializers.Serializer):
     """Paramètres de GET /api/prediction/carte/ (validation comme un formulaire)."""
 
-    culture = serializers.SlugRelatedField(
-        slug_field="code", queryset=Culture.objects.all(),
+    culture = CultureActiveField(
+        slug_field="code",
         error_messages={"does_not_exist": "Culture inconnue.", "required": "Précisez la culture (?culture=…)."},
     )
     confiance = serializers.FloatField(required=False, default=calculs.CONFIANCE, min_value=0.5, max_value=0.99)
@@ -79,8 +80,8 @@ class ParametresCarteSerializer(serializers.Serializer):
 class ParametresFormulaireSerializer(serializers.Serializer):
     """Paramètres de GET /api/prediction/estimation/formulaire/ : la culture et le gouvernorat choisis."""
 
-    culture = serializers.SlugRelatedField(
-        slug_field="code", queryset=Culture.objects.all(),
+    culture = CultureActiveField(
+        slug_field="code",
         error_messages={"does_not_exist": "Culture inconnue.", "required": "Choisissez une culture."},
     )
     gouvernorat = serializers.SlugRelatedField(
