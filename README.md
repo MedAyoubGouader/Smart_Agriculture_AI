@@ -15,7 +15,8 @@ base **PostgreSQL 18**.
 ├── data/geo/         GeoJSON des gouvernorats / délégations + table de référence
 ├── data/referentiels/ cultures et catégories (charger_referentiels)
 ├── data/modelling/   sorties des modèles (prévisions, scores, historique détaillé) — lecture seule
-├── data/processed/   fichiers préparés pour l'import (céréales après 2020 des CRDA)
+├── data/processed/   fichiers préparés : céréales après 2020 des CRDA, entrées du notebook céréales
+│                     (dataset_cereales.csv, climat_cereales.csv : python manage.py preparer_dataset_cereales)
 ├── data/historique/  historique officiel affiché sur la carte, UN FICHIER PAR CULTURE (voir LISEZ_MOI.md)
 ├── data/climat/      climat mensuel 1981-2026, UN FICHIER PAR GOUVERNORAT (voir LISEZ_MOI.md)
 ├── docs/             plan de réalisation

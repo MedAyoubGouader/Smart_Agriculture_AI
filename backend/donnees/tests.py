@@ -12,6 +12,8 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from unittest.mock import patch
 
+from referentiels.models import Culture, Gouvernorat, SaisonAgricole
+
 from .management.commands.preparer_historique_crda import chiffree, minimum_recent
 from .models import RendementHistorique
 
@@ -165,6 +167,46 @@ class ImportHistoriqueTests(APITestCase):
         ])
         self.assertEqual(lignes[1]["temp_moy_c"], "10.2")
         self.assertEqual(lignes[3]["temp_moy_c"], "")
+
+    def test_dataset_cereales_rendement_climat_et_irrigation(self):
+        for annee, rendement in ((1981, 1.0), (1982, 1.5), (2022, 1.17)):
+            RendementHistorique.objects.create(
+                culture=Culture.objects.get(code="ble_dur"), gouvernorat=Gouvernorat.objects.get(pcode="TN21"),
+                annee=annee, campagne=SaisonAgricole.objects.get(libelle=f"{annee - 1}-{annee}"),
+                rendement_t_ha=rendement, source="crda_test" if annee > 2020 else "cereales_propre")
+        mois = {f"pluie_mm_prec_{m:02d}": 10 * m for m in (9, 10, 11, 12)}
+        mois |= {f"pluie_mm_{m:02d}": 10 if m == 3 else 30 for m in range(1, 6)}  # mars sec (< 20 mm)
+        mois |= {"temp_moy_c_03": 12, "temp_moy_c_04": 15, "temp_moy_c_05": 18, "temp_max_c_04": 30,
+                 "temp_max_c_05": 35}
+        climat = self.dossier / "climat_mensuel.csv"
+        with climat.open("w", encoding="utf-8", newline="") as f:
+            ecrivain = csv.writer(f)
+            ecrivain.writerow(["pcode", "annee", *mois])
+            ecrivain.writerow(["TN21", 1982, *mois.values()])
+            ecrivain.writerow(["TN21", 2022, *mois.values()])
+            ecrivain.writerow(["TN21", 2026, *mois.values()])
+        variables = self.dossier / "variables_cereales.csv"
+        variables.write_text("culture,pcode,part_irriguee,moyenne_historique\nble_dur,TN21,0.25,1.4\n", encoding="utf-8")
+
+        sortie = StringIO()
+        call_command("preparer_dataset_cereales", climat=climat, variables=variables, dossier=self.dossier,
+                     stdout=sortie)
+        self.assertIn("2 lignes (1982-2022, dont 1 hors DGEDA), 1 lignes sans climat", sortie.getvalue())
+        with (self.dossier / "dataset_cereales.csv").open(encoding="utf-8", newline="") as f:
+            lignes = list(csv.DictReader(f))
+        self.assertEqual([(l["annee"], l["campagne"], l["source"]) for l in lignes],
+                         [("1982", "1981-1982", "cereales_propre"), ("2022", "2021-2022", "crda_test")])
+        premiere = lignes[0]
+        self.assertEqual(premiere["pluie_automne"], "300.0")  # sept. + oct. + nov. de l'année d'avant
+        self.assertEqual(premiere["pluie_hiver"], "180.0")  # déc. d'avant + janv. + févr.
+        self.assertEqual(premiere["pluie_campagne"], "550.0")
+        self.assertEqual(premiere["temp_moy_printemps"], "15.0")
+        self.assertEqual(premiere["temp_max_printemps"], "35.0")
+        self.assertEqual(premiere["humidite_sol_hiver_printemps"], "")  # manquant : NaN dans le notebook
+        self.assertEqual(premiere["nb_mois_secs"], "1.0")  # nov. → avril : seul mars < 20 mm
+        self.assertEqual(premiere["part_irriguee"], "0.25")
+        with (self.dossier / "climat_cereales.csv").open(encoding="utf-8", newline="") as f:
+            self.assertEqual([l["annee"] for l in csv.DictReader(f)], ["1982", "2022", "2026"])
 
     def test_vide_puis_recharge(self):
         self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN31", 2010, 100, 5000)])
