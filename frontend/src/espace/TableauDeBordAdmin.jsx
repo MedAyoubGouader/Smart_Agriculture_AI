@@ -186,21 +186,18 @@ export default function TableauDeBordAdmin() {
   )
 }
 
-// Encart « Modèles et prédictions » : état réel des prévisions importées.
+// Même inventaire que le formulaire agriculteur.
 function EncartModeles() {
   const { donnees: m } = useMetriques()
-  const imp = m?.dernier_import
-  const battent = m?.metriques.filter((x) => x.bat_reference).length ?? 0
+  const zones = m?.metriques.reduce((total, x) => total + x.nombre_predictions, 0)
   return (
     <section className="carte-ap sec-vide avec-icone grand modeles">
       <span className="vignette"><Icone nom="courbe" taille={22} epaisseur={1.4} /></span>
       <p className="flex">
         <b>Modèles et prédictions · campagne {m?.campagne ?? '…'}</b>
-        {imp
-          ? `${pluriel(m.metriques.length, 'culture')} prévue${m.metriques.length > 1 ? 's' : ''} · ${imp.nombre_predictions} prévisions importées le ${new Date(imp.date).toLocaleDateString('fr-FR')} · ${battent} modèle${battent > 1 ? 's' : ''} sur ${m.metriques.length} font mieux que la moyenne historique.`
-          : 'Aucune prévision importée : lancez la commande importer_predictions.'}
+          {m ? `${pluriel(m.metriques.length, 'culture')} avec prévision · ${zones} combinaisons culture et gouvernorat vérifiées.` : 'Vérification des modèles…'}
       </p>
-      <Link to="/espace/modeles" className="btn-sec">Voir les scores</Link>
+      <Link to="/espace/modeles" className="btn-sec">Gérer les modèles</Link>
     </section>
   )
 }

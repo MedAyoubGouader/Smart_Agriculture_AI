@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from referentiels.models import Culture, SaisonAgricole
+from referentiels.models import SaisonAgricole
+from prediction.champs import CultureActiveField
 
 from .models import RendementHistorique
 
@@ -17,8 +18,8 @@ class RendementHistoriqueSerializer(serializers.ModelSerializer):
 class ParametresHistoriqueSerializer(serializers.Serializer):
     """Paramètres de GET /api/donnees/historique/ : ?culture= (obligatoire), ?campagne= (défaut : la dernière)."""
 
-    culture = serializers.SlugRelatedField(
-        slug_field="code", queryset=Culture.objects.all(),
+    culture = CultureActiveField(
+        slug_field="code",
         error_messages={"does_not_exist": "Culture inconnue.", "required": "Précisez la culture (?culture=…)."},
     )
     campagne = serializers.SlugRelatedField(

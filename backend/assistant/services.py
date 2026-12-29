@@ -6,6 +6,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from planning.models import Tache
+from prediction import service
 from planning.services import ajouter_plan
 
 
@@ -25,7 +26,7 @@ def accepter(proposition, retenues=None):
         choisies = [t for i, t in enumerate(lignes) if retenues is None or i in retenues]
         if not choisies:
             raise PropositionInvalide("Choisissez au moins une tâche.")
-        if proposition.exploitation is None:
+        if proposition.exploitation is None or proposition.exploitation.culture.code not in service.codes_actifs():
             raise PropositionInvalide("L'exploitation de ce plan n'existe plus.")
         taches = [{**t, "date": date.fromisoformat(t["date"])} for t in choisies]
         ajouter_plan(proposition.exploitation, taches, proposition.contenu.get("remplacer", False))
@@ -38,7 +39,8 @@ def accepter(proposition, retenues=None):
         faits = 0
         for c in choisies:
             # Vérifié à nouveau au moment d'appliquer : la tâche doit toujours exister et appartenir à l'agriculteur.
-            tache = Tache.objects.filter(pk=c["tache"], exploitation__proprietaire=utilisateur).first()
+            tache = Tache.objects.filter(pk=c["tache"], exploitation__proprietaire=utilisateur,
+                                         exploitation__culture__code__in=service.codes_actifs()).first()
             if tache is None:
                 continue
             if c["action"] == "supprimer":

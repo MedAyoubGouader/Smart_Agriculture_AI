@@ -1,4 +1,5 @@
-from django.db.models import Count, Prefetch
+from django.db.models import Count, Prefetch, Q
+from prediction import service
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -15,12 +16,20 @@ from .services import PropositionInvalide, accepter, refuser
 
 
 def mes_conversations(utilisateur):
-    return Conversation.objects.filter(utilisateur=utilisateur)
+    return Conversation.objects.filter(utilisateur=utilisateur).filter(
+        Q(exploitation=None) | Q(exploitation__culture__code__in=service.codes_actifs())
+    )
+
+
+def propositions_visibles():
+    return Proposition.objects.filter(
+        Q(exploitation=None) | Q(exploitation__culture__code__in=service.codes_actifs())
+    ).select_related("exploitation__culture", "exploitation__gouvernorat")
 
 
 def messages_affiches():
     """Messages avec leurs propositions (et l'exploitation de chacune) en peu de requêtes."""
-    propositions = Proposition.objects.select_related("exploitation__culture", "exploitation__gouvernorat")
+    propositions = propositions_visibles()
     return Prefetch("messages", queryset=Message.objects.prefetch_related(Prefetch("propositions", queryset=propositions)))
 
 
@@ -63,7 +72,7 @@ class MessageCreateView(APIView):
         except AssistantIndisponible as erreur:
             return Response({"detail": str(erreur)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         messages = Message.objects.filter(pk__in=[message_utilisateur.pk, message_assistant.pk]).prefetch_related(
-            Prefetch("propositions", queryset=Proposition.objects.select_related("exploitation__culture", "exploitation__gouvernorat"))
+            Prefetch("propositions", queryset=propositions_visibles())
         )
         return Response(
             {"titre": conversation.titre, "messages": MessageSerializer(messages, many=True).data},
@@ -80,7 +89,7 @@ class PropositionDecisionView(APIView):
         if decision not in ("accepter", "refuser"):
             return Response({"detail": "Décision inconnue."}, status=status.HTTP_404_NOT_FOUND)
         proposition = get_object_or_404(
-            Proposition.objects.select_related("conversation", "exploitation__culture", "exploitation__gouvernorat"),
+            propositions_visibles().select_related("conversation"),
             pk=pk, conversation__utilisateur=request.user,
         )
         try:

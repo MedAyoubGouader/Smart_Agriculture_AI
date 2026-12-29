@@ -1,0 +1,5 @@
+culture,pcode,campagne,rendement_predit_t_ha,borne_basse_t_ha,borne_haute_t_ha,moyenne_historique_t_ha,ecart_moyenne_pct,proba_faible_rendement,classe,niveau,version_modele
+dattes,TN51,2025-2026,21.35,18.84,23.86,22.8,-6.4,0.056,intermediaire,regional_indicatif,dattes_v1
+dattes,TN61,2025-2026,16.54,14.66,18.42,12.58,31.4,0.0,favorable,regional_indicatif,dattes_v1
+dattes,TN62,2025-2026,63.92,56.11,71.73,62.5,2.3,0.011,intermediaire,regional_indicatif,dattes_v1
+dattes,TN63,2025-2026,276.85,245.48,308.22,260.05,6.5,0.002,intermediaire,regional_indicatif,dattes_v1

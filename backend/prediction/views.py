@@ -1,15 +1,18 @@
+from django.db import IntegrityError
 from django.db.models import Count, Max, Min, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.permissions import EstAdministrateur
 from donnees.models import RendementHistorique
-from referentiels.models import Culture, Gouvernorat
+from referentiels.models import Categorie, Culture, Gouvernorat
 
 from . import calculs, service
+from .deploiement import CEREALES, FichiersSerializer, publier
 from .models import ImportPredictions, MetriqueModele, Prediction
 from .selection import campagne_prevision, presenter, sigmas
 from .serializers import (
@@ -47,11 +50,14 @@ class CatalogueView(generics.ListAPIView):
     def get_queryset(self):
         self.campagne = campagne_prevision()
         de_la_campagne = Q(predictions__campagne__libelle=self.campagne)
-        fiable = de_la_campagne & Q(predictions__rendement_predit_t_ha__isnull=False) & ~Q(
+        valeur = Q(predictions__rendement_predit_t_ha__isnull=False) | Q(
+            predictions__version_modele="dattes_v1", predictions__ecart_moyenne_pct__isnull=False
+        )
+        fiable = de_la_campagne & valeur & ~Q(
             predictions__classe=Prediction.Classe.NON_FIABLE
         )
         return (
-            Culture.objects.select_related("categorie", "metrique")
+            Culture.objects.filter(code__in=service.codes_actifs()).select_related("categorie", "metrique")
             .annotate(
                 annee_min=Min("historique__annee"),
                 annee_max=Max("historique__annee"),
@@ -144,7 +150,7 @@ class PredictionsGouvernoratView(APIView):
         campagne = campagne_prevision()
         sigma = sigmas()
         lignes = (
-            Prediction.objects.filter(campagne__libelle=campagne)
+            Prediction.objects.filter(campagne__libelle=campagne, culture__code__in=service.codes_actifs())
             .filter(Q(gouvernorat=gouvernorat) | Q(gouvernorat__isnull=True))
             .select_related("culture__categorie", "gouvernorat")
             .order_by("culture__ordre", "culture__nom")
@@ -209,17 +215,48 @@ class MetriquesView(APIView):
 
     def get(self, request):
         campagne = campagne_prevision()
-        metriques = MetriqueModele.objects.select_related("culture").annotate(
-            nombre_predictions=Count(
-                "culture__predictions",
-                filter=Q(culture__predictions__campagne__libelle=campagne)
-                & Q(culture__predictions__rendement_predit_t_ha__isnull=False),
-            )
-        ).order_by("culture__ordre", "culture__nom")
+        actifs = {item["culture"]: item for item in service.interrogeables()}
+        metriques = []
+        for c in Culture.objects.filter(code__in=actifs).select_related("metrique", "deploiement"):
+            score = getattr(c, "metrique", None)
+            publication = getattr(c, "deploiement", None)
+            ligne = dict(MetriqueModeleSerializer(score).data) if score else {
+                "culture": c.code, "culture_nom": c.nom, "niveau": c.niveau,
+                "version_modele": publication.version if publication else "—",
+                "bat_reference": None, "annees_test": "",
+            }
+            ligne["nombre_predictions"] = len(actifs[c.code]["gouvernorats"])
+            ligne["prevision_publiee"] = actifs[c.code].get("prevision_publiee", False)
+            ligne["publication"] = publication.date if publication else None
+            metriques.append(ligne)
         dernier = ImportPredictions.objects.first()
         return Response({
             "campagne": campagne,
             "seuils": SEUILS,
             "dernier_import": ImportPredictionsSerializer(dernier).data if dernier else None,
-            "metriques": MetriqueModeleSerializer(metriques, many=True).data,
+            "metriques": metriques,
         })
+
+
+class DeploiementView(APIView):
+    permission_classes = [IsAuthenticated, EstAdministrateur]
+    parser_classes = [MultiPartParser]
+
+    def get(self, request):
+        actives = {c["culture"] for c in service.interrogeables()}
+        return Response({
+            "campagne": campagne_prevision(),
+            "cereales": not actives.intersection(CEREALES) and
+                        MetriqueModele.objects.filter(culture__code__in=CEREALES, version_modele="cereales_v1").count() == 3,
+            "categories": list(Categorie.objects.values("code", "nom")),
+            "gouvernorats": list(Gouvernorat.objects.values("pcode", "nom")),
+        })
+
+    def post(self, request):
+        serializer = FichiersSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            cultures = publier(serializer.validated_data, request.user.username)
+        except IntegrityError:
+            return Response({"detail": "Conflit de publication. Actualisez la liste."}, status=409)
+        return Response({"cultures": cultures}, status=status.HTTP_201_CREATED)

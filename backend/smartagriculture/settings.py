@@ -108,6 +108,12 @@ DATABASES = {
     }
 }
 
+if env("DB_ENGINE", default="postgres") == "sqlite":
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db_omar.sqlite3",
+    }
+
 # Comptes (C1)
 AUTH_USER_MODEL = "comptes.Utilisateur"
 AUTHENTICATION_BACKENDS = ["comptes.backends.ConnexionBackend"]  # nom d'utilisateur ou e-mail

@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from exploitations.models import Exploitation
+from prediction import service
 
 from .models import Tache
 
@@ -16,7 +17,7 @@ class MesExploitationsField(serializers.PrimaryKeyRelatedField):
     }
 
     def get_queryset(self):
-        return Exploitation.objects.filter(proprietaire=self.context["request"].user)
+        return Exploitation.objects.filter(proprietaire=self.context["request"].user, culture__code__in=service.codes_actifs())
 
 
 class TacheSerializer(serializers.ModelSerializer):

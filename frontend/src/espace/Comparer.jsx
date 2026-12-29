@@ -141,7 +141,7 @@ export default function Comparer() {
         </section>
       )}
       {previsions && disponibles.length === 1 && !listeEnCours && (
-        <p className="sec-vide nu">Une seule culture a des données à {nomRegion} : choisissez un autre gouvernorat pour comparer.</p>
+        <p className="sec-vide nu">La comparaison nécessite deux cultures disponibles dans le même gouvernorat.</p>
       )}
 
       {previsions && A && B && (
@@ -171,7 +171,7 @@ export default function Comparer() {
 
           <p className="sec-note nu">
             Estimation issue d'un modèle statistique, non une garantie. Les rendements de cultures différentes ne se comparent
-            pas en t/ha (une tomate donne des dizaines de t/ha, une céréale quelques t/ha) : chaque culture est comparée à sa
+            pas en t/ha. Chaque culture est comparée à sa
             propre moyenne dans le gouvernorat. Sources : statistiques agricoles officielles (DGEDA, CRDA), climat CHIRPS et NASA POWER.
           </p>
         </>

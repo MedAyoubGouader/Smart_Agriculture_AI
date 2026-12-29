@@ -6,6 +6,7 @@ from django.core.management import call_command
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from unittest.mock import patch
 
 from .models import Categorie, Culture, Gouvernorat, SaisonAgricole
 
@@ -33,6 +34,7 @@ class ChargementTests(APITestCase):
         self.assertEqual(avant, apres)
 
 
+@patch("prediction.service.codes_actifs", new=lambda: ["ble_dur"])
 class RoutesPubliquesTests(APITestCase):
     @classmethod
     def setUpTestData(cls):

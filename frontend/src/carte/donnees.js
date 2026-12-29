@@ -73,8 +73,15 @@ function charger(cle, requete, ranger) {
   return promesse
 }
 
+export function actualiserCatalogue() {
+  enCours.delete('catalogue')
+  return chargerCatalogue()
+}
+
 export function chargerCatalogue() {
-  return charger('catalogue', () => api.get('/prediction/catalogue/'), (liste) => {
+  return charger('catalogue', () => api.get('/prediction/catalogue/', { timeout: 60000 }), (liste) => {
+    etat.erreur = null
+    etat.cultures = {}
     etat.codes = liste.map((c) => c.code)
     liste.forEach((c) => { etat.cultures[c.code] = { ...c, rel: REL[c.niveau] ?? 0 } })
     etat.campagne = liste.find((c) => c.prevision)?.prevision.campagne ?? null
@@ -173,7 +180,7 @@ export const prediction = (code, p) => etat.predictions[code]?.gouv[p]
 export const predictionNationale = (code) => etat.predictions[code]?.nationale
 export const metrique = (code) => etat.predictions[code]?.metrique
 export const seuils = (code) => etat.predictions[code]?.seuils ?? SEUILS_DEFAUT
-export const classeAffichee = (pr) => (pr && pr.rendement_predit_t_ha != null ? CLASSE_API[pr.classe] ?? 'na' : 'na')
+export const classeAffichee = (pr) => (pr?.rendement_predit_t_ha != null || (pr?.version_modele === 'dattes_v1' && pr.ecart_moyenne_pct != null) ? CLASSE_API[pr.classe] ?? 'na' : 'na')
 
 /** Années de la frise : les NB_ANNEES_FRISE dernières, observées ou (connecté) estimées par le modèle. */
 export function anneesCulture(code) {
@@ -228,7 +235,7 @@ export function previsionNationale(code) {
   const n = predictionNationale(code)
   if (n) return n.rendement_predit_t_ha
   const vals = Object.values(etat.predictions[code]?.gouv ?? {})
-    .filter((g) => classeAffichee(g) !== 'na').map((g) => g.rendement_predit_t_ha)
+    .filter((g) => classeAffichee(g) !== 'na' && g.rendement_predit_t_ha != null).map((g) => g.rendement_predit_t_ha)
   return vals.length ? vals.reduce((t, v) => t + v, 0) / vals.length : null
 }
 
@@ -298,7 +305,7 @@ function infoPrevision(l, p) {
     if (r == null) return { na: true, lab: INDICATEURS.risk }
     return { v: r, cls: r < 25 ? 'good' : r <= 50 ? 'mid' : 'low', txt: fmt(r, 0) + ' %', lab: 'Risque de faible rendement' }
   }
-  if (l.ind === 'anom') return { v: pr.ecart_moyenne_pct, cls, txt: signe(pr.ecart_moyenne_pct), lab: 'Écart prévu à la moyenne du gouvernorat' }
+  if (l.ind === 'anom' || pr.version_modele === 'dattes_v1') return { v: pr.ecart_moyenne_pct, cls, txt: signe(pr.ecart_moyenne_pct), lab: 'Écart prévu à la moyenne du gouvernorat' }
   return { v: pr.rendement_predit_t_ha, cls, txt: fmt(pr.rendement_predit_t_ha) + ' t/ha', lab: 'Rendement prédit' }
 }
 
@@ -361,13 +368,14 @@ export function catalogue() {
     etat.codes.forEach((code) => {
       const c = etat.cultures[code]
       if (!c.prevision) return
+      const relatif = c.prevision.version_modele === 'dattes_v1'
       cat['pred:' + code] = {
-        grp: 'pred' + c.rel, titre: (c.rel === 1 ? 'Tendance nationale — ' : 'Rendement prédit — ') + c.nom, nom: c.nom, rel: c.rel,
-        desc: descriptionPrevision(c),
-        src: `Modèle Smart Agriculture AI (${c.prevision.version_modele}) — statistiques agricoles officielles et climat`,
+        grp: 'pred' + c.rel, titre: (relatif ? 'Écart régional — ' : c.rel === 1 ? 'Tendance nationale — ' : 'Rendement prédit — ') + c.nom, nom: c.nom, rel: c.rel,
+        desc: relatif ? 'Écart indicatif par rapport à la moyenne régionale. Aucun rendement à l’hectare disponible.' : descriptionPrevision(c),
+        src: `Modèle Smart Agriculture AI (${c.prevision.version_modele})`,
         per: `Historique ${periode(c)} · prévision ${c.prevision.campagne}`,
         res: c.rel === 1 ? 'Nationale' : `Gouvernorat (${c.prevision.nombre_gouvernorats} prévus)`,
-        unite: 't/ha', couche: { kind: 'pred', crop: code, ind: 'yield' },
+        unite: relatif ? '%' : 't/ha', couche: { kind: 'pred', crop: code, ind: relatif ? 'anom' : 'yield' },
       }
     })
     const defaut = etat.codes.find(aHistorique)

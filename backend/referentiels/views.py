@@ -38,7 +38,10 @@ class CategorieListView(generics.ListAPIView):
 class CultureListView(generics.ListAPIView):
     """GET : les cultures avec leur catégorie et leur niveau de prédiction."""
 
-    queryset = Culture.objects.select_related("categorie")
+    def get_queryset(self):
+        from prediction.service import codes_actifs
+        return Culture.objects.filter(code__in=codes_actifs()).select_related("categorie")
+
     serializer_class = CultureSerializer
     permission_classes = [AllowAny]
 

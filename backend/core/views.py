@@ -12,6 +12,9 @@ class HealthView(APIView):
     def get(self, request):
         try:
             with connection.cursor() as cursor:
+                if connection.vendor == "sqlite":
+                    cursor.execute("SELECT sqlite_version()")
+                    return Response({"status": "ok", "database": f"SQLite {cursor.fetchone()[0]}"})
                 cursor.execute("SHOW server_version")
                 version = cursor.fetchone()[0]
             return Response({"status": "ok", "database": f"PostgreSQL {version}"})

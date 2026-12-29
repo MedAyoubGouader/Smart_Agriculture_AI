@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { erreursDeChamps } from '../api/client.js'
-import {
-  MESSAGE_HISTORIQUE, chargerCatalogue, codesCultures, culture as infosCulture, pret, sansModele, useDonnees,
-} from '../carte/donnees.js'
+import { MESSAGE_HISTORIQUE } from '../messages.js'
 import {
   chargerEstimationsPassees, chargerFormulaire, chargerHistorique, lancerEstimation, useEstimationsPossibles, useExploitations, useReferentiels,
 } from './donnees.js'
@@ -47,9 +45,6 @@ export default function Predictions() {
   const [envoi, setEnvoi] = useState(false)
   const [erreurs, setErreurs] = useState({})
 
-  useDonnees()
-  useEffect(() => { chargerCatalogue() }, [])
-  const historiques = pret() ? codesCultures().filter(sansModele) : []
 
   const modeEffectif = mode ?? (fermes?.length ? 'ferme' : 'region')
   const parCulture = useMemo(
@@ -153,7 +148,7 @@ export default function Predictions() {
                 {fermes?.length === 0 && <p className="sec-vide nu">Aucune exploitation enregistrée : choisissez « Une région et une culture ».</p>}
                 {fermes?.map((f) => {
                   const ok = possible(f.culture, f.gouvernorat)
-                  const historique = sansModele(f.culture)
+                  const historique = !parCulture.has(f.culture) && cultures.find((c) => c.code === f.culture)?.niveau === 'historique'
                   return (
                     <button
                       key={f.id} type="button" role="radio" aria-checked={ferme === f.id} disabled={!ok}
@@ -195,7 +190,7 @@ export default function Predictions() {
                 <div className="champ">
                   <span>Culture</span>
                   <div className="tuiles larges" role="radiogroup" aria-label="Culture">
-                    {(possibles?.cultures ?? []).map(({ culture: code }) => {
+                    {(possibles?.cultures ?? []).map(({ culture: code, nom }) => {
                       const c = cultures.find((x) => x.code === code)
                       const horsZone = region.gouvernorat && !possible(code, region.gouvernorat)
                       return (
@@ -206,26 +201,15 @@ export default function Predictions() {
                           title={horsZone ? 'Pas de modèle pour cette culture dans ce gouvernorat' : ''}
                         >
                           <Icone d={traceCulture(code, c?.categorie)} taille={24} epaisseur={1.4} />
-                          <span>{c?.nom ?? code}</span>
+                          <span>{nom ?? c?.nom ?? code}</span>
                           <small>{horsZone ? 'Pas de modèle ici' : c?.niveau === 'regional' ? 'Régionale' : 'Indicative'}</small>
                         </button>
                       )
                     })}
-                    {/* Cultures de niveau « historique » : grisées, jamais estimées. */}
-                    {historiques.map((code) => {
-                      const c = infosCulture(code)
-                      return (
-                        <button key={code} type="button" disabled className="tuile hors" title={MESSAGE_HISTORIQUE} aria-label={`${c.nom} : ${MESSAGE_HISTORIQUE}`}>
-                          <Icone d={traceCulture(code, c.categorie)} taille={24} epaisseur={1.4} />
-                          <span>{c.nom}</span>
-                          <small>Historique seulement</small>
-                        </button>
-                      )
-                    })}
+                    {possibles && !possibles.cultures.length && <p>Aucun modèle disponible pour cette campagne.</p>}
                   </div>
                   <p className="aide-champ">
                     Seules les cultures qui ont un modèle peuvent être estimées.
-                    {historiques.length > 0 && <> Cultures grisées « Historique seulement » : {MESSAGE_HISTORIQUE.charAt(0).toLowerCase() + MESSAGE_HISTORIQUE.slice(1)}</>}
                   </p>
                 </div>
               </div>
@@ -247,7 +231,7 @@ export default function Predictions() {
             <h2>Votre situation</h2>
             <p className="resume-cas">
               {nomCulture(cas.culture)} · {nomGouv(cas.gouvernorat)}
-              {cas.superficie ? ` · ${fmtHa(cas.superficie)} ha` : ' · sans superficie (rendement seul)'}
+              {cas.culture === 'dattes' ? ' · écart régional' : cas.superficie ? ` · ${fmtHa(cas.superficie)} ha` : ' · sans superficie (rendement seul)'}
               {cas.nom ? ` · « ${cas.nom} »` : ''}
             </p>
             {!formulaire.disponible ? (
@@ -257,7 +241,7 @@ export default function Predictions() {
               </div>
             ) : (
               <>
-                {formulaire.champs.length === 0 && <p className="aide-champ">Aucune question pour ce modèle : lancez directement la prédiction.</p>}
+                {formulaire.champs.length === 0 && <p className="aide-champ">Aucune autre information requise pour cette prévision régionale.</p>}
                 {formulaire.champs.map((champ) => (
                   <Question
                     key={champ.nom} champ={champ} valeur={reponses[champ.nom] ?? ''} erreur={erreurs[champ.nom]}
@@ -266,8 +250,7 @@ export default function Predictions() {
                 ))}
                 <ul className="sources-pred">
                   <li><Icone nom="coche" taille={16} epaisseur={1.6} />{formulaire.methode}</li>
-                  <li><Icone nom="coche" taille={16} epaisseur={1.6} />Statistiques agricoles officielles (DGEDA, CRDA)</li>
-                  <li><Icone nom="coche" taille={16} epaisseur={1.6} />Climat récent du gouvernorat (CHIRPS, NASA POWER)</li>
+                  <li><Icone nom="coche" taille={16} epaisseur={1.6} />Campagne {formulaire.campagne} · {nomGouv(cas.gouvernorat)}</li>
                 </ul>
               </>
             )}
@@ -349,6 +332,16 @@ function Resultat({ r, onModifier, onNouvelle }) {
         <button type="button" className="btn-or" onClick={onNouvelle}><Icone nom="plus" taille={17} epaisseur={1.8} />Nouvelle prédiction</button>
       </div>
 
+      {r.ecart_carte_pct != null ? (
+        <section className="hero-pred">
+          <div>
+            <div className="hero-etiq">Écart à la moyenne du gouvernorat</div>
+            <div className="hero-val">{r.ecart_carte_pct > 0 ? '+' : ''}{fmt(r.ecart_carte_pct, 1)}<small>%</small></div>
+          </div>
+          <p className="hero-note grand">Cette estimation régionale est indicative. L’unité du fichier ne permet pas de calculer une production par parcelle.</p>
+        </section>
+      ) : (
+      <>
       <section className="hero-pred">
         <div>
           <div className="hero-etiq">Production estimée</div>
@@ -435,6 +428,8 @@ function Resultat({ r, onModifier, onNouvelle }) {
         </section>
       </div>
 
+      </>
+      )}
       {(r.hypotheses.length > 0 || r.prevision_carte_t_ha != null) && (
         <section className="carte-ap sec-vide avec-icone grand">
           <span className="vignette"><Icone nom="info" taille={20} epaisseur={1.4} /></span>

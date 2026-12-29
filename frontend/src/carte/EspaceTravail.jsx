@@ -34,6 +34,7 @@ function CarteCouche({ couche, annee, pcodes, menuOuvert, actions, glisser }) {
   const C = couche.crop ? culture(couche.crop) : null
   const maj = (modif) => actions.modifier(couche.uid, modif)
   const m = couche.kind === 'pred' ? metrique(couche.crop) : null
+  const relatif = C?.prevision?.version_modele === 'dattes_v1'
   const charge = couche.kind !== 'pred' || estSequentielle(couche, annee)
     ? !couche.crop || historiqueCharge(couche.crop)
     : predictionsChargees(couche.crop)
@@ -98,7 +99,7 @@ function CarteCouche({ couche, annee, pcodes, menuOuvert, actions, glisser }) {
             <div className="field">
               <span className="lbl">Indicateur</span>
               <div className="chips">
-                {Object.keys(INDICATEURS).map((k) => (
+                {(relatif ? ['anom', 'hist'] : Object.keys(INDICATEURS)).map((k) => (
                   <button key={k} type="button" className={`chip ${couche.ind === k ? 'on' : ''}`} onClick={() => actions.choisirIndicateur(couche.uid, k)}>
                     {LIBELLES_INDICATEURS[k]}
                   </button>
@@ -114,13 +115,15 @@ function CarteCouche({ couche, annee, pcodes, menuOuvert, actions, glisser }) {
                 <div className="aide-legende">Couleur : prévision comparée à la moyenne historique du même gouvernorat.</div>
               )}
             </div>
-            <div className="spark">
-              <MiniCourbe culture={couche.crop} />
-              <div className="t">
-                <b className="num">{fmt(previsionNationale(couche.crop))} t/ha</b>Moyenne des gouvernorats prévue
-                {m && <span className="num"> · erreur moy. {fmt(m.mae)} t/ha</span>}
+            {relatif ? <p className="notice">Seul l’écart à la moyenne régionale est disponible pour les dattes.</p> : (
+              <div className="spark">
+                <MiniCourbe culture={couche.crop} />
+                <div className="t">
+                  <b className="num">{fmt(previsionNationale(couche.crop))} t/ha</b>Moyenne des gouvernorats prévue
+                  {m && <span className="num"> · erreur moy. {fmt(m.mae)} t/ha</span>}
+                </div>
               </div>
-            </div>
+            )}
           </>
         )}
 

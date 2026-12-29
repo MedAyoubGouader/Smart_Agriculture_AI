@@ -10,6 +10,7 @@ from django.core.management import call_command
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+from unittest.mock import patch
 
 from .management.commands.preparer_historique_crda import chiffree, minimum_recent
 from .models import RendementHistorique
@@ -173,6 +174,7 @@ class ImportHistoriqueTests(APITestCase):
         self.assertEqual(list(RendementHistorique.objects.values_list("gouvernorat__pcode", flat=True)), ["TN12"])
 
 
+@patch("prediction.service.codes_actifs", new=lambda: ["tomate"])
 class ApiHistoriqueTests(APITestCase):
     @classmethod
     def setUpTestData(cls):

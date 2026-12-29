@@ -1,6 +1,7 @@
 from datetime import timedelta
 
-from django.db.models import Count, Sum
+from django.db.models import Count, Q, Sum
+from prediction import service
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
@@ -34,7 +35,8 @@ class TableauDeBordAdminView(APIView):
     def get(self, request):
         maintenant = timezone.localtime()
         agriculteurs = Utilisateur.objects.filter(role=Utilisateur.Role.AGRICULTEUR)
-        exploitations = Exploitation.objects.all()
+        actifs = service.codes_actifs()
+        exploitations = Exploitation.objects.filter(culture__code__in=actifs)
         totaux = exploitations.aggregate(
             nombre=Count("id"),
             surface=Sum("superficie_ha"),
@@ -62,7 +64,9 @@ class TableauDeBordAdminView(APIView):
             .annotate(nombre=Count("id"), surface=Sum("superficie_ha"))
             .order_by("-surface", "gouvernorat__pcode")
         )
-        dernieres = agriculteurs.annotate(nombre_exploitations=Count("exploitations")).order_by("-date_joined")[:5]
+        dernieres = agriculteurs.annotate(nombre_exploitations=Count(
+            "exploitations", filter=Q(exploitations__culture__code__in=actifs)
+        )).order_by("-date_joined")[:5]
 
         return Response({
             "agriculteurs": {

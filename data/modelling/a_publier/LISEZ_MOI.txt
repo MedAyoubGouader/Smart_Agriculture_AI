@@ -1,0 +1,11 @@
+Déposez ici uniquement des modèles .joblib entraînés par votre équipe et de provenance vérifiée.
+Le nom attendu est le code de la culture suivi de .joblib. Un dépôt dans ce dossier ne publie rien.
+Sélectionnez le même fichier depuis l’espace administrateur, dans Modèles et prédictions.
+Le serveur compare les fichiers avant toute lecture du modèle. Gardez ce dossier hors des répertoires publics.
+
+Format régional : régresseur scikit-learn entraîné sur un DataFrame, feature_names_in_ et predict.
+Le CSV UTF-8 contient pcode, moyenne_historique (t/ha, positive) et une colonne pour chaque autre variable
+numérique saisissable. Conservez uniquement les gouvernorats couverts. Les champs culture, gouvernorat, pcode,
+annee sont fournis par Django. Le CSV des scores, facultatif, contient une seule ligne de résultats de test.
+Utilisez les gabarits proposés dans le formulaire. La campagne est celle affichée par la carte.
+Pour le profil partagé à climat mensuel, le fichier attendu est cereales.joblib et doit correspondre à cereales_v1.

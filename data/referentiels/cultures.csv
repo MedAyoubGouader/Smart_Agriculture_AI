@@ -5,10 +5,12 @@ orge,Orge,cereales,regional,3
 triticale,Triticale,cereales,regional_indicatif,4
 olive_huile,Olivier à huile,olivier,regional_indicatif,10
 olive_table,Olivier de table,olivier,historique,11
-agrumes,Agrumes,agrumes,historique,12
-dattes,Dattes,palmier_dattier,historique,13
+agrumes,Agrumes,agrumes,regional_indicatif,12
+dattes,Dattes,palmier_dattier,regional_indicatif,13
 tomate,Tomate,maraichage,regional_indicatif,20
 pomme_de_terre,Pomme de terre,maraichage,regional_indicatif,21
+pomme_de_terre_saison,Pomme de terre de saison,maraichage,regional_indicatif,21
+pomme_de_terre_arriere_saison,Pomme de terre d’arrière-saison,maraichage,regional_indicatif,22
 piment,Piment,maraichage,historique,22
 pasteque,Pastèque,maraichage,historique,23
 melon,Melon,maraichage,historique,24

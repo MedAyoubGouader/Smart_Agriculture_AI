@@ -7,6 +7,8 @@ ligne d'entrée du modèle et comment l'appeler. Les vues ne connaissent que cet
 un nouveau type de modèle = écrire un nouvel adaptateur, sans toucher aux vues.
 """
 
+import hashlib
+import io
 import math
 import warnings
 from dataclasses import asdict, dataclass, field
@@ -99,25 +101,51 @@ def manquant(valeur):
 
 
 @lru_cache(maxsize=32)
-def _charger(chemin, date_modification):
+def _charger(chemin, date_modification, taille, empreinte):
+    # Vérifier les octets qui seront désérialisés, y compris après un redémarrage.
+    source = chemin
+    if empreinte:
+        with open(chemin, "rb") as f:
+            contenu = f.read()
+        if hashlib.sha256(contenu).hexdigest() != empreinte:
+            raise Indisponible("Le fichier ne correspond pas au modèle vérifié.")
+        source = io.BytesIO(contenu)
     # Les modèles d'Ayoub ont été enregistrés avec scikit-learn 1.9.1 : ils se chargent en 1.6.1 et redonnent
     # exactement les prévisions des CSV (test CoherenceModelesTests), on masque donc l'avertissement de version.
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="Trying to unpickle estimator")
-        return joblib.load(chemin)
+        return joblib.load(source)
 
 
-def charger_modele(chemin):
+def charger_modele(chemin, empreinte=None):
     """Modèle .joblib gardé en mémoire ; rechargé automatiquement si le fichier est remplacé."""
     if not chemin.exists():
         raise Indisponible("Le fichier du modèle est absent du serveur : prévision impossible pour l'instant.")
-    return _charger(str(chemin), chemin.stat().st_mtime)
+    etat = chemin.stat()
+    try:
+        return _charger(str(chemin), etat.st_mtime_ns, etat.st_size, empreinte)
+    except Exception as exc:
+        raise Indisponible("Fichier illisible ou incompatible avec la version de scikit-learn du serveur.") from exc
+
+
+def appeler_lot(modele, colonnes, lignes):
+    """Prédire en une passe, dans le même ordre que les gouvernorats reçus."""
+    x = pd.DataFrame([{c: math.nan if manquant(v.get(c)) else v[c] for c in colonnes}
+                      for v in lignes], columns=colonnes)
+    try:
+        valeurs_predites = modele.predict(x)
+        if len(valeurs_predites) != len(lignes):
+            raise ValueError
+        valeurs = [float(v) for v in valeurs_predites]
+        if not all(math.isfinite(v) and v >= 0 for v in valeurs):
+            raise ValueError
+        return valeurs
+    except Exception as exc:
+        raise Indisponible("Le modèle ne produit pas un rendement valide avec ces variables.") from exc
 
 
 def appeler(modele, colonnes, valeurs):
-    """Le modèle reçoit un DataFrame d'une ligne aux colonnes exactes ; rendement en t/ha, jamais négatif."""
-    x = pd.DataFrame([{c: (math.nan if manquant(valeurs.get(c)) else valeurs.get(c)) for c in colonnes}])[colonnes]
-    return max(0.0, float(modele.predict(x)[0]))
+    return appeler_lot(modele, colonnes, [valeurs])[0]
 
 
 class ModelePredictif:

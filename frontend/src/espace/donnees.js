@@ -2,39 +2,45 @@
 import { useEffect, useState } from 'react'
 import api from '../api/client.js'
 
-// Les référentiels et les contours ne changent pas pendant la session : chargés une seule fois.
-let referentiels = null
+// Les cultures peuvent être publiées pendant la session.
 let contours = null
 
 export function useReferentiels() {
-  const [donnees, setDonnees] = useState(referentiels)
+  const [donnees, setDonnees] = useState(null)
   const [erreur, setErreur] = useState(false)
   useEffect(() => {
-    if (referentiels) return
-    Promise.all([api.get('/referentiels/gouvernorats/'), api.get('/referentiels/cultures/')])
+    let actif = true
+    const charger = () => Promise.all([api.get('/referentiels/gouvernorats/'), api.get('/referentiels/cultures/')])
       .then(([g, c]) => {
-        referentiels = { gouvernorats: g.data, cultures: c.data }
-        setDonnees(referentiels)
+        if (!actif) return
+        setDonnees({ gouvernorats: g.data, cultures: c.data })
+        setErreur(false)
       })
-      .catch(() => setErreur(true))
+      .catch(() => actif && setErreur(true))
+    charger()
+    window.addEventListener('focus', charger)
+    return () => { actif = false; window.removeEventListener('focus', charger) }
   }, [])
   return { referentiels: donnees, erreur }
 }
 
 // Requête GET rechargée quand `version` change (après un ajout, une modification, une suppression).
-function useLecture(url, version) {
+function useLecture(url, version, actualiser = false) {
   const [etat, setEtat] = useState({ donnees: null, erreur: false })
   useEffect(() => {
     if (!url) return undefined
     let actif = true
-    api
-      .get(url)
+    const charger = () => api
+      .get(url, { timeout: actualiser ? 60000 : 10000 })
       .then(({ data }) => actif && setEtat({ donnees: data, erreur: false }))
       .catch(() => actif && setEtat((e) => ({ ...e, erreur: true })))
+    charger()
+    if (actualiser) window.addEventListener('focus', charger)
     return () => {
+      if (actualiser) window.removeEventListener('focus', charger)
       actif = false
     }
-  }, [url, version])
+  }, [url, version, actualiser])
   return etat
 }
 
@@ -56,11 +62,13 @@ export function useUtilisateurs(filtres, version) {
 }
 export const modifierUtilisateur = (id, changements) => api.patch(`/comptes/utilisateurs/${id}/`, changements)
 // Scores des modèles importés (MAE, RMSE, R², sigma) et journal du dernier import.
-export const useMetriques = () => useLecture('/prediction/metriques/', 0)
+export const useMetriques = (version = 0) => useLecture('/prediction/metriques/', version, true)
+export const useOptionsDeploiement = () => useLecture('/prediction/deploiement/', 0, true)
+export const deployer = (formulaire) => api.post('/prediction/deploiement/', formulaire, { timeout: 120000 })
 
 // --- Prédiction à la demande (formulaire agriculteur : le serveur interroge le modèle) -------------
 // Cultures et gouvernorats où un modèle peut être lancé.
-export const useEstimationsPossibles = () => useLecture('/prediction/estimation/', 0)
+export const useEstimationsPossibles = () => useLecture('/prediction/estimation/', 0, true)
 export const chargerFormulaire = (culture, gouvernorat) =>
   api.get('/prediction/estimation/formulaire/', { params: { culture, gouvernorat } })
 // Le premier appel charge le modèle en mémoire côté serveur : délai plus long que le reste de l'API.

@@ -5,7 +5,7 @@ import CarteLeaflet from './CarteLeaflet.jsx'
 import Catalogue from './Catalogue.jsx'
 import {
   aHistorique, aPrevisionRegionale, anneeHistorique, anneesCulture, assurer, autreCulture, campagne, campagnePrevision,
-  catalogue, chargerCatalogue, cleCatalogue, codesCultures, cultureParDefaut, derniereAnnee, erreurChargement, pret,
+  catalogue, actualiserCatalogue, cleCatalogue, codesCultures, culture, cultureParDefaut, derniereAnnee, erreurChargement, pret,
   sansModele, titreCouche, useDonnees, valeursSequentielles,
 } from './donnees.js'
 import { Icone } from './elements.jsx'
@@ -35,7 +35,11 @@ const nouvelleCouche = (o) => ({ uid: ++compteurCouches, visible: true, opacity:
  */
 export default function CartePublique() {
   useDonnees()
-  useEffect(() => { chargerCatalogue() }, [])
+  useEffect(() => {
+    actualiserCatalogue()
+    window.addEventListener('focus', actualiserCatalogue)
+    return () => window.removeEventListener('focus', actualiserCatalogue)
+  }, [])
   if (!pret()) {
     return (
       <div className="cp" data-fond="sombre">
@@ -45,7 +49,7 @@ export default function CartePublique() {
       </div>
     )
   }
-  return <CarteChargee />
+  return <CarteChargee key={codesCultures().join(',')} />
 }
 
 function CarteChargee() {
@@ -223,7 +227,9 @@ function CarteChargee() {
     modifier: (uid, modif) => setCouches((cs) => cs.map((l) => (l.uid === uid ? { ...l, ...modif } : l))),
     basculerMenu: (uid) => setMenuCouche((m) => (m === uid ? null : uid)),
     choisirCulture: (uid, k) => {
-      setCouches((cs) => cs.map((l) => (l.uid === uid ? { ...l, crop: k } : l)))
+      setCouches((cs) => cs.map((l) => (l.uid === uid ? {
+        ...l, crop: k, ind: l.kind === 'pred' && culture(k).prevision?.version_modele === 'dattes_v1' ? 'anom' : l.ind,
+      } : l)))
       setMenuCouche(null)
       if (comparaison && cultureB === k) setCultureB(null)
       // Une campagne observée absente de la nouvelle culture : on revient à sa dernière campagne.
