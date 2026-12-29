@@ -17,6 +17,7 @@ base **PostgreSQL 18**.
 ├── data/modelling/   sorties des modèles (prévisions, scores, historique détaillé) — lecture seule
 ├── data/processed/   fichiers préparés pour l'import (céréales après 2020 des CRDA)
 ├── data/historique/  historique officiel affiché sur la carte, UN FICHIER PAR CULTURE (voir LISEZ_MOI.md)
+├── data/climat/      climat mensuel 1981-2026, UN FICHIER PAR GOUVERNORAT (voir LISEZ_MOI.md)
 ├── docs/             plan de réalisation
 ├── .env.example      modèle de configuration (copier en .env)
 └── .htaccess         bloque l'accès via Apache (projet placé dans htdocs)
@@ -88,8 +89,9 @@ importer dans sa base locale, dans cet ordre :
 .\venv\Scripts\python.exe manage.py importer_predictions   # prévisions et scores des modèles
 ```
 
-Pour lire l'historique sans lancer l'application : `data/historique/` (un CSV par culture, sommaire dans
-`LISEZ_MOI.md`), régénéré par `manage.py exporter_historique` après un import.
+Pour lire les données sans lancer l'application : `data/historique/` (un CSV par culture) et `data/climat/` (un
+CSV par gouvernorat, une ligne par mois), chacun avec un sommaire `LISEZ_MOI.md`. Ils sont régénérés par
+`manage.py exporter_historique` (après un import) et `manage.py exporter_climat`.
 
 Administration : http://127.0.0.1:8000/admin/ (un superutilisateur a automatiquement le rôle administrateur).
 Tests : `.\venv\Scripts\python.exe manage.py test` (l'utilisateur PostgreSQL doit avoir le droit `CREATEDB`).

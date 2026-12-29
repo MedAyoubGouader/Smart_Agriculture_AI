@@ -144,6 +144,27 @@ class ImportHistoriqueTests(APITestCase):
         apres = sorted(RendementHistorique.objects.values_list("culture__code", "gouvernorat__pcode", "annee", "rendement_t_ha"))
         self.assertEqual(avant, apres)
 
+    def test_export_climat_un_fichier_par_gouvernorat(self):
+        source = self.dossier / "climat_mensuel.csv"
+        with source.open("w", encoding="utf-8", newline="") as f:
+            ecrivain = csv.writer(f)
+            ecrivain.writerow(["pcode", "annee", "pluie_mm_01", "pluie_mm_12", "temp_moy_c_01", "pluie_mm_prec_12",
+                               "inconnue_01"])
+            ecrivain.writerow(["TN21", 1982, 80.5, 95, 10.2, 70, 1])  # prec_12 → décembre 1981
+            ecrivain.writerow(["TN21", 1983, 60, "", "", 99, 1])  # décembre 1982 déjà connu : prec ignoré
+        export = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, export, ignore_errors=True)
+        call_command("exporter_climat", source=source, dossier=export, stdout=StringIO())
+        self.assertEqual(sorted(f.name for f in export.iterdir()), ["LISEZ_MOI.md", "climat_TN21_beja.csv"])
+        with (export / "climat_TN21_beja.csv").open(encoding="utf-8-sig", newline="") as f:
+            lignes = list(csv.DictReader(f))
+        self.assertEqual([(l["annee"], l["mois"], l["campagne"], l["pluie_mm"]) for l in lignes], [
+            ("1981", "12", "1981-1982", "70.0"), ("1982", "1", "1981-1982", "80.5"),
+            ("1982", "12", "1982-1983", "95.0"), ("1983", "1", "1982-1983", "60.0"),
+        ])
+        self.assertEqual(lignes[1]["temp_moy_c"], "10.2")
+        self.assertEqual(lignes[3]["temp_moy_c"], "")
+
     def test_vide_puis_recharge(self):
         self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN31", 2010, 100, 5000)])
         self.importer()
