@@ -4,6 +4,7 @@ service de prédiction (formulaire agriculteur) avec de faux modèles, et cohér
 """
 
 import csv
+import hashlib
 import json
 import math
 import shutil
@@ -418,6 +419,24 @@ class ServicePredictionTests(DossierModelesMixin, APITestCase):
         reponse = self.client.get(reverse("prediction:estimation"))
         par_culture = {c["culture"]: c["gouvernorats"] for c in reponse.data["cultures"]}
         self.assertEqual(par_culture, {"ble_dur": ["TN31"], "olive_huile": ["TN21"]})
+
+    def test_empreinte_du_fichier_de_la_version_importee(self):
+        dossier = Path(settings.MODELLING_DIR)
+        fichier = dossier / "modele" / "modele_v_test.joblib"
+        manifeste = dossier / "modele" / "integrite.json"
+        modele = service.modele_pour("ble_dur")
+        self.assertEqual((modele.chemin_modele(), modele.empreinte), (fichier, None))  # pas de manifeste
+
+        empreinte = hashlib.sha256(fichier.read_bytes()).hexdigest()
+        manifeste.write_text(json.dumps({"modele_v_test.joblib": empreinte, "modele_v_ancien.joblib": "0"}),
+                             encoding="utf-8")
+        modele = service.modele_pour("ble_dur")
+        self.assertEqual((modele.chemin_modele(), modele.empreinte), (fichier, empreinte))
+        self.assertIsNotNone(modele.modele())
+
+        manifeste.write_text(json.dumps({"modele_v_test.joblib": "0" * 64}), encoding="utf-8")
+        with self.assertRaises(service.Indisponible):  # fichier modifié depuis l'export : jamais chargé
+            service.modele_pour("ble_dur").modele()
 
     def test_formules_du_climat(self):
         ligne = {f"pluie_mm_prec_{m:02d}": 30.0 for m in (9, 10, 11, 12)}

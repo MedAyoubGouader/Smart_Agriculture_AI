@@ -1,6 +1,7 @@
 {
   "modele_agrumes_v1.joblib": "26db992ba47b67dba349c03706502d3e0218d6c2df9ca473ff30132d8e0edef7",
   "modele_cereales_v1.joblib": "16bd8d5e6abf44db76ef0456727f384234f10d04ccdf78c694b38ca216fbc7ac",
+  "modele_cereales_v2.joblib": "30a3c6e6ea5059c57568bb1e2542f6cfcfc2bab3da49d08fbf4eb3f8c501aa41",
   "modele_dattes_v1.joblib": "d1017e99c7dc496bf9dfa2d9f9df9b9b5751a1e65085fe4f50a646dc85a4718b",
   "modele_olive_huile_v1.joblib": "34fc70c36cb4a0c6fc4636d8fd15e8dba38c7111404eb6582921f0d3a4c34dba",
   "modele_pomme_de_terre_arriere_saison_v1.joblib": "8d04807cbaf71f24160baf0f25ec496dea8e51efba26a4e7c7e8c979d480a782",

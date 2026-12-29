@@ -90,13 +90,9 @@ class ModeleClimatMensuel(ModelePredictif):
         super().__init__(source)  # data/variables_<groupe>.csv
         self.dossier = source.parent.parent
         self.groupe = source.stem.removeprefix("variables_")
+        # Empreintes SHA-256 des modèles versionnés : un fichier listé n'est chargé que s'il est intact.
         manifeste = self.dossier / "modele" / "integrite.json"
-        if manifeste.exists():
-            empreintes = json.loads(manifeste.read_text(encoding="utf-8"))
-            nom = f"modele_{self.groupe}_v1.joblib"
-            if nom in empreintes:
-                self.fichier_deploye = manifeste.parent / nom
-                self.empreinte = empreintes[nom]
+        self.empreintes = json.loads(manifeste.read_text(encoding="utf-8")) if manifeste.exists() else {}
         lignes, colonnes = lire_csv(source)
         self.variables = [c for c in colonnes if c not in ("culture", "pcode")]
         self.lignes = {
@@ -117,8 +113,15 @@ class ModeleClimatMensuel(ModelePredictif):
     empreinte = None
 
     def chemin_modele(self, culture=None):
+        """Fichier de la version importée (métriques), à défaut le dernier modele_<groupe>*.joblib.
+        Fixe aussi l'empreinte attendue (integrite.json), sauf pour un modèle publié depuis l'administration."""
         if self.fichier_deploye:
             return self.fichier_deploye
+        chemin = self._chemin_version()
+        self.empreinte = self.empreintes.get(chemin.name)
+        return chemin
+
+    def _chemin_version(self):
         versions = MetriqueModele.objects.filter(culture__code__in=self.cultures()).values_list(
             "version_modele", flat=True
         )

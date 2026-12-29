@@ -1,4 +1,4 @@
 culture,mae,rmse,r2,mae_reference,ecart_type_erreur,version_modele,annees_test
-ble_dur,0.435,0.7,0.486,0.563,0.446,cereales_v1,2013-2020
-ble_tendre,0.369,0.485,0.563,0.507,0.579,cereales_v1,2013-2020
-orge,0.321,0.451,0.532,0.401,0.356,cereales_v1,2013-2020
+ble_dur,0.436,0.701,0.486,0.563,0.701,cereales_v2,2013-2020
+ble_tendre,0.369,0.485,0.562,0.507,0.485,cereales_v2,2013-2020
+orge,0.324,0.452,0.53,0.403,0.452,cereales_v2,2013-2020

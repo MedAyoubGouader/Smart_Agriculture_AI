@@ -177,9 +177,9 @@ def verifier_et_publier(d, fichier, empreinte, auteur):
         publication = Deploiement(culture=culture, profil=d["profil"], campagne=campagne.libelle,
                                    empreinte=empreinte, fichier=fichier.name, auteur=auteur)
         if groupe:
-            score = MetriqueModele.objects.filter(culture=culture, version_modele="cereales_v1").first()
+            score = MetriqueModele.objects.filter(culture=culture, version_modele__startswith="cereales_").first()
             if not score or not existantes.exists():
-                raise Erreur("Les références du modèle cereales_v1 sont absentes pour cette campagne.")
+                raise Erreur("Les références du modèle céréales sont absentes pour cette campagne.")
             publication.version = score.version_modele
         else:
             anciens_scores = MetriqueModele.objects.filter(culture=culture)
@@ -208,7 +208,7 @@ def verifier_et_publier(d, fichier, empreinte, auteur):
             for ligne in existantes.filter(rendement_predit_t_ha__isnull=False).select_related("gouvernorat"):
                 entree = modele.entree(code, ligne.gouvernorat, {}, None, campagne.date_fin.year)
                 if abs(modele.predire(code, entree) - ligne.rendement_predit_t_ha) > 0.01:
-                    raise Erreur("Le résultat diffère des prévisions de la version cereales_v1.")
+                    raise Erreur(f"Le résultat diffère des prévisions de la version {publication.version}.")
         publication.save()
         resultat.append({"nom": culture.nom, "code": code, "zones": len(zones)})
     return resultat

@@ -247,7 +247,7 @@ class DeploiementView(APIView):
         return Response({
             "campagne": campagne_prevision(),
             "cereales": not actives.intersection(CEREALES) and
-                        MetriqueModele.objects.filter(culture__code__in=CEREALES, version_modele="cereales_v1").count() == 3,
+                        MetriqueModele.objects.filter(culture__code__in=CEREALES, version_modele__startswith="cereales_").count() == 3,
             "categories": list(Categorie.objects.values("code", "nom")),
             "gouvernorats": list(Gouvernorat.objects.values("pcode", "nom")),
         })

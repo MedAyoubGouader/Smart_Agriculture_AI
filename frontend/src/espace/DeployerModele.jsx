@@ -59,7 +59,7 @@ export default function DeployerModele({ onFermer, onPublie }) {
               <label>Format du modèle
                 <select name="profil" value={profil} onChange={(e) => { choisir(e.target.value); signaler('') }}>
                   <option value="tableau">Régression par gouvernorat</option>
-                  {options.cereales && <option value="cereales">Modèle commun à climat mensuel · cereales_v1</option>}
+                  {options.cereales && <option value="cereales">Modèle commun à climat mensuel · céréales</option>}
                 </select>
               </label>
               {!groupe ? <>

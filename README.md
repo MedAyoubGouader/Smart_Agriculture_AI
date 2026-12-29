@@ -17,6 +17,8 @@ base **PostgreSQL 18**.
 ├── data/modelling/   sorties des modèles (prévisions, scores, historique détaillé) — lecture seule
 ├── data/processed/   fichiers préparés : céréales après 2020 des CRDA, entrées du notebook céréales
 │                     (dataset_cereales.csv, climat_cereales.csv : python manage.py preparer_dataset_cereales)
+├── notebooks/        modelisation_cereale_v2.ipynb : entraînement du modèle céréales (local ou Colab,
+│                     scikit-learn 1.6.1) ; écrit ses fichiers dans data/modelling/, puis importer_predictions
 ├── data/historique/  historique officiel affiché sur la carte, UN FICHIER PAR CULTURE (voir LISEZ_MOI.md)
 ├── data/climat/      climat mensuel 1981-2026, UN FICHIER PAR GOUVERNORAT (voir LISEZ_MOI.md)
 ├── docs/             plan de réalisation
