@@ -1,0 +1,27 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+ail,Ail,TN13,Ben Arous,2017-2018,2018,3.0,21.0,7.0,CRDA_BenArous_hiver
+ail,Ail,TN13,Ben Arous,2018-2019,2019,1.0,7.0,7.0,CRDA_BenArous_hiver
+ail,Ail,TN13,Ben Arous,2019-2020,2020,3.0,18.0,6.0,CRDA_BenArous_hiver
+ail,Ail,TN13,Ben Arous,2020-2021,2021,2.0,12.0,6.0,CRDA_BenArous_hiver
+ail,Ail,TN13,Ben Arous,2021-2022,2022,2.0,12.0,6.0,CRDA_BenArous_hiver
+ail,Ail,TN13,Ben Arous,2022-2023,2023,1.0,7.0,7.0,CRDA_BenArous_hiver
+ail,Ail,TN23,Le Kef,2021-2022,2022,35.0,245.0,7.0,CRDA_Kef_9dc9abff
+ail,Ail,TN32,Monastir,2012-2013,2013,1.0,10.0,10.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2013-2014,2014,0.5,11.0,22.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2014-2015,2015,1.0,20.0,20.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2015-2016,2016,1.0,15.0,15.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2016-2017,2017,2.1,43.0,20.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2017-2018,2018,1.5,30.0,20.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2018-2019,2019,3.5,70.0,20.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2019-2020,2020,2.0,40.0,20.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2020-2021,2021,3.0,51.0,17.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2021-2022,2022,0.5,15.0,30.0,Monastir_hiver
+ail,Ail,TN32,Monastir,2022-2023,2023,2.0,20.0,10.0,Monastir_hiver
+ail,Ail,TN42,Kasserine,2021-2022,2022,182.0,1820.0,10.0,CRDA_Kasserine_hiv
+ail,Ail,TN42,Kasserine,2022-2023,2023,182.0,1820.0,10.0,CRDA_Kasserine_hiv
+ail,Ail,TN42,Kasserine,2023-2024,2024,181.0,1810.0,10.0,CRDA_Kasserine_hiv
+ail,Ail,TN43,Sidi Bouzid,2020-2021,2021,5.0,50.0,10.0,SB_7_hiver
+ail,Ail,TN43,Sidi Bouzid,2021-2022,2022,10.0,100.0,10.0,SB_7_hiver
+ail,Ail,TN43,Sidi Bouzid,2022-2023,2023,25.0,250.0,10.0,SB_7_hiver
+ail,Ail,TN43,Sidi Bouzid,2023-2024,2024,2.0,20.0,10.0,SB_7_hiver
+ail,Ail,TN43,Sidi Bouzid,2024-2025,2025,650.0,6500.0,10.0,SB_7_hiver

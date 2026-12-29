@@ -1,0 +1,13 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+abricot,Abricotier,TN11,Tunis,2022-2023,2023,0.5,3.0,6.0,CRDA_Tunis_arbo
+abricot,Abricotier,TN23,Le Kef,2021-2022,2022,100.0,8.5,0.085,CRDA_Kef_b6cda6d4
+abricot,Abricotier,TN23,Le Kef,2022-2023,2023,38.0,64.0,1.6842,CRDA_Kef_b6cda6d4
+abricot,Abricotier,TN23,Le Kef,2023-2024,2024,27.0,112.0,4.1481,CRDA_Kef_b6cda6d4
+abricot,Abricotier,TN23,Le Kef,2024-2025,2025,27.0,134.0,4.963,CRDA_Kef_b6cda6d4
+abricot,Abricotier,TN42,Kasserine,2021-2022,2022,1434.0,4300.0,2.9986,CRDA_Kasserine_fruits
+abricot,Abricotier,TN42,Kasserine,2022-2023,2023,1440.0,5600.0,3.8889,CRDA_Kasserine_fruits
+abricot,Abricotier,TN43,Sidi Bouzid,2020-2021,2021,392.0,2374.0,6.0561,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+abricot,Abricotier,TN43,Sidi Bouzid,2021-2022,2022,382.0,2676.0,7.0052,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+abricot,Abricotier,TN43,Sidi Bouzid,2022-2023,2023,349.0,680.0,1.9484,CRDA_SB_arbo_irr
+abricot,Abricotier,TN43,Sidi Bouzid,2023-2024,2024,305.0,2250.0,7.377,CRDA_SB_arbo_irr
+abricot,Abricotier,TN43,Sidi Bouzid,2024-2025,2025,276.0,2800.0,10.1449,CRDA_SB_arbo_irr

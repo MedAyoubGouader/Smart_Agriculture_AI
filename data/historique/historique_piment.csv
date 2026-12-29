@@ -1,0 +1,36 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+piment,Piment,TN12,Ariana,2009-2010,2010,26.0,312.0,12.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2010-2011,2011,27.0,270.0,10.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2011-2012,2012,6.0,60.0,10.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2012-2013,2013,8.0,80.0,10.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2013-2014,2014,14.0,140.0,10.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2014-2015,2015,17.5,210.0,12.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2015-2016,2016,11.0,90.0,8.1818,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2016-2017,2017,17.0,205.0,12.0588,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2017-2018,2018,12.5,100.0,8.0,CRDA_Ariana_mar
+piment,Piment,TN12,Ariana,2018-2019,2019,12.0,120.0,10.0,CRDA_Ariana_mar
+piment,Piment,TN13,Ben Arous,2017-2018,2018,11.0,165.0,15.0,CRDA_BenArous_ete
+piment,Piment,TN13,Ben Arous,2018-2019,2019,21.0,420.0,20.0,CRDA_BenArous_ete
+piment,Piment,TN23,Le Kef,2021-2022,2022,425.0,12750.0,30.0,CRDA_Kef_54b34f7c
+piment,Piment,TN32,Monastir,2012-2013,2013,487.5,20952.2,42.9788,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2013-2014,2014,571.4,26949.0,47.1631,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2014-2015,2015,643.0,33043.8,51.3893,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2015-2016,2016,481.8,21288.3,44.1822,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2016-2017,2017,541.9,14832.5,27.3692,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2017-2018,2018,462.4,21450.4,46.3883,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2018-2019,2019,437.2,20150.5,46.0846,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2019-2020,2020,585.5,31712.0,54.1623,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2020-2021,2021,550.8,30955.6,56.2012,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2021-2022,2022,432.4,17870.0,41.3275,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2022-2023,2023,498.0,20328.0,40.8193,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN32,Monastir,2023-2024,2024,221.6,7264.0,32.7872,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+piment,Piment,TN41,Kairouan,2019-2020,2020,6750.0,94500.0,14.0,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+piment,Piment,TN41,Kairouan,2020-2021,2021,6792.7,101675.0,14.9683,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-"
+piment,Piment,TN41,Kairouan,2021-2022,2022,285.5,4300.0,15.0613,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, dcd7e105-79f6-4d62-a209-088016217f74"
+piment,Piment,TN41,Kairouan,2022-2023,2023,10790.0,161850.0,15.0,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+piment,Piment,TN41,Kairouan,2023-2024,2024,11640.0,175200.0,15.0515,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+piment,Piment,TN43,Sidi Bouzid,2020-2021,2021,2850.0,69750.0,24.4737,"SB_346_arriere_saison, SB_7_ete"
+piment,Piment,TN43,Sidi Bouzid,2021-2022,2022,2500.0,62500.0,25.0,SB_7_ete
+piment,Piment,TN43,Sidi Bouzid,2022-2023,2023,2475.0,37125.0,15.0,"SB_346_arriere_saison, SB_7_ete"
+piment,Piment,TN43,Sidi Bouzid,2023-2024,2024,1478.0,22170.0,15.0,"SB_346_arriere_saison, SB_351_primeur, SB_7_ete"
+piment,Piment,TN61,Gafsa,2018-2019,2019,350.0,8750.0,25.0,CRDA_Gafsa_mar

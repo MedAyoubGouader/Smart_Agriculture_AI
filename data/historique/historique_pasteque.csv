@@ -1,0 +1,41 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+pasteque,Pastèque,TN11,Tunis,2020-2021,2021,1.0,20.0,20.0,TUNIS_MAR_ete
+pasteque,Pastèque,TN11,Tunis,2021-2022,2022,1.0,20.0,20.0,TUNIS_MAR_ete
+pasteque,Pastèque,TN12,Ariana,2004-2005,2005,223.0,3815.0,17.1076,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2005-2006,2006,238.0,5236.0,22.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2007-2008,2008,128.0,2150.0,16.7969,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2009-2010,2010,218.0,4375.0,20.0688,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2010-2011,2011,215.0,3870.0,18.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2011-2012,2012,207.5,4150.0,20.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2012-2013,2013,84.0,1690.0,20.119,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2013-2014,2014,98.0,2450.0,25.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2014-2015,2015,119.0,2435.0,20.4622,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2015-2016,2016,140.0,2850.0,20.3571,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2016-2017,2017,97.5,1950.0,20.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2017-2018,2018,107.2,2165.0,20.1865,CRDA_Ariana_mar
+pasteque,Pastèque,TN12,Ariana,2018-2019,2019,170.0,3400.0,20.0,CRDA_Ariana_mar
+pasteque,Pastèque,TN13,Ben Arous,2017-2018,2018,16.0,960.0,60.0,CRDA_BenArous_ete
+pasteque,Pastèque,TN13,Ben Arous,2018-2019,2019,10.0,700.0,70.0,CRDA_BenArous_ete
+pasteque,Pastèque,TN32,Monastir,2012-2013,2013,63.0,1920.0,30.4762,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2013-2014,2014,234.8,4675.0,19.9148,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2014-2015,2015,176.7,5040.0,28.531,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2015-2016,2016,53.0,1855.2,35.0378,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2016-2017,2017,159.2,3070.2,19.2873,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2017-2018,2018,107.1,3035.5,28.3427,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2018-2019,2019,81.5,2830.8,34.7545,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2019-2020,2020,199.3,6277.2,31.4886,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2020-2021,2021,204.2,6292.3,30.8144,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2021-2022,2022,194.0,6104.0,31.4639,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2022-2023,2023,113.0,3398.0,30.0708,Monastir_ete
+pasteque,Pastèque,TN32,Monastir,2023-2024,2024,65.0,1920.0,29.5385,Monastir_ete
+pasteque,Pastèque,TN41,Kairouan,2019-2020,2020,770.0,30750.0,39.9351,dcd7e105-79f6-4d62-a209-088016217f74
+pasteque,Pastèque,TN41,Kairouan,2020-2021,2021,865.0,34150.0,39.4798,"c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-088016217f74"
+pasteque,Pastèque,TN41,Kairouan,2021-2022,2022,670.0,26700.0,39.8507,dcd7e105-79f6-4d62-a209-088016217f74
+pasteque,Pastèque,TN41,Kairouan,2022-2023,2023,595.0,23700.0,39.8319,dcd7e105-79f6-4d62-a209-088016217f74
+pasteque,Pastèque,TN41,Kairouan,2023-2024,2024,1355.0,36300.0,26.7897,"c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-088016217f74"
+pasteque,Pastèque,TN42,Kasserine,2021-2022,2022,440.0,13200.0,30.0,CRDA_Kasserine_ete
+pasteque,Pastèque,TN42,Kasserine,2022-2023,2023,13200.0,440.0,0.0333,CRDA_Kasserine_ete
+pasteque,Pastèque,TN43,Sidi Bouzid,2020-2021,2021,2501.0,102510.0,40.9876,"SB_347_primeur, SB_351_primeur, SB_7_ete"
+pasteque,Pastèque,TN43,Sidi Bouzid,2021-2022,2022,1130.0,45850.0,40.5752,"SB_351_primeur, SB_7_ete"
+pasteque,Pastèque,TN43,Sidi Bouzid,2022-2023,2023,1530.0,68850.0,45.0,"SB_347_primeur, SB_351_primeur, SB_7_ete"
+pasteque,Pastèque,TN43,Sidi Bouzid,2023-2024,2024,194.0,8660.0,44.6392,"SB_346_arriere_saison, SB_351_primeur, SB_7_ete"

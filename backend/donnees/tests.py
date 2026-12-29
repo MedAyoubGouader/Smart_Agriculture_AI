@@ -118,6 +118,32 @@ class ImportHistoriqueTests(APITestCase):
         self.assertFalse(chiffree({"superficie_ha": 10.0, "production_t": "  *  "}))
         self.assertFalse(chiffree({"superficie_ha": float("nan"), "production_t": 1.0}))
 
+    def test_export_un_fichier_par_culture_reimportable(self):
+        self.ecrire("historique_tomate.csv", COLONNES, [
+            ligne("tomate", "TN31", 2010, 100, 5000),
+            ligne("tomate", "TN31", 2010, 60, 3600, regime="irrigue"),  # détail ignoré : tous_regimes existe
+            ligne("tomate", "TN12", 2011, 30, 900, regime="irrigue"),
+            ligne("tomate", "TN12", 2011, 70, 1400, regime="pluvial"),
+        ])
+        self.ecrire("historique_ail.csv", COLONNES, [ligne("ail", "TN31", 2012, 10, 80)])
+        self.importer()
+        export = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, export, ignore_errors=True)
+        (export / "historique_ancienne.csv").write_text("x\n", encoding="utf-8")  # fichier périmé : supprimé
+        call_command("exporter_historique", dossier=export, stdout=StringIO())
+        self.assertEqual(sorted(f.name for f in export.iterdir()),
+                         ["LISEZ_MOI.md", "historique_ail.csv", "historique_tomate.csv"])
+        with (export / "historique_tomate.csv").open(encoding="utf-8-sig", newline="") as f:
+            lignes = list(csv.DictReader(f))
+        self.assertEqual([(l["pcode"], l["campagne"], l["superficie_ha"]) for l in lignes],
+                         [("TN12", "2010-2011", "100.0"), ("TN31", "2009-2010", "100.0")])
+        self.assertIn("`historique_tomate.csv`", (export / "LISEZ_MOI.md").read_text(encoding="utf-8"))
+        # Réimporter les fichiers exportés redonne la même base.
+        avant = sorted(RendementHistorique.objects.values_list("culture__code", "gouvernorat__pcode", "annee", "rendement_t_ha"))
+        call_command("importer_historique", dossier=export, stdout=StringIO())
+        apres = sorted(RendementHistorique.objects.values_list("culture__code", "gouvernorat__pcode", "annee", "rendement_t_ha"))
+        self.assertEqual(avant, apres)
+
     def test_vide_puis_recharge(self):
         self.ecrire("historique_tomate.csv", COLONNES, [ligne("tomate", "TN31", 2010, 100, 5000)])
         self.importer()

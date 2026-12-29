@@ -1,0 +1,180 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+agrumes,Agrumes,TN11,Tunis,2010-2011,2011,10.0,50.0,5.0,DGPA_agrumes
+agrumes,Agrumes,TN11,Tunis,2013-2014,2014,10.0,50.0,5.0,DGPA_agrumes
+agrumes,Agrumes,TN11,Tunis,2014-2015,2015,10.0,60.0,6.0,DGPA_agrumes
+agrumes,Agrumes,TN11,Tunis,2015-2016,2016,10.0,40.0,4.0,DGPA_agrumes
+agrumes,Agrumes,TN11,Tunis,2016-2017,2017,6.0,60.0,10.0,DGPA_agrumes
+agrumes,Agrumes,TN11,Tunis,2017-2018,2018,9.0,113.3,12.5889,"CRDA_Tunis_arbo, DGPA_agrumes"
+agrumes,Agrumes,TN11,Tunis,2018-2019,2019,6.0,96.5,16.0833,"CRDA_Tunis_arbo, DGPA_agrumes"
+agrumes,Agrumes,TN11,Tunis,2019-2020,2020,5.7,97.0,17.0175,"CRDA_Tunis_arbo, DGPA_agrumes"
+agrumes,Agrumes,TN11,Tunis,2020-2021,2021,3.0,28.4,9.4667,CRDA_Tunis_arbo
+agrumes,Agrumes,TN11,Tunis,2021-2022,2022,3.0,29.0,9.6667,CRDA_Tunis_arbo
+agrumes,Agrumes,TN11,Tunis,2022-2023,2023,3.0,28.0,9.3333,CRDA_Tunis_arbo
+agrumes,Agrumes,TN12,Ariana,2009-2010,2010,400.0,3700.0,9.25,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2010-2011,2011,400.0,4110.0,10.275,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2011-2012,2012,435.0,4725.0,10.8621,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2012-2013,2013,435.0,5197.0,11.9471,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2013-2014,2014,435.0,5940.0,13.6552,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2014-2015,2015,315.5,6660.0,21.1094,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2015-2016,2016,313.0,3470.0,11.0863,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2016-2017,2017,313.0,5090.0,16.262,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2017-2018,2018,314.6,5001.0,15.8964,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2018-2019,2019,237.6,5060.0,21.2963,DGPA_agrumes
+agrumes,Agrumes,TN12,Ariana,2019-2020,2020,325.1,3405.0,10.4737,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2009-2010,2010,1380.0,32185.0,23.3225,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2010-2011,2011,1380.0,35600.0,25.7971,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2011-2012,2012,1410.0,31860.0,22.5957,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2012-2013,2013,1410.0,32870.0,23.3121,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2013-2014,2014,1410.0,32680.0,23.1773,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2014-2015,2015,1160.0,33150.0,28.5776,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2015-2016,2016,1537.0,25335.0,16.4834,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2016-2017,2017,1600.0,31870.0,19.9187,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2017-2018,2018,1600.0,23600.0,14.75,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2018-2019,2019,1690.0,33250.0,19.6746,DGPA_agrumes
+agrumes,Agrumes,TN13,Ben Arous,2019-2020,2020,1700.0,26000.0,15.2941,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2009-2010,2010,450.0,3800.0,8.4444,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2010-2011,2011,450.0,4000.0,8.8889,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2011-2012,2012,480.0,4400.0,9.1667,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2012-2013,2013,480.0,4500.0,9.375,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2013-2014,2014,480.0,4735.0,9.8646,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2014-2015,2015,390.0,5200.0,13.3333,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2015-2016,2016,440.0,5100.0,11.5909,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2016-2017,2017,440.0,6000.0,13.6364,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2017-2018,2018,440.0,5150.0,11.7045,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2018-2019,2019,471.0,4975.0,10.5626,DGPA_agrumes
+agrumes,Agrumes,TN14,Manouba,2019-2020,2020,449.0,4900.0,10.9131,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2009-2010,2010,15300.0,228210.0,14.9157,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2010-2011,2011,15300.0,258000.0,16.8627,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2011-2012,2012,17500.0,266000.0,15.2,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2012-2013,2013,17500.0,240000.0,13.7143,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2013-2014,2014,17543.0,255000.0,14.5357,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2014-2015,2015,17500.0,321700.0,18.3829,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2015-2016,2016,18570.0,284100.0,15.2989,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2016-2017,2017,18000.0,450000.0,25.0,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2017-2018,2018,19204.0,255000.0,13.2785,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2018-2019,2019,19200.0,330000.0,17.1875,DGPA_agrumes
+agrumes,Agrumes,TN15,Nabeul,2019-2020,2020,19203.0,267400.0,13.9249,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2009-2010,2010,120.0,328.0,2.7333,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2010-2011,2011,127.0,258.0,2.0315,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2011-2012,2012,127.0,430.0,3.3858,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2012-2013,2013,127.0,488.0,3.8425,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2013-2014,2014,127.0,590.0,4.6457,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2014-2015,2015,124.0,845.0,6.8145,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2015-2016,2016,164.5,1500.0,9.1185,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2016-2017,2017,176.5,1630.0,9.2351,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2017-2018,2018,184.0,1728.0,9.3913,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2018-2019,2019,192.8,1894.0,9.8262,DGPA_agrumes
+agrumes,Agrumes,TN16,Zaghouan,2019-2020,2020,184.0,2200.0,11.9565,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2009-2010,2010,1176.0,18400.0,15.6463,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2010-2011,2011,1176.0,21900.0,18.6224,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2011-2012,2012,1223.0,22400.0,18.3156,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2012-2013,2013,1223.0,16140.0,13.1971,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2013-2014,2014,1223.0,21100.0,17.2527,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2014-2015,2015,1126.0,22420.0,19.9112,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2015-2016,2016,1315.0,22655.0,17.2281,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2016-2017,2017,1315.0,20000.0,15.2091,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2017-2018,2018,1330.0,18000.0,13.5338,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2018-2019,2019,1330.0,20000.0,15.0376,DGPA_agrumes
+agrumes,Agrumes,TN17,Bizerte,2019-2020,2020,1330.0,18000.0,13.5338,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2009-2010,2010,420.0,2750.0,6.5476,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2010-2011,2011,420.0,3900.0,9.2857,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2011-2012,2012,475.0,4000.0,8.4211,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2012-2013,2013,475.0,4500.0,9.4737,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2013-2014,2014,475.0,5000.0,10.5263,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2014-2015,2015,450.0,5500.0,12.2222,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2015-2016,2016,535.0,6500.0,12.1495,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2016-2017,2017,560.0,7000.0,12.5,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2017-2018,2018,560.0,5000.0,8.9286,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2018-2019,2019,485.0,7800.0,16.0825,DGPA_agrumes
+agrumes,Agrumes,TN21,Béja,2019-2020,2020,565.0,8500.0,15.0442,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2009-2010,2010,1025.0,8500.0,8.2927,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2010-2011,2011,1025.0,8615.0,8.4049,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2011-2012,2012,1045.0,11150.0,10.6699,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2012-2013,2013,1045.0,11695.0,11.1914,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2013-2014,2014,1045.0,13110.0,12.5455,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2014-2015,2015,1045.0,12220.0,11.6938,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2015-2016,2016,1045.0,12240.0,11.7129,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2016-2017,2017,1069.0,13650.0,12.7689,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2017-2018,2018,1091.0,10865.0,9.9588,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2018-2019,2019,951.1,9049.0,9.5142,DGPA_agrumes
+agrumes,Agrumes,TN22,Jendouba,2019-2020,2020,911.5,8553.0,9.3834,DGPA_agrumes
+agrumes,Agrumes,TN23,Le Kef,2018-2019,2019,8.0,47.0,5.875,DGPA_agrumes
+agrumes,Agrumes,TN23,Le Kef,2019-2020,2020,8.0,55.0,6.875,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2013-2014,2014,50.0,500.0,10.0,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2014-2015,2015,53.0,500.0,9.434,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2015-2016,2016,82.0,660.0,8.0488,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2016-2017,2017,83.0,600.0,7.2289,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2017-2018,2018,84.0,499.0,5.9405,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2018-2019,2019,89.0,402.0,4.5169,DGPA_agrumes
+agrumes,Agrumes,TN24,Siliana,2019-2020,2020,79.0,386.0,4.8861,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2009-2010,2010,185.0,395.0,2.1351,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2010-2011,2011,185.0,562.0,3.0378,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2011-2012,2012,202.0,594.0,2.9406,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2012-2013,2013,202.0,572.0,2.8317,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2013-2014,2014,202.5,780.0,3.8519,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2014-2015,2015,227.0,887.0,3.9075,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2015-2016,2016,236.0,640.0,2.7119,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2016-2017,2017,225.0,728.0,3.2356,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2017-2018,2018,234.5,638.0,2.7207,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2018-2019,2019,261.5,560.0,2.1415,DGPA_agrumes
+agrumes,Agrumes,TN31,Sousse,2019-2020,2020,252.0,300.0,1.1905,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2009-2010,2010,40.0,168.0,4.2,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2010-2011,2011,40.0,168.0,4.2,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2011-2012,2012,42.5,189.0,4.4471,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2012-2013,2013,42.5,206.0,4.8471,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2013-2014,2014,42.5,191.0,4.4941,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2014-2015,2015,44.0,200.0,4.5455,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2015-2016,2016,45.0,189.0,4.2,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2016-2017,2017,46.5,187.0,4.0215,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2017-2018,2018,53.5,100.0,1.8692,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2018-2019,2019,53.7,271.3,5.0504,DGPA_agrumes
+agrumes,Agrumes,TN32,Monastir,2019-2020,2020,47.0,287.0,6.1064,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2009-2010,2010,1305.0,8000.0,6.1303,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2010-2011,2011,1305.0,13000.0,9.9617,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2011-2012,2012,1371.0,12500.0,9.1174,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2012-2013,2013,1371.0,12000.0,8.7527,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2013-2014,2014,1371.0,13200.0,9.628,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2014-2015,2015,1170.0,15300.0,13.0769,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2015-2016,2016,1520.0,11700.0,7.6974,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2016-2017,2017,1600.0,14700.0,9.1875,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2017-2018,2018,1630.0,12400.0,7.6074,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2018-2019,2019,1657.0,16700.0,10.0785,DGPA_agrumes
+agrumes,Agrumes,TN41,Kairouan,2019-2020,2020,1690.0,14820.0,8.7692,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2009-2010,2010,125.0,492.5,3.94,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2010-2011,2011,125.0,581.0,4.648,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2011-2012,2012,217.0,657.0,3.0276,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2012-2013,2013,217.0,804.0,3.7051,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2013-2014,2014,217.0,1027.0,4.7327,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2014-2015,2015,151.0,3053.0,20.2185,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2015-2016,2016,229.0,1200.0,5.2402,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2016-2017,2017,285.0,4750.0,16.6667,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2017-2018,2018,323.0,4284.0,13.2632,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2018-2019,2019,347.8,6353.5,18.2703,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2019-2020,2020,352.0,6335.0,17.9972,DGPA_agrumes
+agrumes,Agrumes,TN43,Sidi Bouzid,2020-2021,2021,362.5,6959.0,19.1972,CRDA_SB_arbo_irr
+agrumes,Agrumes,TN43,Sidi Bouzid,2021-2022,2022,413.0,10500.0,25.4237,CRDA_SB_arbo_irr
+agrumes,Agrumes,TN43,Sidi Bouzid,2022-2023,2023,444.0,4400.0,9.9099,CRDA_SB_arbo_irr
+agrumes,Agrumes,TN43,Sidi Bouzid,2023-2024,2024,476.0,12850.0,26.9958,CRDA_SB_arbo_irr
+agrumes,Agrumes,TN43,Sidi Bouzid,2024-2025,2025,483.0,14160.0,29.3168,CRDA_SB_arbo_irr
+agrumes,Agrumes,TN51,Gabès,2013-2014,2014,590.0,800.0,1.3559,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2014-2015,2015,680.0,900.0,1.3235,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2015-2016,2016,680.0,900.0,1.3235,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2016-2017,2017,705.0,800.0,1.1348,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2017-2018,2018,705.0,1000.0,1.4184,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2018-2019,2019,700.0,1300.0,1.8571,DGPA_agrumes
+agrumes,Agrumes,TN51,Gabès,2019-2020,2020,695.0,2240.0,3.223,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2014-2015,2015,70.0,160.0,2.2857,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2015-2016,2016,100.0,150.0,1.5,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2016-2017,2017,100.0,160.0,1.6,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2017-2018,2018,100.0,160.0,1.6,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2018-2019,2019,97.0,180.0,1.8557,DGPA_agrumes
+agrumes,Agrumes,TN52,Médenine,2019-2020,2020,100.0,200.0,2.0,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2013-2014,2014,100.0,900.0,9.0,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2014-2015,2015,97.0,2000.0,20.6186,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2015-2016,2016,97.0,2000.0,20.6186,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2016-2017,2017,97.0,2000.0,20.6186,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2017-2018,2018,97.0,2000.0,20.6186,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2018-2019,2019,169.0,1980.0,11.716,DGPA_agrumes
+agrumes,Agrumes,TN61,Gafsa,2019-2020,2020,169.0,1980.0,11.716,DGPA_agrumes
+agrumes,Agrumes,TN62,Tozeur,2014-2015,2015,79.0,270.0,3.4177,DGPA_agrumes
+agrumes,Agrumes,TN62,Tozeur,2015-2016,2016,79.0,280.0,3.5443,DGPA_agrumes

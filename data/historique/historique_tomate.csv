@@ -1,0 +1,202 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+tomate,Tomate,TN12,Ariana,1999-2000,2000,1460.0,76300.0,52.2603,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2000-2001,2001,440.0,28300.0,64.3182,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2001-2002,2002,420.0,29300.0,69.7619,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2002-2003,2003,390.0,25350.0,65.0,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2003-2004,2004,430.0,28990.0,67.4186,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2004-2005,2005,557.0,34027.0,61.0898,"CRDA_Ariana_mar, dgeda_tomate_saison"
+tomate,Tomate,TN12,Ariana,2005-2006,2006,400.0,25080.0,62.7,"CRDA_Ariana_mar, dgeda_tomate_saison"
+tomate,Tomate,TN12,Ariana,2006-2007,2007,140.0,8670.0,61.9286,dgeda_tomate_saison
+tomate,Tomate,TN12,Ariana,2007-2008,2008,146.0,11600.0,79.4521,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2008-2009,2009,146.0,8600.0,58.9041,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2009-2010,2010,156.5,12520.0,80.0,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2010-2011,2011,126.0,8900.0,70.6349,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2011-2012,2012,130.5,8580.0,65.7471,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2012-2013,2013,87.0,5145.0,59.1379,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2013-2014,2014,101.0,6195.0,61.3366,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2014-2015,2015,124.0,7535.0,60.7661,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2015-2016,2016,130.0,7895.0,60.7308,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2016-2017,2017,62.0,3720.0,60.0,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2017-2018,2018,40.5,2500.0,61.7284,CRDA_Ariana_mar
+tomate,Tomate,TN12,Ariana,2018-2019,2019,250.0,3750.0,15.0,CRDA_Ariana_mar
+tomate,Tomate,TN13,Ben Arous,2017-2018,2018,13.0,870.0,66.9231,CRDA_BenArous_ete
+tomate,Tomate,TN13,Ben Arous,2018-2019,2019,40.0,3200.0,80.0,CRDA_BenArous_ete
+tomate,Tomate,TN14,Manouba,2000-2001,2001,1100.0,60680.0,55.1636,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2001-2002,2002,1210.0,76780.0,63.4545,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2002-2003,2003,1420.0,71620.0,50.4366,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2003-2004,2004,1320.0,83100.0,62.9545,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2004-2005,2005,1400.0,94300.0,67.3571,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2005-2006,2006,950.0,61000.0,64.2105,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2006-2007,2007,590.0,37650.0,63.8136,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2007-2008,2008,960.0,60030.0,62.5312,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2008-2009,2009,800.0,49100.0,61.375,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2009-2010,2010,1270.0,73660.0,58.0,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2010-2011,2011,1300.0,87000.0,66.9231,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2011-2012,2012,1230.0,75580.0,61.4472,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2012-2013,2013,740.0,44930.0,60.7162,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2013-2014,2014,1010.0,60240.0,59.6436,dgeda_tomate_saison
+tomate,Tomate,TN14,Manouba,2014-2015,2015,1480.0,98070.0,66.2635,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,1999-2000,2000,11700.0,555000.0,47.4359,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2000-2001,2001,8500.0,400000.0,47.0588,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2001-2002,2002,9200.0,420000.0,45.6522,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2002-2003,2003,10350.0,518350.0,50.0821,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2003-2004,2004,9800.0,480000.0,48.9796,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2004-2005,2005,10000.0,530000.0,53.0,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2005-2006,2006,8500.0,409000.0,48.1176,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2006-2007,2007,9800.0,480000.0,48.9796,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2007-2008,2008,10000.0,520000.0,52.0,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2008-2009,2009,9700.0,440000.0,45.3608,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2009-2010,2010,9130.0,407820.0,44.6681,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2010-2011,2011,7500.0,350000.0,46.6667,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2011-2012,2012,6500.0,340000.0,52.3077,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2012-2013,2013,5000.0,250000.0,50.0,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2013-2014,2014,5000.0,265000.0,53.0,dgeda_tomate_saison
+tomate,Tomate,TN15,Nabeul,2014-2015,2015,5430.0,324260.0,59.7164,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2006-2007,2007,350.0,25690.0,73.4,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2007-2008,2008,290.0,19410.0,66.931,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2008-2009,2009,530.0,34530.0,65.1509,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2009-2010,2010,540.0,40700.0,75.3704,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2010-2011,2011,470.0,31000.0,65.9574,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2011-2012,2012,640.0,37130.0,58.0156,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2012-2013,2013,350.0,21640.0,61.8286,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2013-2014,2014,450.0,30000.0,66.6667,dgeda_tomate_saison
+tomate,Tomate,TN16,Zaghouan,2014-2015,2015,350.0,21640.0,61.8286,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,1999-2000,2000,1200.0,41400.0,34.5,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2000-2001,2001,390.0,15190.0,38.9487,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2001-2002,2002,820.0,18930.0,23.0854,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2002-2003,2003,790.0,21760.0,27.5443,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2003-2004,2004,250.0,10860.0,43.44,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2004-2005,2005,500.0,30000.0,60.0,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2005-2006,2006,450.0,23450.0,52.1111,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2006-2007,2007,590.0,20060.0,34.0,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2007-2008,2008,480.0,27950.0,58.2292,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2008-2009,2009,460.0,24900.0,54.1304,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2009-2010,2010,730.0,45590.0,62.4521,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2010-2011,2011,550.0,23880.0,43.4182,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2011-2012,2012,630.0,37610.0,59.6984,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2012-2013,2013,1010.0,45900.0,45.4455,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2013-2014,2014,930.0,38990.0,41.9247,dgeda_tomate_saison
+tomate,Tomate,TN17,Bizerte,2014-2015,2015,570.0,37220.0,65.2982,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,1999-2000,2000,1090.0,68800.0,63.1193,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2000-2001,2001,970.0,63800.0,65.7732,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2001-2002,2002,1190.0,75770.0,63.6723,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2002-2003,2003,1270.0,78040.0,61.4488,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2003-2004,2004,1350.0,86610.0,64.1556,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2004-2005,2005,1370.0,85080.0,62.1022,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2005-2006,2006,1150.0,75200.0,65.3913,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2006-2007,2007,1320.0,90600.0,68.6364,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2007-2008,2008,1700.0,113620.0,66.8353,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2008-2009,2009,1330.0,98670.0,74.188,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2009-2010,2010,2400.0,182690.0,76.1208,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2010-2011,2011,2510.0,170280.0,67.8406,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2011-2012,2012,1650.0,108410.0,65.703,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2012-2013,2013,1250.0,85460.0,68.368,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2013-2014,2014,1500.0,98300.0,65.5333,dgeda_tomate_saison
+tomate,Tomate,TN21,Béja,2014-2015,2015,1360.0,96100.0,70.6618,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2006-2007,2007,500.0,35610.0,71.22,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2007-2008,2008,720.0,42910.0,59.5972,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2008-2009,2009,850.0,60860.0,71.6,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2009-2010,2010,1450.0,104090.0,71.7862,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2010-2011,2011,1510.0,102310.0,67.755,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2011-2012,2012,1800.0,95860.0,53.2556,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2012-2013,2013,1060.0,54600.0,51.5094,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2013-2014,2014,1250.0,61000.0,48.8,dgeda_tomate_saison
+tomate,Tomate,TN22,Jendouba,2014-2015,2015,1170.0,60140.0,51.4017,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,1999-2000,2000,630.0,29060.0,46.127,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2000-2001,2001,1580.0,70200.0,44.4304,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2001-2002,2002,1150.0,44850.0,39.0,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2002-2003,2003,1380.0,61780.0,44.7681,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2003-2004,2004,1390.0,61480.0,44.2302,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2004-2005,2005,1450.0,76240.0,52.5793,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2005-2006,2006,1460.0,50290.0,34.4452,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2006-2007,2007,1620.0,58150.0,35.8951,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2007-2008,2008,1910.0,69080.0,36.1675,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2008-2009,2009,2050.0,141610.0,69.078,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2009-2010,2010,1600.0,101110.0,63.1938,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2010-2011,2011,1020.0,37140.0,36.4118,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2011-2012,2012,930.0,44640.0,48.0,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2012-2013,2013,700.0,42000.0,60.0,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2013-2014,2014,930.0,48320.0,51.957,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2014-2015,2015,930.0,64750.0,69.6237,dgeda_tomate_saison
+tomate,Tomate,TN23,Le Kef,2021-2022,2022,520.0,34700.0,66.7308,CRDA_Kef_54b34f7c
+tomate,Tomate,TN24,Siliana,1999-2000,2000,820.0,41000.0,50.0,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2000-2001,2001,590.0,21940.0,37.1864,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2001-2002,2002,590.0,18970.0,32.1525,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2002-2003,2003,620.0,25130.0,40.5323,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2003-2004,2004,720.0,31110.0,43.2083,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2004-2005,2005,470.0,23000.0,48.9362,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2005-2006,2006,620.0,15500.0,25.0,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2006-2007,2007,380.0,12160.0,32.0,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2007-2008,2008,530.0,19300.0,36.4151,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2008-2009,2009,360.0,14400.0,40.0,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2009-2010,2010,840.0,59770.0,71.1548,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2010-2011,2011,550.0,17710.0,32.2,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2011-2012,2012,710.0,42600.0,60.0,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2012-2013,2013,590.0,36540.0,61.9322,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2013-2014,2014,640.0,41930.0,65.5156,dgeda_tomate_saison
+tomate,Tomate,TN24,Siliana,2014-2015,2015,650.0,42710.0,65.7077,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2006-2007,2007,350.0,20980.0,59.9429,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2007-2008,2008,530.0,38250.0,72.1698,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2008-2009,2009,560.0,44280.0,79.0714,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2009-2010,2010,660.0,37350.0,56.5909,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2010-2011,2011,220.0,15000.0,68.1818,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2011-2012,2012,510.0,37220.0,72.9804,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2012-2013,2013,500.0,39225.0,78.45,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2013-2014,2014,540.0,45860.0,84.9259,dgeda_tomate_saison
+tomate,Tomate,TN31,Sousse,2014-2015,2015,390.0,28170.0,72.2308,dgeda_tomate_saison
+tomate,Tomate,TN32,Monastir,2012-2013,2013,433.5,32241.1,74.3739,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2013-2014,2014,318.8,20660.1,64.8161,"Monastir_arriere_saison, Monastir_ete"
+tomate,Tomate,TN32,Monastir,2014-2015,2015,357.2,22834.8,63.936,"Monastir_arriere_saison, Monastir_ete"
+tomate,Tomate,TN32,Monastir,2015-2016,2016,386.5,30010.0,77.6556,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2016-2017,2017,360.2,18227.9,50.602,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2017-2018,2018,357.8,27753.2,77.5771,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2018-2019,2019,379.0,27202.0,71.7786,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2019-2020,2020,390.8,28615.5,73.2229,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2020-2021,2021,425.6,31070.3,73.007,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2021-2022,2022,360.8,21699.0,60.1497,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2022-2023,2023,331.0,20828.0,62.9245,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN32,Monastir,2023-2024,2024,95.7,5286.0,55.2351,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+tomate,Tomate,TN34,Sfax,2006-2007,2007,420.0,17410.0,41.4524,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2007-2008,2008,300.0,11710.0,39.0333,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2008-2009,2009,290.0,9280.0,32.0,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2009-2010,2010,270.0,15560.0,57.6296,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2010-2011,2011,300.0,16750.0,55.8333,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2011-2012,2012,250.0,14370.0,57.48,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2012-2013,2013,160.0,6390.0,39.9375,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2013-2014,2014,260.0,10400.0,40.0,dgeda_tomate_saison
+tomate,Tomate,TN34,Sfax,2014-2015,2015,320.0,13500.0,42.1875,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2006-2007,2007,1200.0,74000.0,61.6667,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2007-2008,2008,1460.0,116050.0,79.4863,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2008-2009,2009,1690.0,121000.0,71.5976,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2009-2010,2010,4130.0,300000.0,72.6392,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2010-2011,2011,6310.0,283920.0,44.9952,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2011-2012,2012,6010.0,390000.0,64.8918,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2012-2013,2013,1760.0,113520.0,64.5,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2013-2014,2014,2460.0,159250.0,64.7358,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2014-2015,2015,2730.0,191800.0,70.2564,dgeda_tomate_saison
+tomate,Tomate,TN41,Kairouan,2019-2020,2020,2230.3,152342.0,68.3056,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-"
+tomate,Tomate,TN41,Kairouan,2020-2021,2021,2876.0,209370.0,72.799,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-"
+tomate,Tomate,TN41,Kairouan,2021-2022,2022,2658.8,165096.0,62.0942,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b, dcd7e105-79f6-4d62-a209-"
+tomate,Tomate,TN41,Kairouan,2022-2023,2023,3690.0,258300.0,70.0,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+tomate,Tomate,TN41,Kairouan,2023-2024,2024,5046.0,373280.0,73.9754,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+tomate,Tomate,TN43,Sidi Bouzid,1999-2000,2000,2150.0,118250.0,55.0,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2000-2001,2001,1230.0,69240.0,56.2927,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2001-2002,2002,1650.0,75510.0,45.7636,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2002-2003,2003,1380.0,81050.0,58.7319,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2003-2004,2004,1470.0,90520.0,61.5782,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2004-2005,2005,1800.0,116590.0,64.7722,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2005-2006,2006,1340.0,83440.0,62.2687,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2006-2007,2007,1790.0,105380.0,58.8715,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2007-2008,2008,1890.0,125000.0,66.1376,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2008-2009,2009,2040.0,108630.0,53.25,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2009-2010,2010,2580.0,164830.0,63.8876,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2010-2011,2011,2450.0,142500.0,58.1633,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2011-2012,2012,2450.0,115500.0,47.1429,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2012-2013,2013,1730.0,112500.0,65.0289,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2013-2014,2014,2050.0,135000.0,65.8537,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2014-2015,2015,2500.0,180000.0,72.0,dgeda_tomate_saison
+tomate,Tomate,TN43,Sidi Bouzid,2020-2021,2021,2593.0,146245.0,56.3999,"SB_346_arriere_saison, SB_347_primeur, SB_351_primeur, SB_7_ete"
+tomate,Tomate,TN43,Sidi Bouzid,2021-2022,2022,1885.0,98175.0,52.0822,"SB_346_arriere_saison, SB_7_ete"
+tomate,Tomate,TN43,Sidi Bouzid,2022-2023,2023,2018.0,99790.0,49.45,"SB_346_arriere_saison, SB_7_ete"
+tomate,Tomate,TN43,Sidi Bouzid,2023-2024,2024,2032.0,126880.0,62.4409,"SB_346_arriere_saison, SB_351_primeur, SB_7_ete"
+tomate,Tomate,TN61,Gafsa,2018-2019,2019,50.0,5000.0,100.0,CRDA_Gafsa_mar

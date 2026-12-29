@@ -1,0 +1,12 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+pistache,Pistachier,TN23,Le Kef,2021-2022,2022,70.0,1.2,0.0171,CRDA_Kef_b6cda6d4
+pistache,Pistachier,TN23,Le Kef,2022-2023,2023,68.0,10.0,0.1471,CRDA_Kef_b6cda6d4
+pistache,Pistachier,TN42,Kasserine,2021-2022,2022,7875.0,950.0,0.1206,CRDA_Kasserine_fruits
+pistache,Pistachier,TN42,Kasserine,2022-2023,2023,8020.0,1100.0,0.1372,CRDA_Kasserine_fruits
+pistache,Pistachier,TN43,Sidi Bouzid,2020-2021,2021,3993.0,639.0,0.16,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pistache,Pistachier,TN43,Sidi Bouzid,2021-2022,2022,4100.0,865.0,0.211,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pistache,Pistachier,TN43,Sidi Bouzid,2022-2023,2023,3981.0,645.0,0.162,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pistache,Pistachier,TN43,Sidi Bouzid,2023-2024,2024,1898.0,65.0,0.0342,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pistache,Pistachier,TN43,Sidi Bouzid,2024-2025,2025,4115.0,703.0,0.1708,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pistache,Pistachier,TN61,Gafsa,2022-2023,2023,15900.0,689.0,0.0433,CRDA_Gafsa_arbo_irr
+pistache,Pistachier,TN61,Gafsa,2023-2024,2024,18916.0,4289.0,0.2267,"CRDA_Gafsa_arbo_irr, CRDA_Gafsa_arbo_sec"

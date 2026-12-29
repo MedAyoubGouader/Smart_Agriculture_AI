@@ -1,0 +1,17 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+pomme,Pommier,TN11,Tunis,2017-2018,2018,5.5,23.8,4.3182,CRDA_Tunis_arbo
+pomme,Pommier,TN11,Tunis,2018-2019,2019,5.5,27.0,4.9091,CRDA_Tunis_arbo
+pomme,Pommier,TN11,Tunis,2019-2020,2020,5.5,23.0,4.1818,CRDA_Tunis_arbo
+pomme,Pommier,TN11,Tunis,2020-2021,2021,5.5,28.0,5.0909,CRDA_Tunis_arbo
+pomme,Pommier,TN11,Tunis,2021-2022,2022,5.5,57.0,10.3636,CRDA_Tunis_arbo
+pomme,Pommier,TN23,Le Kef,2021-2022,2022,430.0,317.5,0.7384,CRDA_Kef_b6cda6d4
+pomme,Pommier,TN23,Le Kef,2022-2023,2023,456.0,1736.0,3.807,CRDA_Kef_b6cda6d4
+pomme,Pommier,TN23,Le Kef,2023-2024,2024,464.0,2270.0,4.8922,CRDA_Kef_b6cda6d4
+pomme,Pommier,TN23,Le Kef,2024-2025,2025,717.0,4739.0,6.6095,CRDA_Kef_b6cda6d4
+pomme,Pommier,TN42,Kasserine,2021-2022,2022,9423.0,50000.0,5.3062,CRDA_Kasserine_fruits
+pomme,Pommier,TN42,Kasserine,2022-2023,2023,9922.0,60000.0,6.0472,CRDA_Kasserine_fruits
+pomme,Pommier,TN43,Sidi Bouzid,2020-2021,2021,156.0,1708.0,10.9487,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+pomme,Pommier,TN43,Sidi Bouzid,2021-2022,2022,122.0,1081.0,8.8607,CRDA_SB_arbo_irr
+pomme,Pommier,TN43,Sidi Bouzid,2022-2023,2023,141.0,1246.0,8.8369,CRDA_SB_arbo_irr
+pomme,Pommier,TN43,Sidi Bouzid,2023-2024,2024,104.0,496.0,4.7692,CRDA_SB_arbo_irr
+pomme,Pommier,TN43,Sidi Bouzid,2024-2025,2025,86.0,290.0,3.3721,CRDA_SB_arbo_irr

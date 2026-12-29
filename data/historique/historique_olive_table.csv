@@ -1,0 +1,16 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+olive_table,Olivier de table,TN11,Tunis,2017-2018,2018,120.0,192.0,1.6,CRDA_Tunis_olives
+olive_table,Olivier de table,TN11,Tunis,2018-2019,2019,120.0,177.0,1.475,CRDA_Tunis_olives
+olive_table,Olivier de table,TN11,Tunis,2019-2020,2020,120.0,209.0,1.7417,CRDA_Tunis_olives
+olive_table,Olivier de table,TN11,Tunis,2020-2021,2021,119.6,66.6,0.5569,CRDA_Tunis_olives
+olive_table,Olivier de table,TN11,Tunis,2021-2022,2022,120.0,168.0,1.4,CRDA_Tunis_olives
+olive_table,Olivier de table,TN11,Tunis,2022-2023,2023,120.0,143.0,1.1917,CRDA_Tunis_olives
+olive_table,Olivier de table,TN42,Kasserine,2021-2022,2022,400.0,1300.0,3.25,CRDA_Kasserine_fruits
+olive_table,Olivier de table,TN42,Kasserine,2022-2023,2023,400.0,1300.0,3.25,CRDA_Kasserine_fruits
+olive_table,Olivier de table,TN43,Sidi Bouzid,2020-2021,2021,936.0,775.0,0.828,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+olive_table,Olivier de table,TN43,Sidi Bouzid,2021-2022,2022,815.0,500.0,0.6135,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+olive_table,Olivier de table,TN43,Sidi Bouzid,2022-2023,2023,658.0,555.0,0.8435,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+olive_table,Olivier de table,TN43,Sidi Bouzid,2023-2024,2024,638.0,860.0,1.348,CRDA_SB_arbo_irr
+olive_table,Olivier de table,TN43,Sidi Bouzid,2024-2025,2025,536.0,332.0,0.6194,CRDA_SB_arbo_irr
+olive_table,Olivier de table,TN61,Gafsa,2022-2023,2023,2780.0,2515.0,0.9047,CRDA_Gafsa_arbo_irr
+olive_table,Olivier de table,TN61,Gafsa,2023-2024,2024,2900.0,2000.0,0.6897,CRDA_Gafsa_arbo_irr

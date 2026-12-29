@@ -13,7 +13,10 @@ base **PostgreSQL 18**.
 ├── backend/          Django + DRF (API sur http://localhost:8000/api/<app>/)
 ├── frontend/         React (Vite, JSX) + Leaflet (http://localhost:5173)
 ├── data/geo/         GeoJSON des gouvernorats / délégations + table de référence
-├── data/processed/   fichiers préparés pour l'import (prédictions, données nettoyées)
+├── data/referentiels/ cultures et catégories (charger_referentiels)
+├── data/modelling/   sorties des modèles (prévisions, scores, historique détaillé) — lecture seule
+├── data/processed/   fichiers préparés pour l'import (céréales après 2020 des CRDA)
+├── data/historique/  historique officiel affiché sur la carte, UN FICHIER PAR CULTURE (voir LISEZ_MOI.md)
 ├── docs/             plan de réalisation
 ├── .env.example      modèle de configuration (copier en .env)
 └── .htaccess         bloque l'accès via Apache (projet placé dans htdocs)
@@ -44,7 +47,7 @@ Les données brutes ne sont pas dans le dépôt : chacun indique leur dossier da
 
 ## Premier lancement (Windows)
 
-Prérequis : Python 3.12+ (testé avec 3.14), Node 20+, PostgreSQL 18, Git.
+Prérequis : Python 3.13 (scikit-learn 1.6.1 n'existe pas pour 3.14), Node 20+, PostgreSQL 18, Git.
 
 ### 1. Base de données (une fois, dans psql en tant que `postgres`)
 
@@ -74,6 +77,20 @@ python -m venv venv
 .\venv\Scripts\python.exe manage.py runserver      # http://localhost:8000/api/core/health/
 ```
 
+### Charger les données (sinon la carte est vide)
+
+La carte et l'espace connecté lisent la base PostgreSQL. Les fichiers sont dans le dépôt (`data/`) ; il faut les
+importer dans sa base locale, dans cet ordre :
+
+```powershell
+.\venv\Scripts\python.exe manage.py charger_referentiels   # gouvernorats, délégations, cultures
+.\venv\Scripts\python.exe manage.py importer_historique    # rendements officiels passés (carte, fiches)
+.\venv\Scripts\python.exe manage.py importer_predictions   # prévisions et scores des modèles
+```
+
+Pour lire l'historique sans lancer l'application : `data/historique/` (un CSV par culture, sommaire dans
+`LISEZ_MOI.md`), régénéré par `manage.py exporter_historique` après un import.
+
 Administration : http://127.0.0.1:8000/admin/ (un superutilisateur a automatiquement le rôle administrateur).
 Tests : `.\venv\Scripts\python.exe manage.py test` (l'utilisateur PostgreSQL doit avoir le droit `CREATEDB`).
 
@@ -98,6 +115,9 @@ git pull --ff-only
 cd backend
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 .\venv\Scripts\python.exe manage.py migrate
+.\venv\Scripts\python.exe manage.py charger_referentiels
+.\venv\Scripts\python.exe manage.py importer_historique
+.\venv\Scripts\python.exe manage.py importer_predictions
 .\venv\Scripts\python.exe manage.py check
 cd ..\frontend
 npm install

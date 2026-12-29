@@ -1,0 +1,786 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+ble_dur,Blé dur,TN11,Tunis,1979-1980,1980,6600.0,7450.0,1.1288,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1980-1981,1981,3900.0,5960.0,1.5282,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1981-1982,1982,4300.0,7730.0,1.7977,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1982-1983,1983,3900.0,3430.0,0.8795,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1983-1984,1984,5600.0,6490.0,1.1589,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1988-1989,1989,1100.0,360.0,0.3273,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1990-1991,1991,1000.0,1500.0,1.5,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1995-1996,1996,1400.0,3220.0,2.3,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1996-1997,1997,1000.0,1350.0,1.35,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,1999-2000,2000,1050.0,426.0,0.4057,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,2000-2001,2001,1020.0,815.0,0.799,cereales_propre
+ble_dur,Blé dur,TN11,Tunis,2002-2003,2003,1000.0,2545.0,2.545,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1984-1985,1985,18600.0,40950.0,2.2016,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1985-1986,1986,21200.0,21170.0,0.9986,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1986-1987,1987,23300.0,57600.0,2.4721,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1987-1988,1988,20700.0,3940.0,0.1903,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1988-1989,1989,21500.0,14700.0,0.6837,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1989-1990,1990,25500.0,45870.0,1.7988,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1990-1991,1991,30600.0,76200.0,2.4902,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1991-1992,1992,29200.0,73800.0,2.5274,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1992-1993,1993,33700.0,55000.0,1.632,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1993-1994,1994,37000.0,13400.0,0.3622,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1994-1995,1995,37600.0,27930.0,0.7428,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1995-1996,1996,34800.0,84010.0,2.4141,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1996-1997,1997,30670.0,48340.0,1.5761,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1997-1998,1998,33890.0,82247.0,2.4269,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1998-1999,1999,31460.0,75574.0,2.4022,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,1999-2000,2000,28830.0,43498.0,1.5088,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2000-2001,2001,3550.0,8460.0,2.3831,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2001-2002,2002,4080.0,4938.0,1.2103,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2002-2003,2003,3950.0,12562.0,3.1803,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2003-2004,2004,4950.0,13100.0,2.6465,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2004-2005,2005,4100.0,12500.0,3.0488,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2005-2006,2006,4220.0,8440.0,2.0,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2006-2007,2007,3700.0,8196.0,2.2151,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2007-2008,2008,2190.0,5903.0,2.6954,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2008-2009,2009,3500.0,11073.0,3.1637,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2009-2010,2010,3220.0,8890.0,2.7609,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2010-2011,2011,3800.0,11221.0,2.9529,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2011-2012,2012,4070.0,9965.0,2.4484,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2012-2013,2013,2980.0,7312.0,2.4537,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2013-2014,2014,3900.0,10179.0,2.61,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2014-2015,2015,3510.0,8270.0,2.3561,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2015-2016,2016,4320.0,7070.0,1.6366,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2016-2017,2017,4290.0,11494.0,2.6793,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2017-2018,2018,4500.0,13419.0,2.982,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2018-2019,2019,3630.0,12213.0,3.3645,cereales_propre
+ble_dur,Blé dur,TN12,Ariana,2019-2020,2020,4770.0,10240.0,2.1468,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1984-1985,1985,2200.0,2970.0,1.35,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1985-1986,1986,5600.0,2380.0,0.425,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1986-1987,1987,5900.0,12950.0,2.1949,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1987-1988,1988,6900.0,0.0,0.0,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1988-1989,1989,6900.0,1790.0,0.2594,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1989-1990,1990,7800.0,10090.0,1.2936,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1990-1991,1991,6500.0,14800.0,2.2769,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1991-1992,1992,8200.0,22000.0,2.6829,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1992-1993,1993,5700.0,10700.0,1.8772,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1993-1994,1994,6700.0,4600.0,0.6866,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1994-1995,1995,6000.0,2330.0,0.3883,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1995-1996,1996,7400.0,14880.0,2.0108,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1996-1997,1997,6500.0,7438.0,1.1443,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1997-1998,1998,6300.0,12000.0,1.9048,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1998-1999,1999,6480.0,11351.0,1.7517,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,1999-2000,2000,6580.0,6691.0,1.0169,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2000-2001,2001,4400.0,6720.0,1.5273,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2001-2002,2002,3630.0,1383.0,0.381,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2002-2003,2003,5000.0,12526.0,2.5052,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2003-2004,2004,4690.0,9911.0,2.1132,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2004-2005,2005,4550.0,9012.0,1.9807,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2005-2006,2006,4950.0,7990.0,1.6141,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2006-2007,2007,5000.0,9535.0,1.907,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2007-2008,2008,5400.0,9058.0,1.6774,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2008-2009,2009,4830.0,11790.0,2.441,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2009-2010,2010,4700.0,6226.0,1.3247,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2010-2011,2011,4140.0,12990.0,3.1377,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2011-2012,2012,4160.0,12662.0,3.0438,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2012-2013,2013,5550.0,11890.0,2.1423,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2013-2014,2014,5800.0,12023.0,2.0729,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2014-2015,2015,4480.0,4804.0,1.0723,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2015-2016,2016,4395.0,4130.0,0.9397,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2016-2017,2017,3260.0,7325.0,2.2469,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2017-2018,2018,3300.0,2217.0,0.6718,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2018-2019,2019,3300.0,7216.0,2.1867,cereales_propre
+ble_dur,Blé dur,TN13,Ben Arous,2019-2020,2020,3530.0,5022.0,1.4227,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2000-2001,2001,23450.0,50080.0,2.1356,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2001-2002,2002,21210.0,11630.0,0.5483,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2002-2003,2003,26250.0,76426.0,2.9115,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2003-2004,2004,23400.0,46599.0,1.9914,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2004-2005,2005,17290.0,41993.0,2.4287,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2005-2006,2006,22620.0,42710.0,1.8882,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2006-2007,2007,23200.0,46680.0,2.0121,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2007-2008,2008,18000.0,34787.0,1.9326,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2008-2009,2009,18260.0,49779.0,2.7261,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2009-2010,2010,18000.0,39572.0,2.1984,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2010-2011,2011,17600.0,47608.0,2.705,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2011-2012,2012,17200.0,45360.0,2.6372,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2012-2013,2013,18400.0,35880.0,1.95,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2013-2014,2014,19200.0,35854.0,1.8674,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2014-2015,2015,19000.0,26082.0,1.3727,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2015-2016,2016,18500.0,24756.0,1.3382,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2016-2017,2017,16500.0,31346.0,1.8998,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2017-2018,2018,16300.0,33312.0,2.0437,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2018-2019,2019,17000.0,39090.0,2.2994,cereales_propre
+ble_dur,Blé dur,TN14,Manouba,2019-2020,2020,17690.0,35610.0,2.013,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1979-1980,1980,12900.0,22590.0,1.7512,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1980-1981,1981,12500.0,13990.0,1.1192,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1981-1982,1982,9900.0,12070.0,1.2192,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1982-1983,1983,14400.0,9910.0,0.6882,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1983-1984,1984,12700.0,13380.0,1.0535,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1984-1985,1985,11600.0,13460.0,1.1603,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1985-1986,1986,12200.0,8530.0,0.6992,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1986-1987,1987,10500.0,12850.0,1.2238,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1987-1988,1988,9400.0,420.0,0.0447,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1988-1989,1989,14600.0,6980.0,0.4781,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1989-1990,1990,14100.0,20140.0,1.4284,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1990-1991,1991,13700.0,29500.0,2.1533,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1991-1992,1992,17300.0,39500.0,2.2832,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1992-1993,1993,20000.0,34000.0,1.7,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1993-1994,1994,17800.0,19700.0,1.1067,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1994-1995,1995,18800.0,17510.0,0.9314,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1995-1996,1996,16800.0,32240.0,1.919,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1996-1997,1997,19530.0,28465.0,1.4575,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1997-1998,1998,19580.0,30626.0,1.5641,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1998-1999,1999,19000.0,32533.0,1.7123,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,1999-2000,2000,18100.0,31500.0,1.7403,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2000-2001,2001,18100.0,37200.0,2.0552,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2001-2002,2002,17000.0,16460.0,0.9682,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2002-2003,2003,17450.0,40335.0,2.3115,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2003-2004,2004,17600.0,42230.0,2.3994,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2004-2005,2005,17800.0,39710.0,2.2309,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2005-2006,2006,17500.0,36693.0,2.0967,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2006-2007,2007,17000.0,35499.0,2.0882,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2007-2008,2008,17000.0,39389.0,2.317,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2008-2009,2009,19290.0,41248.0,2.1383,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2009-2010,2010,18700.0,38100.0,2.0374,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2010-2011,2011,18000.0,41400.0,2.3,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2011-2012,2012,18500.0,47300.0,2.5568,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2012-2013,2013,18000.0,45206.0,2.5114,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2013-2014,2014,19290.0,49198.0,2.5504,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2014-2015,2015,18860.0,39560.0,2.0976,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2015-2016,2016,20080.0,34949.0,1.7405,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2016-2017,2017,20660.0,40170.0,1.9443,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2017-2018,2018,21220.0,42454.0,2.0007,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2018-2019,2019,21025.0,57028.0,2.7124,cereales_propre
+ble_dur,Blé dur,TN15,Nabeul,2019-2020,2020,22390.0,52822.0,2.3592,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1979-1980,1980,57300.0,50040.0,0.8733,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1980-1981,1981,46100.0,50220.0,1.0894,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1981-1982,1982,42600.0,60310.0,1.4157,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1982-1983,1983,40600.0,30780.0,0.7581,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1983-1984,1984,57000.0,46240.0,0.8112,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1984-1985,1985,30000.0,38870.0,1.2957,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1985-1986,1986,26200.0,8850.0,0.3378,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1986-1987,1987,34600.0,35400.0,1.0231,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1987-1988,1988,29900.0,610.0,0.0204,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1988-1989,1989,40200.0,2480.0,0.0617,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1989-1990,1990,47500.0,48920.0,1.0299,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1990-1991,1991,43100.0,71700.0,1.6636,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1991-1992,1992,45800.0,76000.0,1.6594,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1992-1993,1993,39400.0,51900.0,1.3173,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1993-1994,1994,36900.0,4100.0,0.1111,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1994-1995,1995,49900.0,8760.0,0.1756,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1995-1996,1996,54000.0,99930.0,1.8506,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1996-1997,1997,38900.0,23358.0,0.6005,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1997-1998,1998,41150.0,32875.0,0.7989,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1998-1999,1999,44650.0,85231.0,1.9089,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,1999-2000,2000,36100.0,31515.0,0.873,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2000-2001,2001,37140.0,42790.0,1.1521,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2001-2002,2002,34230.0,2375.0,0.0694,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2002-2003,2003,34120.0,83238.0,2.4396,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2003-2004,2004,34560.0,69198.0,2.0023,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2004-2005,2005,33310.0,69690.0,2.0922,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2005-2006,2006,36880.0,57078.0,1.5477,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2006-2007,2007,35770.0,77071.0,2.1546,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2007-2008,2008,30660.0,32763.0,1.0686,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2008-2009,2009,29890.0,51736.0,1.7309,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2009-2010,2010,27540.0,10821.0,0.3929,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2010-2011,2011,22920.0,44195.0,1.9282,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2011-2012,2012,22690.0,50699.0,2.2344,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2012-2013,2013,21450.0,13959.0,0.6508,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2013-2014,2014,20410.0,46920.0,2.2989,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2014-2015,2015,20590.0,20271.0,0.9845,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2015-2016,2016,20590.0,8475.5,0.4116,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2016-2017,2017,18895.0,36548.0,1.9343,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2017-2018,2018,19930.0,11794.0,0.5918,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2018-2019,2019,20924.0,53408.1,2.5525,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2019-2020,2020,22125.0,30092.2,1.3601,cereales_propre
+ble_dur,Blé dur,TN16,Zaghouan,2020-2021,2021,21666.0,41088.0,1.8964,crda_zaghouan
+ble_dur,Blé dur,TN16,Zaghouan,2021-2022,2022,21725.0,25409.0,1.1696,crda_zaghouan
+ble_dur,Blé dur,TN17,Bizerte,1979-1980,1980,50000.0,102460.0,2.0492,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1980-1981,1981,59200.0,99660.0,1.6834,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1981-1982,1982,53200.0,82250.0,1.5461,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1982-1983,1983,48500.0,56170.0,1.1581,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1983-1984,1984,69000.0,89230.0,1.2932,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1984-1985,1985,57000.0,93100.0,1.6333,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1985-1986,1986,61500.0,68920.0,1.1207,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1986-1987,1987,56000.0,99760.0,1.7814,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1987-1988,1988,61500.0,14790.0,0.2405,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1988-1989,1989,64500.0,73790.0,1.144,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1989-1990,1990,60400.0,123860.0,2.0507,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1990-1991,1991,65000.0,113200.0,1.7415,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1991-1992,1992,59000.0,155000.0,2.6271,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1992-1993,1993,64000.0,133500.0,2.0859,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1993-1994,1994,70300.0,64200.0,0.9132,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1994-1995,1995,72000.0,118200.0,1.6417,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1995-1996,1996,67600.0,144910.0,2.1436,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1996-1997,1997,66690.0,123109.0,1.846,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1997-1998,1998,61220.0,131220.0,2.1434,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1998-1999,1999,73560.0,177893.0,2.4183,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,1999-2000,2000,65570.0,138978.0,2.1195,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2000-2001,2001,60800.0,168240.0,2.7671,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2001-2002,2002,74880.0,80300.0,1.0724,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2002-2003,2003,64180.0,159374.0,2.4832,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2003-2004,2004,69120.0,148028.0,2.1416,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2004-2005,2005,70500.0,168105.0,2.3845,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2005-2006,2006,70520.0,142955.0,2.0272,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2006-2007,2007,70800.0,156012.0,2.2036,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2007-2008,2008,70130.0,168542.0,2.4033,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2008-2009,2009,74780.0,171476.0,2.2931,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2009-2010,2010,67930.0,149944.0,2.2073,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2010-2011,2011,59930.0,164006.0,2.7366,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2011-2012,2012,68450.0,162175.0,2.3692,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2012-2013,2013,73640.0,162482.0,2.2064,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2013-2014,2014,71970.0,178908.0,2.4859,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2014-2015,2015,66320.0,145703.0,2.197,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2015-2016,2016,73090.0,186227.0,2.5479,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2016-2017,2017,65225.0,172445.0,2.6438,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2017-2018,2018,72703.0,209376.0,2.8799,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2018-2019,2019,74300.0,215370.0,2.8987,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2019-2020,2020,75700.0,197070.0,2.6033,cereales_propre
+ble_dur,Blé dur,TN17,Bizerte,2020-2021,2021,76000.0,195980.0,2.5787,crda_bizerte
+ble_dur,Blé dur,TN21,Béja,1979-1980,1980,66500.0,144580.0,2.1741,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1980-1981,1981,82700.0,179030.0,2.1648,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1981-1982,1982,68600.0,141480.0,2.0624,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1982-1983,1983,77500.0,83580.0,1.0785,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1983-1984,1984,80800.0,115510.0,1.4296,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1984-1985,1985,71100.0,169880.0,2.3893,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1985-1986,1986,84400.0,109560.0,1.2981,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1986-1987,1987,77900.0,199360.0,2.5592,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1987-1988,1988,81600.0,72810.0,0.8923,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1988-1989,1989,79000.0,76840.0,0.9727,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1989-1990,1990,80100.0,125430.0,1.5659,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1990-1991,1991,80900.0,202900.0,2.508,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1991-1992,1992,82100.0,226700.0,2.7613,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1992-1993,1993,81000.0,220000.0,2.716,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1993-1994,1994,85100.0,119200.0,1.4007,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1994-1995,1995,86700.0,131130.0,1.5125,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1995-1996,1996,92600.0,211690.0,2.2861,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1996-1997,1997,87100.0,176045.0,2.0212,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1997-1998,1998,89200.0,236464.0,2.6509,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1998-1999,1999,91680.0,219492.0,2.3941,cereales_propre
+ble_dur,Blé dur,TN21,Béja,1999-2000,2000,91730.0,130485.0,1.4225,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2000-2001,2001,92500.0,257860.0,2.7877,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2001-2002,2002,88710.0,114467.0,1.2904,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2002-2003,2003,95400.0,296230.0,3.1051,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2003-2004,2004,92400.0,308097.0,3.3344,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2004-2005,2005,94730.0,293806.0,3.1015,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2005-2006,2006,94830.0,235117.0,2.4794,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2006-2007,2007,92740.0,238239.0,2.5689,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2007-2008,2008,90840.0,207856.0,2.2882,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2008-2009,2009,97970.0,278270.0,2.8404,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2009-2010,2010,101000.0,201134.0,1.9914,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2010-2011,2011,99130.0,274590.0,2.77,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2011-2012,2012,96890.0,258668.0,2.6697,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2012-2013,2013,94480.0,231280.0,2.4479,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2013-2014,2014,90730.0,252846.0,2.7868,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2014-2015,2015,98140.0,188471.0,1.9204,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2015-2016,2016,94110.0,191900.0,2.0391,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2016-2017,2017,96630.0,228272.0,2.3623,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2017-2018,2018,100870.0,268073.5,2.6576,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2018-2019,2019,100500.0,290000.0,2.8856,cereales_propre
+ble_dur,Blé dur,TN21,Béja,2019-2020,2020,102500.0,237500.0,2.3171,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1979-1980,1980,51900.0,91550.0,1.764,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1980-1981,1981,60300.0,124540.0,2.0653,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1981-1982,1982,56000.0,99200.0,1.7714,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1982-1983,1983,49000.0,55300.0,1.1286,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1983-1984,1984,50000.0,65000.0,1.3,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1984-1985,1985,50000.0,93000.0,1.86,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1985-1986,1986,50000.0,52200.0,1.044,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1986-1987,1987,47800.0,105700.0,2.2113,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1987-1988,1988,48000.0,32320.0,0.6733,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1988-1989,1989,49000.0,34750.0,0.7092,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1989-1990,1990,54100.0,39260.0,0.7257,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1990-1991,1991,55700.0,153600.0,2.7576,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1991-1992,1992,60000.0,150000.0,2.5,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1992-1993,1993,63600.0,129000.0,2.0283,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1993-1994,1994,64000.0,84400.0,1.3188,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1994-1995,1995,60800.0,74910.0,1.2321,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1995-1996,1996,65800.0,139230.0,2.116,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1996-1997,1997,62130.0,103498.0,1.6658,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1997-1998,1998,63560.0,146504.0,2.305,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1998-1999,1999,62440.0,127162.0,2.0365,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,1999-2000,2000,61120.0,72507.0,1.1863,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2000-2001,2001,60550.0,115970.0,1.9153,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2001-2002,2002,55230.0,57755.0,1.0457,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2002-2003,2003,59330.0,122360.0,2.0624,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2003-2004,2004,60700.0,107308.0,1.7678,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2004-2005,2005,61000.0,113400.0,1.859,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2005-2006,2006,61900.0,107768.0,1.741,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2006-2007,2007,62290.0,112418.0,1.8048,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2007-2008,2008,64820.0,89141.0,1.3752,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2008-2009,2009,66400.0,178571.0,2.6893,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2009-2010,2010,65760.0,82819.0,1.2594,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2010-2011,2011,67660.0,178729.0,2.6416,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2011-2012,2012,62900.0,152884.0,2.4306,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2012-2013,2013,63800.0,123005.0,1.928,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2013-2014,2014,61360.0,171315.0,2.792,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2014-2015,2015,62510.0,130458.0,2.087,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2015-2016,2016,63570.0,145568.0,2.2899,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2016-2017,2017,65240.0,176219.0,2.7011,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2017-2018,2018,66598.0,200259.0,3.007,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2018-2019,2019,69140.0,160000.0,2.3141,cereales_propre
+ble_dur,Blé dur,TN22,Jendouba,2019-2020,2020,68350.0,145664.6,2.1312,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1979-1980,1980,161000.0,156940.0,0.9748,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1980-1981,1981,128300.0,116910.0,0.9112,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1981-1982,1982,155800.0,172140.0,1.1049,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1982-1983,1983,150100.0,104390.0,0.6955,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1983-1984,1984,128600.0,116170.0,0.9033,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1984-1985,1985,129200.0,155040.0,1.2,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1985-1986,1986,126300.0,38670.0,0.3062,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1986-1987,1987,139800.0,226740.0,1.6219,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1987-1988,1988,100000.0,3900.0,0.039,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1988-1989,1989,110000.0,33000.0,0.3,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1989-1990,1990,106500.0,80610.0,0.7569,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1990-1991,1991,105000.0,148700.0,1.4162,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1991-1992,1992,114600.0,145800.0,1.2723,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1992-1993,1993,106100.0,127100.0,1.1979,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1993-1994,1994,108100.0,43800.0,0.4052,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1994-1995,1995,120800.0,32740.0,0.271,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1995-1996,1996,126300.0,208960.0,1.6545,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1996-1997,1997,116260.0,74620.0,0.6418,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1997-1998,1998,121580.0,152554.0,1.2548,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1998-1999,1999,122090.0,129875.0,1.0638,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,1999-2000,2000,122800.0,74293.0,0.605,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2000-2001,2001,112780.0,91820.0,0.8142,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2001-2002,2002,110010.0,14992.0,0.1363,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2002-2003,2003,104910.0,251303.0,2.3954,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2003-2004,2004,107530.0,163345.0,1.5191,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2004-2005,2005,110500.0,188640.0,1.7071,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2005-2006,2006,110780.0,106800.0,0.9641,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2006-2007,2007,107760.0,175150.0,1.6254,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2007-2008,2008,86500.0,25590.0,0.2958,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2008-2009,2009,71800.0,126287.0,1.7589,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2009-2010,2010,72170.0,26970.0,0.3737,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2010-2011,2011,71250.0,100980.0,1.4173,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2011-2012,2012,80210.0,122367.0,1.5256,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2012-2013,2013,61750.0,33801.0,0.5474,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2013-2014,2014,84440.0,119756.0,1.4182,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2014-2015,2015,54460.0,55829.0,1.0251,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2015-2016,2016,51800.0,53694.0,1.0366,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2016-2017,2017,50635.0,26493.0,0.5232,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2017-2018,2018,50540.0,40879.0,0.8088,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2018-2019,2019,47310.0,95020.0,2.0085,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2019-2020,2020,49000.0,59344.0,1.2111,cereales_propre
+ble_dur,Blé dur,TN23,Le Kef,2021-2022,2022,36080.0,51427.0,1.4254,crda_kef
+ble_dur,Blé dur,TN24,Siliana,1979-1980,1980,100700.0,97380.0,0.967,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1980-1981,1981,109900.0,139280.0,1.2673,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1981-1982,1982,96300.0,117230.0,1.2173,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1982-1983,1983,96600.0,61860.0,0.6404,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1983-1984,1984,92800.0,61330.0,0.6609,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1984-1985,1985,86900.0,113840.0,1.31,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1985-1986,1986,97500.0,53400.0,0.5477,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1986-1987,1987,91900.0,128690.0,1.4003,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1987-1988,1988,87800.0,21580.0,0.2458,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1988-1989,1989,98000.0,23220.0,0.2369,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1989-1990,1990,93700.0,121820.0,1.3001,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1990-1991,1991,98000.0,191200.0,1.951,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1991-1992,1992,85500.0,167600.0,1.9602,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1992-1993,1993,92000.0,155000.0,1.6848,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1993-1994,1994,88000.0,36100.0,0.4102,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1994-1995,1995,93100.0,19200.0,0.2062,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1995-1996,1996,103000.0,198960.0,1.9317,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1996-1997,1997,94280.0,83084.0,0.8812,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1997-1998,1998,98630.0,171989.0,1.7438,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1998-1999,1999,96300.0,128407.0,1.3334,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,1999-2000,2000,87150.0,55200.0,0.6334,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2000-2001,2001,85560.0,96050.0,1.1226,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2001-2002,2002,78180.0,18812.0,0.2406,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2002-2003,2003,99990.0,235782.0,2.3581,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2003-2004,2004,85500.0,152143.0,1.7795,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2004-2005,2005,89450.0,162420.0,1.8158,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2005-2006,2006,101390.0,133560.0,1.3173,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2006-2007,2007,84900.0,159780.0,1.882,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2007-2008,2008,80800.0,65320.0,0.8084,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2008-2009,2009,87100.0,176936.0,2.0314,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2009-2010,2010,89640.0,49743.0,0.5549,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2010-2011,2011,88400.0,192900.0,2.1821,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2011-2012,2012,84000.0,157200.0,1.8714,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2012-2013,2013,83510.0,70870.0,0.8486,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2013-2014,2014,82500.0,155650.0,1.8867,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2014-2015,2015,78600.0,55448.0,0.7054,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2015-2016,2016,77900.0,85835.0,1.1019,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2016-2017,2017,76860.0,58223.0,0.7575,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2017-2018,2018,76280.0,48078.0,0.6303,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2018-2019,2019,78200.0,169583.0,2.1686,cereales_propre
+ble_dur,Blé dur,TN24,Siliana,2019-2020,2020,78500.0,68041.7,0.8668,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1979-1980,1980,12400.0,450.0,0.0363,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1980-1981,1981,13300.0,3180.0,0.2391,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1981-1982,1982,9500.0,1860.0,0.1958,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1982-1983,1983,29600.0,15710.0,0.5307,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1983-1984,1984,31700.0,3020.0,0.0953,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1984-1985,1985,29200.0,51180.0,1.7527,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1985-1986,1986,11600.0,350.0,0.0302,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1986-1987,1987,33100.0,31800.0,0.9607,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1987-1988,1988,14500.0,10.0,0.0007,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1988-1989,1989,36000.0,11100.0,0.3083,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1989-1990,1990,35900.0,25200.0,0.7019,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1990-1991,1991,35100.0,36400.0,1.037,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1991-1992,1992,31900.0,27500.0,0.8621,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1992-1993,1993,37400.0,19600.0,0.5241,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1993-1994,1994,31200.0,3800.0,0.1218,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1994-1995,1995,20000.0,30.0,0.0015,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1995-1996,1996,40000.0,41190.0,1.0297,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1996-1997,1997,8970.0,693.0,0.0773,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1997-1998,1998,36340.0,4019.0,0.1106,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1998-1999,1999,21000.0,9000.0,0.4286,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,1999-2000,2000,35200.0,9800.0,0.2784,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2000-2001,2001,4410.0,43.6,0.0099,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2001-2002,2002,14650.0,110.0,0.0075,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2002-2003,2003,21090.0,20276.0,0.9614,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2003-2004,2004,39490.0,46510.0,1.1778,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2004-2005,2005,27310.0,29455.0,1.0785,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2005-2006,2006,22000.0,9150.0,0.4159,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2006-2007,2007,22000.0,26605.0,1.2093,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2007-2008,2008,17440.0,5590.0,0.3205,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2008-2009,2009,14750.0,20467.0,1.3876,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2009-2010,2010,11750.0,2708.0,0.2305,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2010-2011,2011,19450.0,16670.0,0.8571,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2011-2012,2012,23150.0,28931.0,1.2497,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2012-2013,2013,13820.0,818.0,0.0592,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2013-2014,2014,21150.0,28551.0,1.3499,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2014-2015,2015,8360.0,1477.0,0.1767,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2015-2016,2016,4770.0,771.0,0.1616,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2016-2017,2017,19350.0,27819.8,1.4377,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2017-2018,2018,10936.0,3087.5,0.2823,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2018-2019,2019,15260.0,14821.1,0.9712,cereales_propre
+ble_dur,Blé dur,TN31,Sousse,2019-2020,2020,16218.0,8913.7,0.5496,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1980-1981,1981,3800.0,1670.0,0.4395,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1981-1982,1982,3100.0,1090.0,0.3516,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1982-1983,1983,9100.0,3850.0,0.4231,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1983-1984,1984,2200.0,920.0,0.4182,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1984-1985,1985,7600.0,8360.0,1.1,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1985-1986,1986,1500.0,240.0,0.16,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1986-1987,1987,3400.0,1460.0,0.4294,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1987-1988,1988,1000.0,0.0,0.0,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1988-1989,1989,4300.0,2710.0,0.6302,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1989-1990,1990,3500.0,1820.0,0.52,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1990-1991,1991,3000.0,2100.0,0.7,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1991-1992,1992,2700.0,2300.0,0.8519,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1992-1993,1993,3200.0,2900.0,0.9062,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1993-1994,1994,1700.0,600.0,0.3529,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1995-1996,1996,4000.0,3250.0,0.8125,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1997-1998,1998,2150.0,353.0,0.1642,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1998-1999,1999,1750.0,971.0,0.5549,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,1999-2000,2000,2860.0,1710.0,0.5979,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2001-2002,2002,1210.0,175.0,0.1446,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2002-2003,2003,2140.0,1514.0,0.7075,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2003-2004,2004,1730.0,1470.0,0.8497,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2004-2005,2005,1530.0,1546.0,1.0105,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2005-2006,2006,4840.0,3725.0,0.7696,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2006-2007,2007,3430.0,2832.0,0.8257,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2007-2008,2008,1830.0,1092.0,0.5967,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2008-2009,2009,2180.0,2082.0,0.955,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2010-2011,2011,1050.0,830.0,0.7905,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2011-2012,2012,2800.0,2483.0,0.8868,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2013-2014,2014,1100.0,1125.0,1.0227,cereales_propre
+ble_dur,Blé dur,TN32,Monastir,2016-2017,2017,1250.0,819.0,0.6552,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1979-1980,1980,3700.0,350.0,0.0946,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1980-1981,1981,14300.0,3250.0,0.2273,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1981-1982,1982,11900.0,1300.0,0.1092,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1982-1983,1983,27400.0,8480.0,0.3095,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1983-1984,1984,21400.0,4330.0,0.2023,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1984-1985,1985,24800.0,23560.0,0.95,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1985-1986,1986,6800.0,860.0,0.1265,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1986-1987,1987,22000.0,10340.0,0.47,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1987-1988,1988,4600.0,190.0,0.0413,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1988-1989,1989,23000.0,10000.0,0.4348,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1989-1990,1990,24000.0,20520.0,0.855,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1990-1991,1991,15800.0,14800.0,0.9367,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1991-1992,1992,18500.0,10900.0,0.5892,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1992-1993,1993,22200.0,17100.0,0.7703,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1993-1994,1994,18400.0,11400.0,0.6196,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1994-1995,1995,3000.0,280.0,0.0933,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1995-1996,1996,16000.0,13650.0,0.8531,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1996-1997,1997,3800.0,905.0,0.2382,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1997-1998,1998,23600.0,7570.0,0.3208,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1998-1999,1999,15510.0,2940.0,0.1896,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,1999-2000,2000,28000.0,15660.0,0.5593,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2001-2002,2002,13740.0,1900.0,0.1383,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2002-2003,2003,10800.0,11313.0,1.0475,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2003-2004,2004,18500.0,13850.0,0.7486,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2004-2005,2005,18800.0,16015.0,0.8519,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2005-2006,2006,17200.0,9517.0,0.5533,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2006-2007,2007,15450.0,13822.0,0.8946,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2007-2008,2008,14070.0,6252.0,0.4443,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2008-2009,2009,15230.0,14603.0,0.9588,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2009-2010,2010,6800.0,526.0,0.0774,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2010-2011,2011,11400.0,11774.0,1.0328,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2011-2012,2012,8350.0,15900.0,1.9042,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2013-2014,2014,14000.0,25402.0,1.8144,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2014-2015,2015,5700.0,2906.0,0.5098,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2016-2017,2017,10484.0,13419.5,1.28,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2017-2018,2018,1200.0,240.0,0.2,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2018-2019,2019,10000.0,7790.0,0.779,cereales_propre
+ble_dur,Blé dur,TN33,Mahdia,2019-2020,2020,6000.0,4600.0,0.7667,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1979-1980,1980,1100.0,130.0,0.1182,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1980-1981,1981,13700.0,5450.0,0.3978,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1981-1982,1982,4600.0,900.0,0.1957,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1982-1983,1983,25500.0,7030.0,0.2757,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1983-1984,1984,12800.0,1680.0,0.1313,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1984-1985,1985,36000.0,7400.0,0.2056,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1985-1986,1986,17600.0,540.0,0.0307,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1986-1987,1987,18100.0,3910.0,0.216,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1987-1988,1988,2700.0,60.0,0.0222,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1988-1989,1989,13800.0,1890.0,0.137,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1989-1990,1990,7300.0,2880.0,0.3945,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1990-1991,1991,4800.0,2600.0,0.5417,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1991-1992,1992,8100.0,3200.0,0.3951,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1992-1993,1993,12300.0,5000.0,0.4065,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1993-1994,1994,6900.0,2400.0,0.3478,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1995-1996,1996,26500.0,21430.0,0.8087,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1997-1998,1998,2220.0,132.0,0.0595,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1998-1999,1999,14030.0,3142.0,0.2239,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,1999-2000,2000,18000.0,1500.0,0.0833,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2001-2002,2002,2570.0,236.0,0.0918,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2002-2003,2003,8690.0,5736.0,0.6601,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2003-2004,2004,9000.0,2125.0,0.2361,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2004-2005,2005,4820.0,940.0,0.195,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2005-2006,2006,14860.0,7017.0,0.4722,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2006-2007,2007,18030.0,7190.0,0.3988,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2007-2008,2008,5820.0,247.0,0.0424,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2008-2009,2009,14640.0,7001.0,0.4782,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2010-2011,2011,3550.0,1118.0,0.3149,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2011-2012,2012,4550.0,1060.0,0.233,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2013-2014,2014,2230.0,1032.0,0.4628,cereales_propre
+ble_dur,Blé dur,TN34,Sfax,2016-2017,2017,1315.0,540.5,0.411,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1979-1980,1980,48900.0,13500.0,0.2761,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1980-1981,1981,45800.0,18300.0,0.3996,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1981-1982,1982,60500.0,23980.0,0.3964,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1982-1983,1983,84800.0,39400.0,0.4646,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1983-1984,1984,74400.0,31110.0,0.4181,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1984-1985,1985,85500.0,83500.0,0.9766,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1985-1986,1986,44600.0,6280.0,0.1408,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1986-1987,1987,72700.0,54310.0,0.747,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1987-1988,1988,28000.0,6780.0,0.2421,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1988-1989,1989,68000.0,19270.0,0.2834,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1989-1990,1990,71300.0,97020.0,1.3607,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1990-1991,1991,77400.0,123900.0,1.6008,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1991-1992,1992,93500.0,110000.0,1.1765,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1992-1993,1993,92700.0,63500.0,0.685,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1993-1994,1994,88800.0,14200.0,0.1599,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1994-1995,1995,40400.0,23720.0,0.5871,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1995-1996,1996,91100.0,140020.0,1.537,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1996-1997,1997,51630.0,32151.0,0.6227,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1997-1998,1998,89270.0,44836.0,0.5023,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1998-1999,1999,79520.0,70001.0,0.8803,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,1999-2000,2000,86490.0,55617.0,0.643,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2000-2001,2001,63500.0,33740.0,0.5313,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2001-2002,2002,34160.0,31540.0,0.9233,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2002-2003,2003,64680.0,121593.0,1.8799,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2003-2004,2004,75700.0,97400.0,1.2867,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2004-2005,2005,73640.0,76833.0,1.0434,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2005-2006,2006,81000.0,51486.0,0.6356,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2006-2007,2007,59800.0,67950.0,1.1363,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2007-2008,2008,45360.0,27200.0,0.5996,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2008-2009,2009,41460.0,66674.0,1.6082,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2009-2010,2010,25980.0,23321.0,0.8977,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2010-2011,2011,47570.0,65730.0,1.3818,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2011-2012,2012,56430.0,114110.0,2.0222,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2012-2013,2013,47220.0,37911.0,0.8029,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2013-2014,2014,53270.0,101531.0,1.906,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2014-2015,2015,44600.0,46701.0,1.0471,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2015-2016,2016,38310.0,46064.0,1.2024,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2016-2017,2017,45010.0,62393.0,1.3862,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2017-2018,2018,34060.0,57966.0,1.7019,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2018-2019,2019,37851.0,76297.1,2.0157,cereales_propre
+ble_dur,Blé dur,TN41,Kairouan,2019-2020,2020,30760.0,68540.0,2.2282,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1979-1980,1980,122500.0,35700.0,0.2914,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1980-1981,1981,108800.0,22740.0,0.209,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1981-1982,1982,78500.0,28800.0,0.3669,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1982-1983,1983,102300.0,4810.0,0.047,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1983-1984,1984,79600.0,20720.0,0.2603,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1984-1985,1985,95500.0,100400.0,1.0513,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1985-1986,1986,93000.0,3330.0,0.0358,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1986-1987,1987,69500.0,32870.0,0.4729,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1987-1988,1988,52700.0,640.0,0.0121,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1988-1989,1989,69000.0,3360.0,0.0487,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1989-1990,1990,83000.0,47600.0,0.5735,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1990-1991,1991,91400.0,96000.0,1.0503,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1991-1992,1992,87000.0,71000.0,0.8161,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1992-1993,1993,102000.0,49500.0,0.4853,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1993-1994,1994,80000.0,2500.0,0.0312,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1994-1995,1995,89200.0,770.0,0.0086,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1995-1996,1996,109600.0,109120.0,0.9956,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1996-1997,1997,74890.0,3662.0,0.0489,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1997-1998,1998,76400.0,16763.0,0.2194,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1998-1999,1999,98280.0,31004.0,0.3155,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,1999-2000,2000,76450.0,12346.0,0.1615,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2000-2001,2001,99000.0,4700.0,0.0475,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2001-2002,2002,62130.0,1323.0,0.0213,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2002-2003,2003,79450.0,75160.0,0.946,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2003-2004,2004,97950.0,87072.0,0.8889,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2004-2005,2005,89700.0,36905.0,0.4114,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2005-2006,2006,83600.0,30438.0,0.3641,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2006-2007,2007,55200.0,20230.0,0.3665,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2007-2008,2008,56620.0,2231.0,0.0394,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2008-2009,2009,66440.0,84266.0,1.2683,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2009-2010,2010,50780.0,7460.0,0.1469,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2010-2011,2011,68350.0,84292.0,1.2332,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2011-2012,2012,58000.0,26359.0,0.4545,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2012-2013,2013,36610.0,2400.0,0.0656,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2013-2014,2014,30730.0,14748.0,0.4799,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2014-2015,2015,36820.0,7387.0,0.2006,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2015-2016,2016,36660.0,3601.0,0.0982,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2016-2017,2017,40750.0,22455.0,0.551,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2017-2018,2018,31560.0,5062.0,0.1604,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2018-2019,2019,35030.0,46150.0,1.3174,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2019-2020,2020,28200.0,10305.0,0.3654,cereales_propre
+ble_dur,Blé dur,TN42,Kasserine,2021-2022,2022,31300.0,4815.0,0.1538,crda_kasserine
+ble_dur,Blé dur,TN42,Kasserine,2022-2023,2023,23900.0,5068.0,0.2121,crda_kasserine
+ble_dur,Blé dur,TN42,Kasserine,2024-2025,2025,21600.0,24420.0,1.1306,crda_kasserine
+ble_dur,Blé dur,TN43,Sidi Bouzid,1979-1980,1980,58600.0,8780.0,0.1498,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1980-1981,1981,33300.0,7940.0,0.2384,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1981-1982,1982,4700.0,1600.0,0.3404,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1982-1983,1983,115800.0,15430.0,0.1332,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1983-1984,1984,40000.0,6960.0,0.174,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1984-1985,1985,63600.0,26400.0,0.4151,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1985-1986,1986,24700.0,1510.0,0.0611,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1986-1987,1987,56500.0,25220.0,0.4464,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1987-1988,1988,7900.0,4440.0,0.562,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1988-1989,1989,85700.0,8890.0,0.1037,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1989-1990,1990,40400.0,60600.0,1.5,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1990-1991,1991,62900.0,76500.0,1.2162,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1991-1992,1992,58400.0,33000.0,0.5651,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1992-1993,1993,67800.0,42500.0,0.6268,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1993-1994,1994,45600.0,7900.0,0.1732,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1994-1995,1995,26900.0,11200.0,0.4164,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1995-1996,1996,120800.0,150840.0,1.2487,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1996-1997,1997,9680.0,16044.0,1.6574,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1997-1998,1998,32500.0,16770.0,0.516,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1998-1999,1999,29970.0,23659.0,0.7894,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,1999-2000,2000,55200.0,23053.0,0.4176,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2000-2001,2001,15100.0,19830.0,1.3132,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2001-2002,2002,14520.0,11040.0,0.7603,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2002-2003,2003,63200.0,97780.0,1.5472,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2003-2004,2004,59600.0,52110.0,0.8743,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2004-2005,2005,52180.0,26825.0,0.5141,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2005-2006,2006,58020.0,20782.0,0.3582,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2006-2007,2007,24890.0,9386.0,0.3771,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2007-2008,2008,24590.0,5658.0,0.2301,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2008-2009,2009,19220.0,33492.0,1.7426,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2009-2010,2010,9930.0,18508.0,1.8638,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2010-2011,2011,37600.0,39284.0,1.0448,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2011-2012,2012,18610.0,24018.0,1.2906,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2012-2013,2013,3390.0,14960.0,4.413,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2013-2014,2014,10230.0,22491.0,2.1985,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2014-2015,2015,9100.0,16558.0,1.8196,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2015-2016,2016,3580.0,16953.0,4.7355,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2016-2017,2017,15470.0,24010.0,1.552,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2017-2018,2018,3920.0,14800.0,3.7755,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2018-2019,2019,10201.0,16821.0,1.649,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2019-2020,2020,6140.0,14328.7,2.3337,cereales_propre
+ble_dur,Blé dur,TN43,Sidi Bouzid,2020-2021,2021,9100.0,23308.0,2.5613,crda_sidi_bouzid
+ble_dur,Blé dur,TN43,Sidi Bouzid,2021-2022,2022,8500.0,22702.6,2.6709,crda_sidi_bouzid
+ble_dur,Blé dur,TN43,Sidi Bouzid,2022-2023,2023,7800.0,31958.0,4.0972,crda_sidi_bouzid
+ble_dur,Blé dur,TN43,Sidi Bouzid,2023-2024,2024,10904.0,42846.0,3.9294,crda_sidi_bouzid
+ble_dur,Blé dur,TN51,Gabès,1979-1980,1980,7700.0,1300.0,0.1688,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1980-1981,1981,20000.0,7710.0,0.3855,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1982-1983,1983,21100.0,3950.0,0.1872,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1983-1984,1984,1500.0,120.0,0.08,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1984-1985,1985,15200.0,6360.0,0.4184,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1985-1986,1986,1200.0,40.0,0.0333,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1986-1987,1987,21000.0,3250.0,0.1548,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1987-1988,1988,6100.0,620.0,0.1016,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1988-1989,1989,15000.0,1800.0,0.12,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1989-1990,1990,9000.0,4900.0,0.5444,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1990-1991,1991,16000.0,6400.0,0.4,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1992-1993,1993,13300.0,5500.0,0.4135,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1993-1994,1994,2700.0,900.0,0.3333,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1994-1995,1995,7000.0,2000.0,0.2857,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1995-1996,1996,24000.0,18220.0,0.7592,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1998-1999,1999,11000.0,4500.0,0.4091,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,1999-2000,2000,13100.0,250.0,0.0191,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2003-2004,2004,8000.0,4000.0,0.5,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2005-2006,2006,15300.0,6000.0,0.3922,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2006-2007,2007,12120.0,5028.0,0.4149,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2007-2008,2008,4000.0,815.0,0.2037,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2008-2009,2009,5100.0,2499.0,0.49,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2010-2011,2011,3390.0,819.0,0.2416,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2011-2012,2012,1450.0,605.0,0.4172,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2013-2014,2014,1250.0,11.0,0.0088,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2016-2017,2017,4700.0,3115.0,0.6628,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2017-2018,2018,6000.0,3010.0,0.5017,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2018-2019,2019,1000.0,14.3,0.0143,cereales_propre
+ble_dur,Blé dur,TN51,Gabès,2019-2020,2020,4400.0,1958.0,0.445,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1980-1981,1981,14200.0,1460.0,0.1028,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1982-1983,1983,3600.0,770.0,0.2139,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1983-1984,1984,1300.0,340.0,0.2615,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1984-1985,1985,4900.0,1440.0,0.2939,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1986-1987,1987,13000.0,3250.0,0.25,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1987-1988,1988,10400.0,2490.0,0.2394,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1988-1989,1989,12000.0,3600.0,0.3,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1989-1990,1990,6000.0,1000.0,0.1667,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1990-1991,1991,4800.0,1600.0,0.3333,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1992-1993,1993,2400.0,500.0,0.2083,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1993-1994,1994,5200.0,1800.0,0.3462,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1994-1995,1995,5000.0,800.0,0.16,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1995-1996,1996,10000.0,6210.0,0.621,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1998-1999,1999,6350.0,1820.0,0.2866,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,1999-2000,2000,1410.0,125.0,0.0887,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2002-2003,2003,2400.0,960.0,0.4,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2003-2004,2004,2400.0,960.0,0.4,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2005-2006,2006,1750.0,646.0,0.3691,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2006-2007,2007,1240.0,550.0,0.4435,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2007-2008,2008,6110.0,1661.0,0.2718,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2008-2009,2009,1770.0,680.0,0.3842,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2010-2011,2011,2760.0,810.0,0.2935,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2011-2012,2012,3730.0,948.0,0.2542,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2014-2015,2015,1070.0,271.0,0.2533,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2015-2016,2016,1100.0,165.0,0.15,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2017-2018,2018,6020.0,2397.0,0.3982,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2018-2019,2019,6025.0,1650.0,0.2739,cereales_propre
+ble_dur,Blé dur,TN52,Médenine,2019-2020,2020,6050.0,1100.0,0.1818,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1982-1983,1983,12800.0,2750.0,0.2148,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1984-1985,1985,4000.0,1360.0,0.34,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1987-1988,1988,7000.0,1400.0,0.2,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1988-1989,1989,5000.0,1500.0,0.3,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1989-1990,1990,1000.0,260.0,0.26,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1990-1991,1991,1000.0,100.0,0.1,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1993-1994,1994,5400.0,800.0,0.1481,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1994-1995,1995,3800.0,130.0,0.0342,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1995-1996,1996,4300.0,3870.0,0.9,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,1998-1999,1999,1020.0,468.0,0.4588,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,2002-2003,2003,5700.0,875.0,0.1535,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,2003-2004,2004,2580.0,705.0,0.2733,cereales_propre
+ble_dur,Blé dur,TN53,Tataouine,2010-2011,2011,1040.0,312.0,0.3,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1979-1980,1980,54600.0,7960.0,0.1458,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1980-1981,1981,51600.0,3090.0,0.0599,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1981-1982,1982,5700.0,860.0,0.1509,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1982-1983,1983,32000.0,1080.0,0.0338,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1983-1984,1984,26000.0,1680.0,0.0646,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1984-1985,1985,59200.0,36700.0,0.6199,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1985-1986,1986,36000.0,980.0,0.0272,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1986-1987,1987,69000.0,18400.0,0.2667,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1987-1988,1988,6500.0,30.0,0.0046,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1988-1989,1989,8500.0,1280.0,0.1506,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1989-1990,1990,23000.0,18400.0,0.8,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1990-1991,1991,81500.0,59300.0,0.7276,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1991-1992,1992,31900.0,6500.0,0.2038,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1992-1993,1993,49000.0,10000.0,0.2041,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1994-1995,1995,30100.0,160.0,0.0053,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1995-1996,1996,85300.0,54890.0,0.6435,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1997-1998,1998,21870.0,653.0,0.0299,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1998-1999,1999,21040.0,4936.0,0.2346,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,1999-2000,2000,21030.0,838.0,0.0398,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2000-2001,2001,9821.0,760.6,0.0774,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2002-2003,2003,23130.0,17544.0,0.7585,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2003-2004,2004,52200.0,20515.0,0.393,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2004-2005,2005,30570.0,1005.0,0.0329,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2005-2006,2006,23990.0,6227.0,0.2596,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2006-2007,2007,15220.0,1325.0,0.0871,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2007-2008,2008,4250.0,668.0,0.1572,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2008-2009,2009,23700.0,23300.0,0.9831,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2009-2010,2010,19400.0,3500.0,0.1804,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2010-2011,2011,20580.0,27015.0,1.3127,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2011-2012,2012,19280.0,2100.0,0.1089,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2012-2013,2013,2340.0,1020.0,0.4359,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2013-2014,2014,1700.0,1454.0,0.8553,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2014-2015,2015,5600.0,5280.0,0.9429,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2016-2017,2017,20500.0,5625.0,0.2744,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2017-2018,2018,5500.0,4206.0,0.7647,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2018-2019,2019,6000.0,1850.0,0.3083,cereales_propre
+ble_dur,Blé dur,TN61,Gafsa,2019-2020,2020,2000.0,4000.0,2.0,cereales_propre
+ble_dur,Blé dur,TN62,Tozeur,1995-1996,1996,1000.0,1660.0,1.66,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,1982-1983,1983,10800.0,810.0,0.075,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,1994-1995,1995,2000.0,200.0,0.1,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,1995-1996,1996,6500.0,3250.0,0.5,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,1998-1999,1999,2600.0,1560.0,0.6,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2003-2004,2004,12000.0,7200.0,0.6,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2005-2006,2006,7000.0,1420.0,0.2029,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2010-2011,2011,8000.0,3000.0,0.375,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2011-2012,2012,7000.0,2000.0,0.2857,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2016-2017,2017,1500.0,300.0,0.2,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2017-2018,2018,1500.0,300.0,0.2,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2018-2019,2019,3000.0,500.0,0.1667,cereales_propre
+ble_dur,Blé dur,TN63,Kébili,2019-2020,2020,1500.0,900.0,0.6,cereales_propre

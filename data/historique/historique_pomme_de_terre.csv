@@ -1,0 +1,212 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+pomme_de_terre,Pomme de terre,TN11,Tunis,2017-2018,2018,1.0,17.0,17.0,TUNIS_MAR_ete
+pomme_de_terre,Pomme de terre,TN11,Tunis,2018-2019,2019,1.0,8.0,8.0,TUNIS_MAR_hiver
+pomme_de_terre,Pomme de terre,TN11,Tunis,2020-2021,2021,3.0,60.0,20.0,TUNIS_MAR_hiver
+pomme_de_terre,Pomme de terre,TN11,Tunis,2021-2022,2022,5.0,90.0,18.0,"TUNIS_MAR_ete, TUNIS_MAR_hiver"
+pomme_de_terre,Pomme de terre,TN12,Ariana,2004-2005,2005,8.0,110.0,13.75,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2005-2006,2006,24.0,368.0,15.3333,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2006-2007,2007,50.0,840.0,16.8,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2007-2008,2008,18.0,352.0,19.5556,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2008-2009,2009,25.0,484.0,19.36,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2009-2010,2010,39.0,714.0,18.3077,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2010-2011,2011,34.5,690.0,20.0,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2011-2012,2012,25.5,510.0,20.0,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2012-2013,2013,18.5,370.0,20.0,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2013-2014,2014,29.0,420.0,14.4828,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2014-2015,2015,22.0,369.0,16.7727,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2015-2016,2016,41.5,790.0,19.0361,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2016-2017,2017,30.5,616.0,20.1967,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2017-2018,2018,38.5,834.0,21.6623,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN12,Ariana,2018-2019,2019,35.0,730.0,20.8571,CRDA_Ariana_mar
+pomme_de_terre,Pomme de terre,TN13,Ben Arous,2017-2018,2018,2.0,50.0,25.0,CRDA_BenArous_ete
+pomme_de_terre,Pomme de terre,TN14,Manouba,2007-2008,2008,370.0,7460.0,20.1622,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2008-2009,2009,320.0,7430.0,23.2188,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2009-2010,2010,360.0,6900.0,19.1667,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2010-2011,2011,370.0,7400.0,20.0,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2011-2012,2012,350.0,5550.0,15.8571,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2012-2013,2013,350.0,6910.0,19.7429,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2013-2014,2014,380.0,7600.0,20.0,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2014-2015,2015,380.0,7860.0,20.6842,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN14,Manouba,2015-2016,2016,480.0,9350.0,19.4792,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,1999-2000,2000,6550.0,130270.0,19.8885,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2000-2001,2001,7150.0,151000.0,21.1189,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2001-2002,2002,7800.0,153100.0,19.6282,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2002-2003,2003,7200.0,124600.0,17.3056,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2003-2004,2004,7280.0,137770.0,18.9245,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2004-2005,2005,7750.0,135000.0,17.4194,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2005-2006,2006,7500.0,138460.0,18.4613,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2006-2007,2007,7000.0,119130.0,17.0186,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2007-2008,2008,6090.0,127450.0,20.9278,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2008-2009,2009,6140.0,106840.0,17.4007,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2009-2010,2010,5910.0,118980.0,20.132,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2010-2011,2011,6310.0,123650.0,19.5959,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2011-2012,2012,6570.0,130790.0,19.9072,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2012-2013,2013,6400.0,144000.0,22.5,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2013-2014,2014,6410.0,131200.0,20.468,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2014-2015,2015,5920.0,118130.0,19.9544,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN15,Nabeul,2015-2016,2016,6430.0,153000.0,23.7947,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,1999-2000,2000,2760.0,70470.0,25.5326,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2000-2001,2001,3120.0,76730.0,24.5929,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2001-2002,2002,2510.0,44630.0,17.7809,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2002-2003,2003,2620.0,44320.0,16.916,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2003-2004,2004,2950.0,72540.0,24.5898,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2004-2005,2005,2710.0,45600.0,16.8266,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2005-2006,2006,3000.0,56750.0,18.9167,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2006-2007,2007,1520.0,38780.0,25.5132,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2007-2008,2008,1680.0,28440.0,16.9286,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2008-2009,2009,1910.0,27450.0,14.3717,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2009-2010,2010,1780.0,30930.0,17.3764,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2010-2011,2011,1460.0,24230.0,16.5959,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2011-2012,2012,1890.0,33690.0,17.8254,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2012-2013,2013,1810.0,40990.0,22.6464,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2013-2014,2014,2110.0,53220.0,25.2227,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2014-2015,2015,1960.0,35930.0,18.3316,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN17,Bizerte,2015-2016,2016,1980.0,45960.0,23.2121,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2006-2007,2007,500.0,7810.0,15.62,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN21,Béja,2007-2008,2008,1070.0,20480.0,19.1402,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2008-2009,2009,1020.0,16810.0,16.4804,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2009-2010,2010,1120.0,16690.0,14.9018,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2010-2011,2011,990.0,20500.0,20.7071,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2011-2012,2012,900.0,12790.0,14.2111,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2012-2013,2013,710.0,13710.0,19.3099,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2013-2014,2014,850.0,16380.0,19.2706,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2014-2015,2015,840.0,13950.0,16.6071,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN21,Béja,2015-2016,2016,810.0,14850.0,18.3333,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,1999-2000,2000,2850.0,38660.0,13.5649,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2000-2001,2001,3030.0,47160.0,15.5644,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2001-2002,2002,2640.0,38530.0,14.5947,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2002-2003,2003,3080.0,44120.0,14.3247,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2003-2004,2004,2890.0,41780.0,14.4567,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2004-2005,2005,2120.0,32370.0,15.2689,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2005-2006,2006,2340.0,40560.0,17.3333,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2006-2007,2007,2660.0,42500.0,15.9774,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2007-2008,2008,2610.0,44690.0,17.1226,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2008-2009,2009,2530.0,38450.0,15.1976,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2009-2010,2010,2790.0,40860.0,14.6452,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2010-2011,2011,2650.0,44690.0,16.8642,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2011-2012,2012,1830.0,22120.0,12.0874,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2012-2013,2013,1850.0,29800.0,16.1081,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2013-2014,2014,2650.0,35640.0,13.4491,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2014-2015,2015,1970.0,27540.0,13.9797,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN22,Jendouba,2015-2016,2016,3120.0,50900.0,16.3141,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN23,Le Kef,2021-2022,2022,10.0,200.0,20.0,CRDA_Kef_54b34f7c
+pomme_de_terre,Pomme de terre,TN31,Sousse,1999-2000,2000,960.0,24820.0,25.8542,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2000-2001,2001,880.0,17650.0,20.0568,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2001-2002,2002,820.0,16290.0,19.8659,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2002-2003,2003,1120.0,29310.0,26.1696,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2003-2004,2004,1260.0,29110.0,23.1032,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2004-2005,2005,1460.0,29000.0,19.863,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2005-2006,2006,1490.0,29230.0,19.6174,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2006-2007,2007,1280.0,23930.0,18.6953,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2007-2008,2008,1140.0,28440.0,24.9474,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2008-2009,2009,1170.0,29140.0,24.906,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2009-2010,2010,890.0,28430.0,31.9438,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2010-2011,2011,910.0,17500.0,19.2308,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2011-2012,2012,820.0,21640.0,26.3902,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2012-2013,2013,1290.0,33520.0,25.9845,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2013-2014,2014,1340.0,33870.0,25.2761,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2014-2015,2015,870.0,26430.0,30.3793,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN31,Sousse,2015-2016,2016,980.0,26050.0,26.5816,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,1999-2000,2000,100.0,1980.0,19.8,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2000-2001,2001,170.0,2850.0,16.7647,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2001-2002,2002,180.0,3090.0,17.1667,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2002-2003,2003,210.0,3340.0,15.9048,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2003-2004,2004,150.0,1950.0,13.0,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2004-2005,2005,310.0,4130.0,13.3226,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2005-2006,2006,310.0,4090.0,13.1935,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN32,Monastir,2006-2007,2007,560.0,4980.0,8.8929,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2007-2008,2008,680.0,15110.0,22.2206,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2008-2009,2009,700.0,16590.0,23.7,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2009-2010,2010,670.0,22660.0,33.8209,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2010-2011,2011,930.0,19090.0,20.5269,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2011-2012,2012,760.0,22050.0,29.0132,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2012-2013,2013,2305.7,58811.5,25.5076,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2013-2014,2014,2574.2,68561.6,26.6347,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2014-2015,2015,2024.4,56189.6,27.7556,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2015-2016,2016,1670.8,41519.8,24.8501,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2016-2017,2017,1116.0,25807.6,23.1249,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2017-2018,2018,1239.5,30977.7,24.9919,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2018-2019,2019,1204.8,27007.6,22.4157,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2019-2020,2020,1239.1,29326.2,23.6679,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2020-2021,2021,1271.8,30769.6,24.193,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2021-2022,2022,815.6,19104.0,23.4244,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2022-2023,2023,934.0,19620.0,21.0064,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN32,Monastir,2023-2024,2024,426.0,9526.0,22.3615,"Monastir_arriere_saison, Monastir_ete, Monastir_primeur"
+pomme_de_terre,Pomme de terre,TN34,Sfax,2007-2008,2008,560.0,7670.0,13.6964,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2008-2009,2009,240.0,3780.0,15.75,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2009-2010,2010,290.0,6750.0,23.2759,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2010-2011,2011,290.0,6040.0,20.8276,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2011-2012,2012,260.0,4090.0,15.7308,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2012-2013,2013,370.0,7430.0,20.0811,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2013-2014,2014,250.0,4460.0,17.84,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2014-2015,2015,350.0,3450.0,9.8571,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN34,Sfax,2015-2016,2016,260.0,3570.0,13.7308,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2006-2007,2007,1200.0,28110.0,23.425,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2007-2008,2008,1450.0,26180.0,18.0552,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2008-2009,2009,1450.0,20400.0,14.069,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2009-2010,2010,1020.0,21570.0,21.1471,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2010-2011,2011,970.0,19570.0,20.1753,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2011-2012,2012,1040.0,18860.0,18.1346,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2012-2013,2013,1360.0,27820.0,20.4559,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2013-2014,2014,1520.0,29390.0,19.3355,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2014-2015,2015,1390.0,24000.0,17.2662,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2015-2016,2016,1390.0,31040.0,22.3309,"dgeda_pomme_de_terre_arriere_saison, dgeda_pomme_de_terre_saison"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2019-2020,2020,2360.0,49230.0,20.8602,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2020-2021,2021,2350.0,51300.0,21.8298,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2021-2022,2022,1985.0,43810.0,22.0705,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2022-2023,2023,1820.0,50960.0,28.0,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+pomme_de_terre,Pomme de terre,TN41,Kairouan,2023-2024,2024,1924.0,51948.0,27.0,"79424f27-2dcc-4f92-a8b7-56f7c37981fe, c9ae7180-da26-47e4-bcab-4518d8a66b0b"
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2006-2007,2007,490.0,10140.0,20.6939,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2007-2008,2008,490.0,16940.0,34.5714,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2008-2009,2009,490.0,15370.0,31.3673,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2009-2010,2010,720.0,10080.0,14.0,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2010-2011,2011,810.0,14100.0,17.4074,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2011-2012,2012,640.0,16200.0,25.3125,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2012-2013,2013,630.0,13700.0,21.746,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2013-2014,2014,630.0,13500.0,21.4286,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2014-2015,2015,520.0,11690.0,22.4808,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2015-2016,2016,500.0,13390.0,26.78,dgeda_pomme_de_terre_saison
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2021-2022,2022,670.0,12130.0,18.1045,CRDA_Kasserine_hiv
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2022-2023,2023,670.0,12130.0,18.1045,CRDA_Kasserine_hiv
+pomme_de_terre,Pomme de terre,TN42,Kasserine,2023-2024,2024,780.0,16410.0,21.0385,CRDA_Kasserine_hiv
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2007-2008,2008,1560.0,31060.0,19.9103,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2008-2009,2009,1030.0,18640.0,18.0971,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2009-2010,2010,1150.0,26960.0,23.4435,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2010-2011,2011,1210.0,27900.0,23.0579,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2011-2012,2012,1030.0,20600.0,20.0,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2012-2013,2013,1150.0,23000.0,20.0,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2013-2014,2014,1540.0,31000.0,20.1299,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2014-2015,2015,940.0,23130.0,24.6064,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2015-2016,2016,1300.0,24100.0,18.5385,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2020-2021,2021,10.0,200.0,20.0,SB_346_arriere_saison
+pomme_de_terre,Pomme de terre,TN43,Sidi Bouzid,2023-2024,2024,5.0,100.0,20.0,SB_346_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2007-2008,2008,310.0,7400.0,23.871,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2008-2009,2009,240.0,5050.0,21.0417,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2009-2010,2010,220.0,5110.0,23.2273,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2010-2011,2011,180.0,4240.0,23.5556,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2011-2012,2012,140.0,3160.0,22.5714,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2012-2013,2013,120.0,2810.0,23.4167,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2013-2014,2014,190.0,3000.0,15.7895,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2014-2015,2015,120.0,2880.0,24.0,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN51,Gabès,2015-2016,2016,120.0,2940.0,24.5,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2006-2007,2007,180.0,3470.0,19.2778,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2007-2008,2008,160.0,3270.0,20.4375,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2008-2009,2009,100.0,1530.0,15.3,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2009-2010,2010,120.0,1730.0,14.4167,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2010-2011,2011,60.0,880.0,14.6667,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2011-2012,2012,60.0,870.0,14.5,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2012-2013,2013,80.0,1140.0,14.25,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2013-2014,2014,100.0,1630.0,16.3,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2014-2015,2015,30.0,530.0,17.6667,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN53,Tataouine,2015-2016,2016,40.0,680.0,17.0,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2007-2008,2008,1820.0,27020.0,14.8462,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2008-2009,2009,580.0,11700.0,20.1724,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2009-2010,2010,890.0,19000.0,21.3483,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2010-2011,2011,1030.0,19600.0,19.0291,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2011-2012,2012,890.0,18200.0,20.4494,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2012-2013,2013,940.0,14930.0,15.883,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2013-2014,2014,1080.0,18150.0,16.8056,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2014-2015,2015,790.0,16620.0,21.038,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2015-2016,2016,850.0,20230.0,23.8,dgeda_pomme_de_terre_arriere_saison
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2018-2019,2019,1430.0,30920.0,21.6224,CRDA_Gafsa_mar
+pomme_de_terre,Pomme de terre,TN61,Gafsa,2019-2020,2020,750.0,10500.0,14.0,CRDA_Gafsa_mar

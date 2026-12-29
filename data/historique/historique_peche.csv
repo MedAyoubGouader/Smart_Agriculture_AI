@@ -1,0 +1,18 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+peche,Pêcher,TN11,Tunis,2017-2018,2018,163.5,606.3,3.7083,CRDA_Tunis_arbo
+peche,Pêcher,TN11,Tunis,2018-2019,2019,159.0,671.0,4.2201,CRDA_Tunis_arbo
+peche,Pêcher,TN11,Tunis,2019-2020,2020,159.0,556.0,3.4969,CRDA_Tunis_arbo
+peche,Pêcher,TN11,Tunis,2020-2021,2021,26.5,388.0,14.6415,CRDA_Tunis_arbo
+peche,Pêcher,TN11,Tunis,2021-2022,2022,26.5,357.0,13.4717,CRDA_Tunis_arbo
+peche,Pêcher,TN11,Tunis,2022-2023,2023,14.0,95.6,6.8286,CRDA_Tunis_arbo
+peche,Pêcher,TN23,Le Kef,2021-2022,2022,132.0,24.2,0.1833,CRDA_Kef_b6cda6d4
+peche,Pêcher,TN23,Le Kef,2022-2023,2023,74.0,191.0,2.5811,CRDA_Kef_b6cda6d4
+peche,Pêcher,TN23,Le Kef,2023-2024,2024,66.0,224.0,3.3939,CRDA_Kef_b6cda6d4
+peche,Pêcher,TN23,Le Kef,2024-2025,2025,60.0,134.0,2.2333,CRDA_Kef_b6cda6d4
+peche,Pêcher,TN42,Kasserine,2021-2022,2022,1350.0,8500.0,6.2963,CRDA_Kasserine_fruits
+peche,Pêcher,TN42,Kasserine,2022-2023,2023,1400.0,8000.0,5.7143,CRDA_Kasserine_fruits
+peche,Pêcher,TN43,Sidi Bouzid,2020-2021,2021,1059.0,20146.0,19.0236,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+peche,Pêcher,TN43,Sidi Bouzid,2021-2022,2022,1033.0,20087.0,19.4453,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+peche,Pêcher,TN43,Sidi Bouzid,2022-2023,2023,934.0,17850.0,19.1113,CRDA_SB_arbo_irr
+peche,Pêcher,TN43,Sidi Bouzid,2023-2024,2024,700.0,11450.0,16.3571,CRDA_SB_arbo_irr
+peche,Pêcher,TN43,Sidi Bouzid,2024-2025,2025,660.0,11050.0,16.7424,CRDA_SB_arbo_irr

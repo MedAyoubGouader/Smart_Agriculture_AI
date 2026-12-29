@@ -1,0 +1,11 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+raisin,Vigne (raisin),TN42,Kasserine,2022-2023,2023,8.0,250.0,31.25,CRDA_Kasserine_fruits
+raisin,Vigne (raisin),TN43,Sidi Bouzid,2020-2021,2021,944.0,17405.0,18.4375,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+raisin,Vigne (raisin),TN43,Sidi Bouzid,2021-2022,2022,909.0,27904.0,30.6975,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+raisin,Vigne (raisin),TN43,Sidi Bouzid,2022-2023,2023,909.0,12401.0,13.6425,"CRDA_SB_arbo_irr, CRDA_SB_arbo_sec"
+raisin,Vigne (raisin),TN43,Sidi Bouzid,2023-2024,2024,675.0,13000.0,19.2593,CRDA_SB_arbo_irr
+raisin,Vigne (raisin),TN43,Sidi Bouzid,2024-2025,2025,665.0,13110.0,19.7143,CRDA_SB_arbo_irr
+raisin,Vigne (raisin),TN51,Gabès,2022-2023,2023,110.0,375.0,3.4091,CRDA_Gabes_arbo
+raisin,Vigne (raisin),TN51,Gabès,2023-2024,2024,110.0,375.0,3.4091,CRDA_Gabes_arbo
+raisin,Vigne (raisin),TN63,Kébili,2021-2022,2022,90.0,260.0,2.8889,CRDA_Kebili_arbo
+raisin,Vigne (raisin),TN63,Kébili,2022-2023,2023,90.0,260.0,2.8889,CRDA_Kebili_arbo

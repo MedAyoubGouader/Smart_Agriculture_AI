@@ -1,0 +1,278 @@
+﻿culture,nom_culture,pcode,gouvernorat,campagne,annee,superficie_ha,production_t,rendement_t_ha,source
+triticale,Triticale,TN11,Tunis,1991-1992,1992,100.0,200.0,2.0,dgeda_triticale
+triticale,Triticale,TN11,Tunis,1999-2000,2000,20.0,24.0,1.2,dgeda_triticale
+triticale,Triticale,TN11,Tunis,2000-2001,2001,10.0,10.0,1.0,dgeda_triticale
+triticale,Triticale,TN11,Tunis,2003-2004,2004,10.0,18.0,1.8,dgeda_triticale
+triticale,Triticale,TN11,Tunis,2006-2007,2007,4.0,10.0,2.5,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2007-2008,2008,4.0,7.2,1.8,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2008-2009,2009,40.0,52.0,1.3,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2010-2011,2011,30.0,63.0,2.1,"TUNIS_CER_REGIMES, dgeda_triticale"
+triticale,Triticale,TN11,Tunis,2011-2012,2012,20.0,46.0,2.3,"TUNIS_CER_REGIMES, dgeda_triticale"
+triticale,Triticale,TN11,Tunis,2012-2013,2013,1.0,2.5,2.5,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2013-2014,2014,2.0,5.0,2.5,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2016-2017,2017,0.5,1.1,2.3,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2017-2018,2018,10.0,17.0,1.7,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2018-2019,2019,10.0,26.0,2.6,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2019-2020,2020,50.0,125.0,2.5,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2020-2021,2021,60.0,156.0,2.6,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2021-2022,2022,60.0,156.0,2.6,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2022-2023,2023,10.0,15.0,1.5,TUNIS_CER_REGIMES
+triticale,Triticale,TN11,Tunis,2023-2024,2024,55.0,95.7,1.74,TUNIS_CER_REGIMES
+triticale,Triticale,TN12,Ariana,1986-1987,1987,200.0,470.0,2.35,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1987-1988,1988,1800.0,390.0,0.2167,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1988-1989,1989,700.0,980.0,1.4,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1989-1990,1990,1200.0,3240.0,2.7,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1990-1991,1991,2500.0,5400.0,2.16,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1991-1992,1992,1500.0,3500.0,2.3333,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1992-1993,1993,1200.0,1700.0,1.4167,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1993-1994,1994,500.0,300.0,0.6,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1994-1995,1995,200.0,100.0,0.5,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1995-1996,1996,100.0,250.0,2.5,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1996-1997,1997,850.0,1200.0,1.4118,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1997-1998,1998,70.0,175.0,2.5,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1998-1999,1999,310.0,775.0,2.5,dgeda_triticale
+triticale,Triticale,TN12,Ariana,1999-2000,2000,290.0,377.0,1.3,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2001-2002,2002,100.0,72.0,0.72,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2006-2007,2007,120.0,228.0,1.9,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2007-2008,2008,210.0,420.0,2.0,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2008-2009,2009,60.0,150.0,2.5,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2009-2010,2010,500.0,1150.0,2.3,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2010-2011,2011,300.0,600.0,2.0,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2011-2012,2012,200.0,348.0,1.74,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2012-2013,2013,510.0,1428.0,2.8,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2013-2014,2014,300.0,540.0,1.8,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2014-2015,2015,360.0,605.0,1.6806,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2015-2016,2016,380.0,486.0,1.2789,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2016-2017,2017,394.0,750.0,1.9036,dgeda_triticale
+triticale,Triticale,TN12,Ariana,2017-2018,2018,245.0,446.0,1.8204,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1986-1987,1987,100.0,190.0,1.9,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1990-1991,1991,100.0,300.0,3.0,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1991-1992,1992,200.0,500.0,2.5,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1992-1993,1993,200.0,500.0,2.5,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1998-1999,1999,10.0,20.0,2.0,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,1999-2000,2000,90.0,90.0,1.0,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2007-2008,2008,80.0,112.0,1.4,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2008-2009,2009,240.0,690.0,2.875,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2009-2010,2010,240.0,447.0,1.8625,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2010-2011,2011,120.0,360.0,3.0,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2011-2012,2012,170.0,354.0,2.0824,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2012-2013,2013,250.0,538.0,2.152,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2013-2014,2014,340.0,1080.0,3.1765,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2014-2015,2015,230.0,380.0,1.6522,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2015-2016,2016,500.0,1090.0,2.18,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2016-2017,2017,550.0,1420.0,2.5818,dgeda_triticale
+triticale,Triticale,TN13,Ben Arous,2017-2018,2018,300.0,288.0,0.96,ba6ded71-d28c-4552-af7e-1fb8b6c9e757
+triticale,Triticale,TN13,Ben Arous,2018-2019,2019,200.0,560.0,2.8,ba6ded71-d28c-4552-af7e-1fb8b6c9e757
+triticale,Triticale,TN13,Ben Arous,2019-2020,2020,110.0,204.0,1.8545,ba6ded71-d28c-4552-af7e-1fb8b6c9e757
+triticale,Triticale,TN13,Ben Arous,2020-2021,2021,160.0,368.0,2.3,ba6ded71-d28c-4552-af7e-1fb8b6c9e757
+triticale,Triticale,TN13,Ben Arous,2021-2022,2022,180.0,384.0,2.1333,ba6ded71-d28c-4552-af7e-1fb8b6c9e757
+triticale,Triticale,TN14,Manouba,2000-2001,2001,50.0,100.0,2.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2005-2006,2006,50.0,100.0,2.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2006-2007,2007,50.0,100.0,2.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2007-2008,2008,90.0,135.0,1.5,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2008-2009,2009,230.0,690.0,3.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2009-2010,2010,80.0,160.0,2.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2010-2011,2011,220.0,656.0,2.9818,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2011-2012,2012,400.0,1000.0,2.5,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2012-2013,2013,300.0,600.0,2.0,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2013-2014,2014,300.0,520.0,1.7333,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2014-2015,2015,250.0,422.0,1.688,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2015-2016,2016,300.0,210.0,0.7,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2016-2017,2017,250.0,450.0,1.8,dgeda_triticale
+triticale,Triticale,TN14,Manouba,2017-2018,2018,200.0,500.0,2.5,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1990-1991,1991,1000.0,2200.0,2.2,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1991-1992,1992,800.0,1500.0,1.875,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1992-1993,1993,1100.0,2200.0,2.0,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1993-1994,1994,1400.0,1900.0,1.3571,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1994-1995,1995,850.0,1620.0,1.9059,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1995-1996,1996,800.0,1680.0,2.1,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1996-1997,1997,800.0,1200.0,1.5,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1997-1998,1998,800.0,1520.0,1.9,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1998-1999,1999,500.0,1100.0,2.2,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,1999-2000,2000,600.0,1080.0,1.8,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2000-2001,2001,600.0,900.0,1.5,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2002-2003,2003,400.0,960.0,2.4,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2003-2004,2004,1000.0,2160.0,2.16,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2004-2005,2005,800.0,2000.0,2.5,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2005-2006,2006,900.0,1812.0,2.0133,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2006-2007,2007,1050.0,2625.0,2.5,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2007-2008,2008,1700.0,4080.0,2.4,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2008-2009,2009,2000.0,4265.0,2.1325,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2009-2010,2010,2500.0,3800.0,1.52,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2010-2011,2011,3000.0,7200.0,2.4,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2011-2012,2012,2900.0,7200.0,2.4828,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2012-2013,2013,3000.0,7965.0,2.655,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2013-2014,2014,2480.0,5693.0,2.2956,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2014-2015,2015,2410.0,3608.0,1.4971,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2015-2016,2016,2035.0,3165.0,1.5553,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2016-2017,2017,1940.0,4030.0,2.0773,dgeda_triticale
+triticale,Triticale,TN15,Nabeul,2017-2018,2018,1800.0,4080.0,2.2667,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1986-1987,1987,700.0,1590.0,2.2714,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1987-1988,1988,500.0,30.0,0.06,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1989-1990,1990,1000.0,1000.0,1.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1990-1991,1991,400.0,800.0,2.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1991-1992,1992,500.0,1000.0,2.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1992-1993,1993,100.0,100.0,1.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1995-1996,1996,300.0,660.0,2.2,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1998-1999,1999,360.0,900.0,2.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,1999-2000,2000,150.0,150.0,1.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2000-2001,2001,450.0,225.0,0.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2002-2003,2003,210.0,440.0,2.0952,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2005-2006,2006,210.0,315.0,1.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2006-2007,2007,490.0,735.0,1.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2007-2008,2008,580.0,870.0,1.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2008-2009,2009,760.0,1520.0,2.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2009-2010,2010,760.0,1520.0,2.0,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2010-2011,2011,1000.0,1488.0,1.488,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2013-2014,2014,330.0,825.0,2.5,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2014-2015,2015,500.0,512.0,1.024,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2015-2016,2016,575.0,53.0,0.0922,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2017-2018,2018,450.0,360.0,0.8,dgeda_triticale
+triticale,Triticale,TN16,Zaghouan,2018-2019,2019,470.0,1052.3,2.2389,crda_zaghouan
+triticale,Triticale,TN16,Zaghouan,2019-2020,2020,500.0,736.4,1.4728,crda_zaghouan
+triticale,Triticale,TN16,Zaghouan,2020-2021,2021,371.0,689.5,1.8585,CRDA_Zaghouan_cer
+triticale,Triticale,TN16,Zaghouan,2021-2022,2022,550.0,560.6,1.0193,CRDA_Zaghouan_cer
+triticale,Triticale,TN17,Bizerte,1984-1985,1985,3000.0,6000.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1985-1986,1986,3500.0,7000.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1986-1987,1987,4700.0,11280.0,2.4,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1987-1988,1988,2400.0,2050.0,0.8542,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1988-1989,1989,5200.0,8840.0,1.7,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1989-1990,1990,6900.0,20010.0,2.9,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1990-1991,1991,5300.0,14300.0,2.6981,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1991-1992,1992,5000.0,13500.0,2.7,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1992-1993,1993,3500.0,10000.0,2.8571,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1993-1994,1994,3100.0,2600.0,0.8387,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1994-1995,1995,1450.0,2880.0,1.9862,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1995-1996,1996,2100.0,5220.0,2.4857,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1996-1997,1997,1110.0,2490.0,2.2432,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1997-1998,1998,1370.0,4418.0,3.2248,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1998-1999,1999,1680.0,2833.0,1.6863,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,1999-2000,2000,450.0,1250.0,2.7778,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2000-2001,2001,500.0,1000.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2001-2002,2002,680.0,780.0,1.1471,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2002-2003,2003,1990.0,3980.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2003-2004,2004,3530.0,4800.0,1.3598,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2004-2005,2005,1200.0,2400.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2005-2006,2006,1450.0,2520.0,1.7379,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2006-2007,2007,2220.0,3774.0,1.7,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2007-2008,2008,3200.0,6400.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2008-2009,2009,4360.0,8720.0,2.0,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2009-2010,2010,4500.0,8328.0,1.8507,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2010-2011,2011,2000.0,4800.0,2.4,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2011-2012,2012,6380.0,12000.0,1.8809,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2012-2013,2013,9280.0,13200.0,1.4224,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2013-2014,2014,8280.0,14904.0,1.8,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2014-2015,2015,16460.0,17952.0,1.0906,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2015-2016,2016,12000.0,19739.0,1.6449,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2016-2017,2017,4224.0,7450.0,1.7637,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2017-2018,2018,3570.0,7600.0,2.1289,dgeda_triticale
+triticale,Triticale,TN17,Bizerte,2018-2019,2019,5000.0,11500.0,2.3,crda_bizerte
+triticale,Triticale,TN17,Bizerte,2019-2020,2020,5000.0,12000.0,2.4,crda_bizerte
+triticale,Triticale,TN17,Bizerte,2020-2021,2021,2000.0,5600.0,2.8,crda_bizerte
+triticale,Triticale,TN21,Béja,1984-1985,1985,2000.0,6500.0,3.25,dgeda_triticale
+triticale,Triticale,TN21,Béja,1985-1986,1986,3500.0,6000.0,1.7143,dgeda_triticale
+triticale,Triticale,TN21,Béja,1986-1987,1987,5000.0,13650.0,2.73,dgeda_triticale
+triticale,Triticale,TN21,Béja,1987-1988,1988,5100.0,3780.0,0.7412,dgeda_triticale
+triticale,Triticale,TN21,Béja,1988-1989,1989,5000.0,4440.0,0.888,dgeda_triticale
+triticale,Triticale,TN21,Béja,1989-1990,1990,5000.0,7500.0,1.5,dgeda_triticale
+triticale,Triticale,TN21,Béja,1990-1991,1991,4800.0,16300.0,3.3958,dgeda_triticale
+triticale,Triticale,TN21,Béja,1991-1992,1992,4800.0,14100.0,2.9375,dgeda_triticale
+triticale,Triticale,TN21,Béja,1992-1993,1993,3000.0,5000.0,1.6667,dgeda_triticale
+triticale,Triticale,TN21,Béja,1993-1994,1994,2000.0,1600.0,0.8,dgeda_triticale
+triticale,Triticale,TN21,Béja,1994-1995,1995,2400.0,3670.0,1.5292,dgeda_triticale
+triticale,Triticale,TN21,Béja,1995-1996,1996,1500.0,3840.0,2.56,dgeda_triticale
+triticale,Triticale,TN21,Béja,1996-1997,1997,1630.0,2445.0,1.5,dgeda_triticale
+triticale,Triticale,TN21,Béja,1997-1998,1998,240.0,607.0,2.5292,dgeda_triticale
+triticale,Triticale,TN21,Béja,1998-1999,1999,450.0,1035.0,2.3,dgeda_triticale
+triticale,Triticale,TN21,Béja,1999-2000,2000,300.0,450.0,1.5,dgeda_triticale
+triticale,Triticale,TN21,Béja,2000-2001,2001,250.0,400.0,1.6,dgeda_triticale
+triticale,Triticale,TN21,Béja,2002-2003,2003,250.0,675.0,2.7,dgeda_triticale
+triticale,Triticale,TN21,Béja,2003-2004,2004,300.0,660.0,2.2,dgeda_triticale
+triticale,Triticale,TN21,Béja,2004-2005,2005,300.0,600.0,2.0,dgeda_triticale
+triticale,Triticale,TN21,Béja,2005-2006,2006,250.0,500.0,2.0,dgeda_triticale
+triticale,Triticale,TN21,Béja,2006-2007,2007,900.0,2142.0,2.38,dgeda_triticale
+triticale,Triticale,TN21,Béja,2007-2008,2008,1200.0,2916.0,2.43,dgeda_triticale
+triticale,Triticale,TN21,Béja,2008-2009,2009,1800.0,5586.0,3.1033,dgeda_triticale
+triticale,Triticale,TN21,Béja,2009-2010,2010,1700.0,4700.0,2.7647,dgeda_triticale
+triticale,Triticale,TN21,Béja,2010-2011,2011,1900.0,5358.0,2.82,dgeda_triticale
+triticale,Triticale,TN21,Béja,2011-2012,2012,2400.0,2835.0,1.1812,dgeda_triticale
+triticale,Triticale,TN21,Béja,2012-2013,2013,2300.0,5635.0,2.45,dgeda_triticale
+triticale,Triticale,TN21,Béja,2013-2014,2014,2200.0,5984.0,2.72,dgeda_triticale
+triticale,Triticale,TN21,Béja,2014-2015,2015,3050.0,5459.0,1.7898,dgeda_triticale
+triticale,Triticale,TN21,Béja,2015-2016,2016,3050.0,6252.0,2.0498,dgeda_triticale
+triticale,Triticale,TN21,Béja,2016-2017,2017,3065.0,6850.0,2.2349,dgeda_triticale
+triticale,Triticale,TN21,Béja,2017-2018,2018,2320.0,4730.0,2.0388,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1986-1987,1987,1000.0,2000.0,2.0,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1987-1988,1988,800.0,500.0,0.625,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1988-1989,1989,2000.0,900.0,0.45,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1989-1990,1990,300.0,150.0,0.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1990-1991,1991,300.0,900.0,3.0,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1991-1992,1992,500.0,1000.0,2.0,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1992-1993,1993,400.0,1000.0,2.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1993-1994,1994,400.0,300.0,0.75,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1994-1995,1995,350.0,420.0,1.2,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1995-1996,1996,400.0,1130.0,2.825,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1996-1997,1997,340.0,783.0,2.3029,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1997-1998,1998,130.0,325.0,2.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,1998-1999,1999,90.0,262.0,2.9111,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2000-2001,2001,200.0,340.0,1.7,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2001-2002,2002,120.0,100.0,0.8333,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2002-2003,2003,150.0,240.0,1.6,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2005-2006,2006,60.0,90.0,1.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2006-2007,2007,50.0,125.0,2.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2007-2008,2008,100.0,150.0,1.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2008-2009,2009,600.0,1500.0,2.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2009-2010,2010,100.0,200.0,2.0,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2010-2011,2011,650.0,1235.0,1.9,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2011-2012,2012,500.0,1050.0,2.1,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2012-2013,2013,130.0,455.0,3.5,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2013-2014,2014,140.0,343.0,2.45,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2014-2015,2015,260.0,506.0,1.9462,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2015-2016,2016,315.0,529.0,1.6794,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2016-2017,2017,325.0,585.0,1.8,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2017-2018,2018,320.0,690.0,2.1562,dgeda_triticale
+triticale,Triticale,TN22,Jendouba,2020-2021,2021,203.0,407.7,2.0084,66aaaa19-0201-4b03-8299-6186f027d5de
+triticale,Triticale,TN22,Jendouba,2021-2022,2022,140.0,322.4,2.3029,66aaaa19-0201-4b03-8299-6186f027d5de
+triticale,Triticale,TN22,Jendouba,2022-2023,2023,260.0,152.0,0.5846,66aaaa19-0201-4b03-8299-6186f027d5de
+triticale,Triticale,TN22,Jendouba,2023-2024,2024,435.0,690.0,1.5862,66aaaa19-0201-4b03-8299-6186f027d5de
+triticale,Triticale,TN22,Jendouba,2024-2025,2025,580.0,1420.0,2.4483,66aaaa19-0201-4b03-8299-6186f027d5de
+triticale,Triticale,TN23,Le Kef,1986-1987,1987,400.0,800.0,2.0,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,1990-1991,1991,1000.0,1700.0,1.7,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,1991-1992,1992,400.0,800.0,2.0,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,1998-1999,1999,220.0,330.0,1.5,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2002-2003,2003,70.0,175.0,2.5,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2005-2006,2006,70.0,50.0,0.7143,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2006-2007,2007,210.0,420.0,2.0,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2008-2009,2009,150.0,330.0,2.2,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2010-2011,2011,250.0,300.0,1.2,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2011-2012,2012,150.0,270.0,1.8,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2012-2013,2013,450.0,161.0,0.3578,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2013-2014,2014,110.0,297.0,2.7,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2014-2015,2015,950.0,1604.0,1.6884,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2015-2016,2016,770.0,1042.5,1.3539,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2017-2018,2018,735.0,410.0,0.5578,dgeda_triticale
+triticale,Triticale,TN23,Le Kef,2021-2022,2022,800.0,902.0,1.1275,CRDA_Kef_60d697b5
+triticale,Triticale,TN24,Siliana,1986-1987,1987,1600.0,2560.0,1.6,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1987-1988,1988,700.0,220.0,0.3143,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1988-1989,1989,700.0,300.0,0.4286,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1989-1990,1990,1200.0,1560.0,1.3,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1990-1991,1991,1000.0,2200.0,2.2,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1991-1992,1992,2000.0,4900.0,2.45,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1992-1993,1993,2000.0,3000.0,1.5,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1995-1996,1996,900.0,2130.0,2.3667,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1996-1997,1997,500.0,470.0,0.94,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1997-1998,1998,690.0,1524.0,2.2087,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1998-1999,1999,40.0,100.0,2.5,dgeda_triticale
+triticale,Triticale,TN24,Siliana,1999-2000,2000,40.0,60.0,1.5,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2005-2006,2006,170.0,180.0,1.0588,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2006-2007,2007,180.0,360.0,2.0,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2007-2008,2008,130.0,110.0,0.8462,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2008-2009,2009,800.0,1520.0,1.9,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2009-2010,2010,600.0,500.0,0.8333,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2010-2011,2011,1000.0,2000.0,2.0,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2011-2012,2012,1000.0,1000.0,1.0,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2012-2013,2013,630.0,750.0,1.1905,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2013-2014,2014,700.0,1400.0,2.0,dgeda_triticale
+triticale,Triticale,TN24,Siliana,2015-2016,2016,1300.0,946.0,0.7277,dgeda_triticale
+triticale,Triticale,TN61,Gafsa,2014-2015,2015,50.0,50.0,1.0,dgeda_triticale
+triticale,Triticale,TN61,Gafsa,2015-2016,2016,50.0,75.0,1.5,dgeda_triticale
